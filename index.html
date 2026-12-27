@@ -143,7 +143,7 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <button id="csv" hidden>엑셀용 파일(CSV) 내려받기</button>
 <section><h2>매주 <span data-w="kid"></span> 출석 인원</h2><p class="ckey"><span><i></i><span data-w="ses" data-s="0"></span></span><span><i class="s1"></i><span data-w="ses" data-s="1"></span></span><span class="k3"><i class="s2"></i><span data-w="ses" data-s="2"></span></span></p><div class="chart" id="bars" tabindex="0" role="group" aria-label="매주 출석 막대그래프"></div><p class="soft">오른쪽이 최근이에요. 왼쪽으로 밀면 지난 주를 볼 수 있어요.</p></section></div>
 <div id="v-pray" hidden>
-<section class="ed"><h2 id="ph">기도제목 적기</h2><form id="pf"><label>이름 (부서 전체 기도제목이면 비워 두세요)<input id="p-name" list="nl" maxlength="40" autocomplete="off"></label><datalist id="nl"></datalist><label>날짜<input type="date" id="p-date" required></label><label>기도제목<textarea id="p-text" rows="3" maxlength="2000" required></textarea></label><div class="row"><button class="main" id="p-save">저장</button><button type="button" id="p-x" hidden>고치기 취소</button></div></form></section>
+<section class="ed"><h2 id="ph">기도제목 적기</h2><form id="pf"><label>이름 (부서 전체 기도제목이면 비워 두세요)<input id="p-name" list="nl" maxlength="40" autocomplete="off"></label><datalist id="nl"></datalist><label>날짜<input type="date" id="p-date" required></label><label>기도제목<textarea id="p-text" rows="3" maxlength="2000" required></textarea></label><div class="row"><button class="main" id="p-save">저장</button><button type="button" id="p-x" hidden>수정 취소</button></div></form></section>
 <section><h2 id="pc">기도제목</h2><label class="pick">이름으로 보기<select id="p-who"></select></label><ul class="pr" id="prays"></ul><button id="p-more" hidden>더 보기</button></section>
 <p class="soft">심방 내용이나 건강, 가정 이야기는 민감한 정보예요. 비밀번호를 아는 선생님 모두가 볼 수 있으니 꼭 필요한 만큼만 적어 주세요.</p></div>
 <div id="v-up" hidden>
@@ -165,7 +165,7 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <div data-k="file"><button type="button" id="u-pick">파일 고르기</button><input type="file" id="u-file" multiple accept=".txt,.md,.csv,.tsv,.xlsx,.xls" hidden><p class="soft">엑셀, CSV, 텍스트 파일을 올릴 수 있어요. PDF나 한글 파일은 화면을 캡처해서 사진으로 올려 주세요.</p></div>
 <ul id="files"></ul><p id="u-msg" role="status"></p>
 <div class="row"><button class="main" id="u-go">올리기</button><button type="button" id="u-stop" hidden>멈추기</button><button type="button" id="u-x">닫기</button></div></form></dialog>
-<dialog id="dlg" aria-labelledby="dt"><form id="edit"><h2 id="dt">정보 고치기</h2><label>이름<input id="e-name" maxlength="40" required autocomplete="off"></label><label><span data-w="cls"></span><input id="e-group" list="gl" maxlength="30" autocomplete="off"></label><label><span><span data-w="gr"></span> 또는 직분</span><input id="e-grade" list="rl" maxlength="10" autocomplete="off"></label><label>전화번호<input id="e-ph" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000"></label><label>생년월일<input id="e-bd" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="예: 2012-03-05"></label><label id="e-cl"><span>담당 <span data-w="cls"></span> (<span data-w="lead"></span>만)</span><input id="e-cls" list="gl" maxlength="30" autocomplete="off"></label><div class="row"><button class="main">저장</button><button type="button" id="e-rest"></button><button type="button" id="e-del" class="call">명단에서 삭제</button><button type="button" id="e-x">닫기</button></div></form></dialog>
+<dialog id="dlg" aria-labelledby="dt"><form id="edit"><h2 id="dt">정보 수정</h2><label>이름<input id="e-name" maxlength="40" required autocomplete="off"></label><label><span data-w="cls"></span><input id="e-group" list="gl" maxlength="30" autocomplete="off"></label><label><span><span data-w="gr"></span> 또는 직분</span><input id="e-grade" list="rl" maxlength="10" autocomplete="off"></label><label>전화번호<input id="e-ph" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000"></label><label>생년월일<input id="e-bd" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="예: 2012-03-05"></label><label id="e-cl"><span>담당 <span data-w="cls"></span> (<span data-w="lead"></span>만)</span><input id="e-cls" list="gl" maxlength="30" autocomplete="off"></label><div class="row"><button class="main">저장</button><button type="button" id="e-rest"></button><button type="button" id="e-del" class="call">명단에서 삭제</button><button type="button" id="e-x">닫기</button></div></form></dialog>
 <dialog id="cd" aria-labelledby="cdt"><form id="cf"><h2 id="cdt"></h2><label>이름<input id="c-name" maxlength="30" required autocomplete="off"></label><fieldset id="c-t"></fieldset><fieldset id="c-s"></fieldset><p class="soft" id="c-hint"></p><p class="call" id="c-msg" role="alert"></p><div class="row"><button class="main">저장</button><button type="button" id="c-del" class="call">삭제</button><button type="button" id="c-x">닫기</button></div></form></dialog>
 <dialog id="who" aria-labelledby="wht"><h2 id="wht"></h2><p class="soft" id="wh-p"></p><b id="wh-n"></b><p id="wh-b"></p><div class="row" id="wh-c"><a class="main" id="wh-t">전화 걸기</a></div><div class="row"><button id="wh-e" class="ed"></button><button id="wh-x">닫기</button></div></dialog>
 <dialog id="pd" aria-labelledby="pdt"><form id="pdf"><h2 id="pdt"></h2><label>기도제목, 심방현황, 심방계획<textarea id="pd-text" rows="4" maxlength="2000" required></textarea></label><div class="row"><button class="main">저장</button><button type="button" id="pd-del" class="call">삭제</button><button type="button" id="pd-x">닫기</button></div></form></dialog>
@@ -230,10 +230,10 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 // 부서별 설정. ses는 출석 시간이고(세 개까지) 1시간 뒤에 자동 결석이 됩니다. 이름이 시각이 아니면 at에 시작 시각을 적고, 시각이 없는 모임은 다음 날 자동 결석이 됩니다. sub는 시간 옆에 보이는 모임 이름입니다. classes는 반이 보이는 순서입니다.
 const DEPTS={
   youth:{title:'용산중앙 중고등부SFC 교사보고서',ses:['09:30','11:00'],grades:['중1','중2','중3','고1','고2','고3'],classes:['중등부 남','중등부 여','고등부'],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['고등부','고1'],
-    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 중3은 고1이 되면서 고등부로 옮기고, 고3은 청년부로 옮겨져요. 초등부에서 올라온 중1은 반 배정 전에 있으니 고치기에서 반을 정해 주세요. 다르게 해야 할 학생은 고치기에서 바꿔 주세요.'},
+    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 중3은 고1이 되면서 고등부로 옮기고, 고3은 청년부로 옮겨져요. 초등부에서 올라온 중1은 반 배정 전에 있으니 수정에서 반을 정해 주세요. 다르게 해야 할 학생은 수정에서 바꿔 주세요.'},
   kids:{title:'용산중앙 초등부 교사보고서',ses:['09:30'],grades:['초1','초2','초3','초4','초5','초6'],classes:[],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['1반','초1'],
-    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 초6은 중1이 되어 중고등부로 옮겨져요. 다르게 해야 할 학생은 고치기에서 바꿔 주세요.'},
-  young:{title:'용산중앙 청년부 조장보고서',ses:['11시','청년부','조모임'],at:['11:00','13:40',''],late:'조는 시작 1시간 뒤에(조모임은 다음 날)',grades:[],classes:[],staff:'교역자',roles:['조장','부조장','교역자'],kid:'조원',cls:'조',lead:'조장',tch:'교역자',gr:'또래',eg:['1조','01또래'],up:'조장은 자기 조에서 함께 체크해요. 1월이 되면 고3이 조편성 전에 자동으로 들어와요. 조가 바뀐 사람은 고치기에서 조 이름만 바꾸면 되고, 지난해 날짜에는 지난해 조가 그대로 보여요.'}};
+    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 초6은 중1이 되어 중고등부로 옮겨져요. 다르게 해야 할 학생은 수정에서 바꿔 주세요.'},
+  young:{title:'용산중앙 청년부 조장보고서',ses:['11시','청년부','조모임'],at:['11:00','13:40',''],late:'조는 시작 1시간 뒤에(조모임은 다음 날)',grades:[],classes:[],staff:'교역자',roles:['조장','부조장','교역자'],kid:'조원',cls:'조',lead:'조장',tch:'교역자',gr:'또래',eg:['1조','01또래'],up:'조장은 자기 조에서 함께 체크해요. 1월이 되면 고3이 조편성 전에 자동으로 들어와요. 조가 바뀐 사람은 수정에서 조 이름만 바꾸면 되고, 지난해 날짜에는 지난해 조가 그대로 보여요.'}};
 const SES=[];let W,GRADES,ROLES,STAFF,CLASSES;const hm=l=>l.replace(/^0/,''),full=x=>x?hm(x.label)+(x.sub?' '+x.sub:''):'';
 function setDept(d){W=DEPTS[d]||DEPTS.youth;W.late=W.late||(W.cls==='조'?'조는 ':'반은 ')+(/:/.test(W.ses[0])?'시작 1시간 뒤에':'다음 날');GRADES=W.grades;ROLES=W.roles;STAFF=W.staff;CLASSES=W.classes;SES.splice(0,9,...W.ses.map((label,i)=>({key:['t0930','t1100','tgrp'][i],label,at:(W.at||W.ses)[i],sub:W.sub?.[i]||''})));
   document.body.classList.toggle('one',SES.length<2);document.body.classList.toggle('tri',SES.length>2);W.miss=['','결석이','두 시간 모두 결석한 날이','세 번 모두 결석한 날이'][SES.length];
@@ -344,7 +344,7 @@ function render(){if(drag?.on)return;
   prayList();if(prop)marks();
   clsList();filterOk();
   $('rcount').textContent=`${year()}년 명단 ${ms.length}명`;
-  put('roster',groups(members.filter(m=>!m.grad)).flatMap(g=>g[1]).map(m=>`<li><span><button class="nm" data-who="${esc(m.id)}">${esc(m.name)}</button> <span class="soft">${esc(place(m))}${m.cls?' · '+esc(m.cls)+' '+W.lead:''}${m.rest?' · 쉬는 중':''}</span></span><button data-e="${esc(m.id)}" data-k="e${esc(m.id)}" aria-label="${esc(m.name)} 고치기">고치기</button></li>`).join('')||'<li class="soft">아직 아무도 없어요.</li>');
+  put('roster',groups(members.filter(m=>!m.grad)).flatMap(g=>g[1]).map(m=>`<li><span><button class="nm" data-who="${esc(m.id)}">${esc(m.name)}</button> <span class="soft">${esc(place(m))}${m.cls?' · '+esc(m.cls)+' '+W.lead:''}${m.rest?' · 쉬는 중':''}</span></span><button data-e="${esc(m.id)}" data-k="e${esc(m.id)}" aria-label="${esc(m.name)} 수정">수정</button></li>`).join('')||'<li class="soft">아직 아무도 없어요.</li>');
   const opt=l=>[...new Set(l.filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('');
   put('gl',opt([...clist(),...CLASSES,...members.map(m=>m.group),STAFF]));put('rl',opt([...GRADES,...ROLES,GRAD,...members.map(m=>m.grade)]));
 }
@@ -421,9 +421,9 @@ $('add').onsubmit=e=>{e.preventDefault();if(!ready())return;
 const telf=t=>{let n=String(t||'').replace(/[^\d+]/g,'');if(/^1[016-9]\d{7,8}$/.test(n))n='0'+n;const m=/^(02|0\d\d)(\d{3,4})(\d{4})$/.exec(n);return m?m.slice(1).join('-'):n};
 // 생년월일: 20120305, 120305, 2012.3.5 처럼 적어도 2012-03-05로. 날짜로 읽을 수 없으면 적은 그대로 둡니다.
 const bdf=t=>{t=String(t||'').trim();const m=/^(\d{4}|\d\d)(\d\d)(\d\d)$/.exec(t)||/^(\d{4}|\d\d)\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*[.일]?$/.exec(t);if(!m)return t;const y=m[1].length>2?+m[1]:+m[1]+(+m[1]>new Date().getFullYear()%100?1900:2000),d=new Date(Date.UTC(y,m[2]-1,+m[3]));return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[3]?d.toISOString().slice(0,10):t};
-let whoM=null;function openWho(id){const m=whoM=members.find(m=>m.id===id);if(!m)return;const t=telf(m.ph);$('wht').textContent=m.name;$('wh-p').textContent=place(m);$('wh-n').textContent=t||'전화번호가 아직 없어요';$('wh-n').style.fontSize=t?'':'17px';$('wh-c').hidden=!t;const bd=bdf(m.bd),bp=/^(\d{4})-(\d\d)-(\d\d)$/.exec(bd);$('wh-b').textContent=bd?'생년월일 '+(bp?`${bp[1]}년 ${+bp[2]}월 ${+bp[3]}일`:bd):'생년월일이 아직 없어요';$('wh-b').className=bd?'':'soft';$('wh-t').href='tel:'+t.replace(/-/g,'');$('wh-e').textContent=t||bd?'정보 고치기':'번호와 생년월일 적기';$('who').showModal()}
+let whoM=null;function openWho(id){const m=whoM=members.find(m=>m.id===id);if(!m)return;const t=telf(m.ph);$('wht').textContent=m.name;$('wh-p').textContent=place(m);$('wh-n').textContent=t||'전화번호가 아직 없어요';$('wh-n').style.fontSize=t?'':'17px';$('wh-c').hidden=!t;const bd=bdf(m.bd),bp=/^(\d{4})-(\d\d)-(\d\d)$/.exec(bd);$('wh-b').textContent=bd?'생년월일 '+(bp?`${bp[1]}년 ${+bp[2]}월 ${+bp[3]}일`:bd):'생년월일이 아직 없어요';$('wh-b').className=bd?'':'soft';$('wh-t').href='tel:'+t.replace(/-/g,'');$('wh-e').textContent=t||bd?'정보 수정':'번호와 생년월일 적기';$('who').showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-who]');if(b&&Date.now()-dragT>350)openWho(b.dataset.who)});$('wh-x').onclick=()=>$('who').close();$('wh-e').onclick=()=>{$('who').close();openEdit(whoM);($('e-ph').value?$('e-bd'):$('e-ph')).focus()};
-function openEdit(m){editing=m;const id=!!m.id;$('dt').textContent=id?'정보 고치기':window.claude?.lead===false?m.group+' 새친구 추가':'이름 추가';for(const k of['name','group','grade','cls','ph','bd'])$('e-'+k).value=m[k]||'';$('e-rest').textContent=m.rest?'다시 나와요':'잠시 쉬어요';$('e-rest').hidden=$('e-del').hidden=!id;clsLine();$('dlg').showModal()}
+function openEdit(m){editing=m;const id=!!m.id;$('dt').textContent=id?'정보 수정':window.claude?.lead===false?m.group+' 새친구 추가':'이름 추가';for(const k of['name','group','grade','cls','ph','bd'])$('e-'+k).value=m[k]||'';$('e-rest').textContent=m.rest?'다시 나와요':'잠시 쉬어요';$('e-rest').hidden=$('e-del').hidden=!id;clsLine();$('dlg').showModal()}
 const openAdd=group=>ready()&&openEdit({group}),clsLine=()=>$('e-cl').hidden=$('e-group').value.trim()!==STAFF;$('e-group').oninput=clsLine;
 $('roster').onclick=e=>{const m=members.find(x=>x.id===e.target.dataset.e);if(m)openEdit(m)};
 const change=p=>{const id=editing.id,o=people.find(m=>m.id===id);$('dlg').close();run(()=>db.doc('members/'+id).update(o?fold(o,p):p))};
@@ -447,8 +447,8 @@ $('csv').onclick=async()=>{const ds=recorded(),cell=s=>{s=String(s);if(/^[=+\-@\
 const josa=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
 const allCls=()=>{const g=groups(members.filter(m=>!m.grad)).map(x=>x[0]).filter(g=>g&&g!==STAFF&&!isWait(g)),l=clist();return[...new Set([...l,...g])]};
 const heads=g=>active().filter(m=>W.cls==='조'?m.group===g&&m.grade===W.lead:staff(m)&&m.cls===g).map(m=>m.name);
-function clsList(){const l=allCls();$('chow').textContent=`${year()}년 ${josa(W.cls,'이에요','예요')}. ${W.cls==='조'?'조원':'담임과 학생'}을 정하려면 고치기를 눌러 주세요. 다른 해는 날짜를 그 해로 바꾸면 보여요.`;$('c-new').placeholder=`새 ${W.cls} 이름`;$('c-add').textContent=W.cls+' 만들기';
-  put('cls',l.map((g,i)=>{const n=active().filter(m=>m.group===g).length,h=heads(g);return`<li><span><b>${esc(g)}</b> <span class="soft">${n}명${h.length?` · ${W.lead} ${esc(h.join(', '))}`:''}</span></span><span class="row"><button data-cu="${i}" data-k="cu${esc(g)}" aria-label="${esc(g)} 위로"${i?'':' disabled'}>↑</button><button data-cd="${i}" data-k="cd${esc(g)}" aria-label="${esc(g)} 아래로"${i<l.length-1?'':' disabled'}>↓</button><button data-ce="${esc(g)}" data-k="ce${esc(g)}" aria-label="${esc(g)} 고치기">고치기</button></span></li>`}).join('')||`<li class="soft">아직 ${josa(W.cls,'이','가')} 없어요.</li>`)}
+function clsList(){const l=allCls();$('chow').textContent=`${year()}년 ${josa(W.cls,'이에요','예요')}. ${W.cls==='조'?'조원':'담임과 학생'}을 정하려면 수정을 눌러 주세요. 다른 해는 날짜를 그 해로 바꾸면 보여요.`;$('c-new').placeholder=`새 ${W.cls} 이름`;$('c-add').textContent=W.cls+' 만들기';
+  put('cls',l.map((g,i)=>{const n=active().filter(m=>m.group===g).length,h=heads(g);return`<li><span><b>${esc(g)}</b> <span class="soft">${n}명${h.length?` · ${W.lead} ${esc(h.join(', '))}`:''}</span></span><span class="row"><button data-cu="${i}" data-k="cu${esc(g)}" aria-label="${esc(g)} 위로"${i?'':' disabled'}>↑</button><button data-cd="${i}" data-k="cd${esc(g)}" aria-label="${esc(g)} 아래로"${i<l.length-1?'':' disabled'}>↓</button><button data-ce="${esc(g)}" data-k="ce${esc(g)}" aria-label="${esc(g)} 수정">수정</button></span></li>`}).join('')||`<li class="soft">아직 ${josa(W.cls,'이','가')} 없어요.</li>`)}
 // 바꾼 것을 한 번에 저장하고, 실행 취소도 한 번에 합니다
 const clsSave=(list,ps,ns,msg,ren)=>{const y=year(),had=classes.has(y),was=clist(y),ops=[()=>db.doc('classes/'+y).set({list})],undo=[()=>had?db.doc('classes/'+y).set({list:was}):db.doc('classes/'+y).delete()];
   for(const[id,p]of ps){const o=people.find(m=>m.id===id);ops.push(()=>db.doc('members/'+id).update(b));const b=fold(o,p);undo.push(()=>db.doc('members/'+id).update({group:o.group,grade:o.grade,cls:o.cls,gy:o.gy,yg:o.yg}))}
@@ -460,10 +460,10 @@ const badCls=(n,old)=>n.includes('/')?'이름에 / 는 쓸 수 없어요.':n===S
 $('cnew').onsubmit=e=>{e.preventDefault();if(!ready())return;const n=$('c-new').value.trim(),bad=n&&badCls(n);if(!n)return;if(bad)return toast(bad);clsSave([...allCls(),n],[],[],`${josa(n,'을','를')} 만들었어요.`).then(ok=>{if(ok){$('c-new').value='';openCls(n)}})};
 $('cls').onclick=e=>{const t=e.target.dataset;if('ce'in t)return openCls(t.ce);const up='cu'in t;if(!up&&!('cd'in t))return;const l=allCls(),i=+(up?t.cu:t.cd),j=up?i-1:i+1;[l[i],l[j]]=[l[j],l[i]];clsSave(l,[],[],'순서를 바꿨어요.')};
 let cEd='';function openCls(g){cEd=g;const ms=active(),kids=ms.filter(m=>!staff(m)),pk=(m,on,sub)=>`<label class="pk"><input type="checkbox" value="${esc(m.id)}"${on?' checked':''}><span>${esc(m.name)} <small>${esc(sub)}</small></span></label>`;
-  $('cdt').textContent=g+' 고치기';$('c-name').value=g;$('c-msg').textContent='';$('c-t').hidden=W.cls==='조';
+  $('cdt').textContent=g+' 수정';$('c-name').value=g;$('c-msg').textContent='';$('c-t').hidden=W.cls==='조';
   $('c-t').innerHTML=`<legend>${W.lead}</legend>`+ms.filter(staff).map(m=>pk(m,m.cls===g,m.cls&&m.cls!==g?m.cls:m.grade)).join('');
   $('c-s').innerHTML=`<legend>${W.kid}</legend>`+[...kids.filter(m=>m.group===g),...groups(kids.filter(m=>m.group!==g)).flatMap(x=>x[1])].map(m=>pk(m,m.group===g,m.group===g?m.grade:place(m))).join('');
-  $('c-hint').textContent=(W.cls==='조'?'조장은 명단의 고치기에서 직분을 조장으로 적어 주세요. ':'')+`누른 ${josa(W.kid,'은','는')} 이 ${josa(W.cls,'으로','로')} 옮겨지고, 뺀 ${josa(W.kid,'은','는')} ${WAIT()}으로 가요.`;$('cd').showModal()}
+  $('c-hint').textContent=(W.cls==='조'?'조장은 명단의 수정에서 직분을 조장으로 적어 주세요. ':'')+`누른 ${josa(W.kid,'은','는')} 이 ${josa(W.cls,'으로','로')} 옮겨지고, 뺀 ${josa(W.kid,'은','는')} ${WAIT()}으로 가요.`;$('cd').showModal()}
 $('c-x').onclick=()=>$('cd').close();
 $('cf').onsubmit=e=>{e.preventDefault();const g=cEd,n=$('c-name').value.trim(),bad=!n?'이름을 적어 주세요.':badCls(n,g);if(bad)return $('c-msg').textContent=bad;
   const on=f=>new Set([...$(f).querySelectorAll(':checked')].map(x=>x.value)),ts=on('c-t'),ks=on('c-s'),ps=[],mv=(m,to)=>ps.push([m.id,{group:to,grade:m.grade,gy:year()}]);
@@ -479,10 +479,10 @@ function prayList(){
   put('p-who',`<option value="*">모두</option>${[...members.map(m=>m.name).filter((n,i,a)=>names.includes(n)&&a.indexOf(n)===i),...names.filter(n=>!members.some(m=>m.name===n))].map(n=>`<option value="=${esc(n)}">${esc(n||'부서 전체')}</option>`).join('')}`);$('p-who').value=w===null?'*':'='+w;
   $('pc').textContent=`기도제목과 심방 ${l.length}개`;$('p-more').hidden=l.length<=pMax;
   put('nl',[...new Set(active().map(m=>m.name))].map(n=>`<option value="${esc(n)}">`).join(''));
-  put('prays',l.slice(0,pMax).map(p=>`<li><span class="nm">${esc(p.name||'부서 전체')}</span> <span class="soft">${esc([p.group,p.date].filter(Boolean).join(' · '))}</span><p>${esc(p.text)}</p><div class="row"><button data-pe="${esc(p.id)}" data-k="pe${esc(p.id)}">고치기</button><button data-px="${esc(p.id)}" data-k="px${esc(p.id)}">삭제</button></div></li>`).join('')||'<li class="soft">아직 없어요. 위에서 적거나 자료 올리기로 한꺼번에 넣을 수 있어요.</li>');
+  put('prays',l.slice(0,pMax).map(p=>`<li><span class="nm">${esc(p.name||'부서 전체')}</span> <span class="soft">${esc([p.group,p.date].filter(Boolean).join(' · '))}</span><p>${esc(p.text)}</p><div class="row"><button data-pe="${esc(p.id)}" data-k="pe${esc(p.id)}">수정</button><button data-px="${esc(p.id)}" data-k="px${esc(p.id)}">삭제</button></div></li>`).join('')||'<li class="soft">아직 없어요. 위에서 적거나 자료 올리기로 한꺼번에 넣을 수 있어요.</li>');
 }
 $('p-who').onchange=e=>{const v=e.target.value;pWho=v==='*'?null:v.slice(1);pMax=50;prayList()};$('p-more').onclick=()=>{pMax+=50;prayList()};
-function pMode(){$('ph').textContent=pEdit?'기도제목 고치기':'기도제목 적기';$('p-x').hidden=!pEdit}
+function pMode(){$('ph').textContent=pEdit?'기도제목 수정':'기도제목 적기';$('p-x').hidden=!pEdit}
 const groupOf=n=>{const c=members.filter(m=>m.name===n&&!m.sample);return c.length===1?c[0].group:''};
 const pReset=()=>{pEdit=null;$('p-name').value=$('p-text').value='';$('p-date').value=date;pMode()};
 $('p-x').onclick=pReset;
@@ -597,7 +597,7 @@ $('uf').onsubmit=async e=>{e.preventDefault();if(ctl)return;
   }catch(x){umsg(x?.code==='cancelled'?'멈췄어요.':x?.msg||ERR[x?.code]||'자료를 읽지 못했어요. 잠시 뒤에 다시 눌러 주세요.',x?.code!=='cancelled')}
   finally{ctl=null;$('u-go').disabled=false;$('u-stop').hidden=true}};
 $('u-stop').onclick=()=>ctl?.abort();
-// ── 3) 확인하고 고치기 ── 예시로 넣어 둔 사람과는 맞춰 보지 않습니다(예시를 지울 때 함께 사라지지 않도록).
+// ── 3) 확인하고 수정 ── 예시로 넣어 둔 사람과는 맞춰 보지 않습니다(예시를 지울 때 함께 사라지지 않도록).
 const real=()=>members.filter(m=>!m.sample);
 const auto=m=>{const c=real().filter(x=>x.name===m.name);return!c.length?'add':'skip'};
 const dupP=p=>prayers.some(x=>x.name===p.name&&x.text===p.text);
