@@ -344,7 +344,7 @@ function render(){if(drag?.on)return;
   prayList();if(prop)marks();
   clsList();filterOk();
   $('rcount').textContent=`${year()}년 명단 ${ms.length}명`;
-  put('roster',groups(members).flatMap(g=>g[1]).map(m=>`<li><span><button class="nm" data-who="${esc(m.id)}">${esc(m.name)}</button> <span class="soft">${esc(place(m))}${m.cls?' · '+esc(m.cls)+' '+W.lead:''}${m.rest?' · 쉬는 중':''}</span></span><button data-e="${esc(m.id)}" data-k="e${esc(m.id)}" aria-label="${esc(m.name)} 고치기">고치기</button></li>`).join('')||'<li class="soft">아직 아무도 없어요.</li>');
+  put('roster',groups(members.filter(m=>!m.grad)).flatMap(g=>g[1]).map(m=>`<li><span><button class="nm" data-who="${esc(m.id)}">${esc(m.name)}</button> <span class="soft">${esc(place(m))}${m.cls?' · '+esc(m.cls)+' '+W.lead:''}${m.rest?' · 쉬는 중':''}</span></span><button data-e="${esc(m.id)}" data-k="e${esc(m.id)}" aria-label="${esc(m.name)} 고치기">고치기</button></li>`).join('')||'<li class="soft">아직 아무도 없어요.</li>');
   const opt=l=>[...new Set(l.filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('');
   put('gl',opt([...clist(),...CLASSES,...members.map(m=>m.group),STAFF]));put('rl',opt([...GRADES,...ROLES,GRAD,...members.map(m=>m.grade)]));
 }
