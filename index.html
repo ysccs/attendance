@@ -94,7 +94,7 @@ form{display:grid;gap:14px;max-width:560px}label{display:grid;gap:6px;font-weigh
 #toast button{background:#ffffff24;flex:none}
 dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);padding:24px;width:min(420px,calc(100% - 32px));box-shadow:0 16px 48px #1b1d2833}dialog::backdrop{background:#1b1d2866}
 input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--blue)}
-.pick{max-width:280px;margin-bottom:8px}#p-more{margin-top:14px}.pr{padding:0;margin:0;list-style:none}.pr li{border-bottom:1px solid var(--line);padding:14px 0}.pr p{margin:4px 0 10px;white-space:pre-wrap;max-width:65ch}.pr .done p{color:var(--soft)}
+.pick{max-width:280px;margin-bottom:8px}#p-more{margin-top:14px}.pr{padding:0;margin:0;list-style:none}.pr li{border-bottom:1px solid var(--line);padding:14px 0}.pr p{margin:4px 0 10px;white-space:pre-wrap;max-width:65ch}
 /* 올리기 */
 .ups{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0}.ups button{display:grid;gap:2px;text-align:left;padding:18px 20px;border-radius:16px;background:var(--tint)}.ups b{font-size:17px;color:var(--blue)}.ups span{font-size:14px;font-weight:400;color:var(--soft)}.ups button *{pointer-events:none}
 #ud{width:min(520px,calc(100% - 32px))}#ud p{margin:0}#ud p:empty{display:none}#ud [data-k]{display:grid;gap:10px}#ud [data-k]>button{min-height:52px;background:var(--tint);color:var(--blue);font-weight:700}#u-cam{display:none}@media(any-pointer:coarse){#u-cam{display:block}}
@@ -168,7 +168,7 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <dialog id="dlg" aria-labelledby="dt"><form id="edit"><h2 id="dt">정보 고치기</h2><label>이름<input id="e-name" maxlength="40" required autocomplete="off"></label><label><span data-w="cls"></span><input id="e-group" list="gl" maxlength="30" autocomplete="off"></label><label><span><span data-w="gr"></span> 또는 직분</span><input id="e-grade" list="rl" maxlength="10" autocomplete="off"></label><label>전화번호<input id="e-ph" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000"></label><label>생년월일<input id="e-bd" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="예: 2012-03-05"></label><label id="e-cl"><span>담당 <span data-w="cls"></span> (<span data-w="lead"></span>만)</span><input id="e-cls" list="gl" maxlength="30" autocomplete="off"></label><div class="row"><button class="main">저장</button><button type="button" id="e-rest"></button><button type="button" id="e-del" class="call">명단에서 삭제</button><button type="button" id="e-x">닫기</button></div></form></dialog>
 <dialog id="cd" aria-labelledby="cdt"><form id="cf"><h2 id="cdt"></h2><label>이름<input id="c-name" maxlength="30" required autocomplete="off"></label><fieldset id="c-t"></fieldset><fieldset id="c-s"></fieldset><p class="soft" id="c-hint"></p><p class="call" id="c-msg" role="alert"></p><div class="row"><button class="main">저장</button><button type="button" id="c-del" class="call">삭제</button><button type="button" id="c-x">닫기</button></div></form></dialog>
 <dialog id="who" aria-labelledby="wht"><h2 id="wht"></h2><p class="soft" id="wh-p"></p><b id="wh-n"></b><p id="wh-b"></p><div class="row" id="wh-c"><a class="main" id="wh-t">전화 걸기</a></div><div class="row"><button id="wh-e" class="ed"></button><button id="wh-x">닫기</button></div></dialog>
-<dialog id="pd" aria-labelledby="pdt"><form id="pdf"><h2 id="pdt"></h2><label>기도제목, 심방현황, 심방계획<textarea id="pd-text" rows="4" maxlength="2000" required></textarea></label><div class="row"><button class="main">저장</button><button type="button" id="pd-done">응답받았어요 / 마쳤어요</button><button type="button" id="pd-del" class="call">삭제</button><button type="button" id="pd-x">닫기</button></div></form></dialog>
+<dialog id="pd" aria-labelledby="pdt"><form id="pdf"><h2 id="pdt"></h2><label>기도제목, 심방현황, 심방계획<textarea id="pd-text" rows="4" maxlength="2000" required></textarea></label><div class="row"><button class="main">저장</button><button type="button" id="pd-del" class="call">삭제</button><button type="button" id="pd-x">닫기</button></div></form></dialog>
 <script>
 // 웹사이트용 연결 코드: 로그인하고, 구글 시트에 있는 기록을 읽고 씁니다.
 {
@@ -479,7 +479,7 @@ function prayList(){
   put('p-who',`<option value="*">모두</option>${[...members.map(m=>m.name).filter((n,i,a)=>names.includes(n)&&a.indexOf(n)===i),...names.filter(n=>!members.some(m=>m.name===n))].map(n=>`<option value="=${esc(n)}">${esc(n||'부서 전체')}</option>`).join('')}`);$('p-who').value=w===null?'*':'='+w;
   $('pc').textContent=`기도제목과 심방 ${l.length}개`;$('p-more').hidden=l.length<=pMax;
   put('nl',[...new Set(active().map(m=>m.name))].map(n=>`<option value="${esc(n)}">`).join(''));
-  put('prays',l.slice(0,pMax).map(p=>`<li class="${p.done?'done':''}"><span class="nm">${esc(p.name||'부서 전체')}</span> <span class="soft">${esc([p.group,p.date,p.done?'응답/완료':''].filter(Boolean).join(' · '))}</span><p>${esc(p.text)}</p><div class="row"><button data-pd="${esc(p.id)}" data-k="pd${esc(p.id)}">${p.done?'다시 기도하기':'응답받았어요 / 마쳤어요'}</button><button data-pe="${esc(p.id)}" data-k="pe${esc(p.id)}">고치기</button><button data-px="${esc(p.id)}" data-k="px${esc(p.id)}">삭제</button></div></li>`).join('')||'<li class="soft">아직 없어요. 위에서 적거나 자료 올리기로 한꺼번에 넣을 수 있어요.</li>');
+  put('prays',l.slice(0,pMax).map(p=>`<li><span class="nm">${esc(p.name||'부서 전체')}</span> <span class="soft">${esc([p.group,p.date].filter(Boolean).join(' · '))}</span><p>${esc(p.text)}</p><div class="row"><button data-pe="${esc(p.id)}" data-k="pe${esc(p.id)}">고치기</button><button data-px="${esc(p.id)}" data-k="px${esc(p.id)}">삭제</button></div></li>`).join('')||'<li class="soft">아직 없어요. 위에서 적거나 자료 올리기로 한꺼번에 넣을 수 있어요.</li>');
 }
 $('p-who').onchange=e=>{const v=e.target.value;pWho=v==='*'?null:v.slice(1);pMax=50;prayList()};$('p-more').onclick=()=>{pMax+=50;prayList()};
 function pMode(){$('ph').textContent=pEdit?'기도제목 고치기':'기도제목 적기';$('p-x').hidden=!pEdit}
@@ -489,18 +489,16 @@ $('p-x').onclick=pReset;
 $('pf').onsubmit=e=>{e.preventDefault();const text=$('p-text').value.trim(),name=$('p-name').value.trim(),d=$('p-date').value;if(!ready()||!okP||!text||!d)return;
   const id=pEdit,body={name,group:groupOf(name),date:d,text};
   run(()=>id?db.doc('prayers/'+id).update(body):db.collection('prayers').doc().set({...body,done:false})).then(ok=>{if(ok){pReset();toast('기도제목을 저장했어요.')}})};
-$('prays').onclick=e=>{const t=e.target.dataset,p=prayers.find(x=>x.id===(t.pd||t.pe||t.px));if(!p)return;const{id,...body}=p;
-  if(t.pd)run(()=>db.doc('prayers/'+id).update({done:!p.done}));
-  else if(t.pe){pEdit=id;$('p-name').value=p.name||'';$('p-date').value=p.date||'';$('p-text').value=p.text||'';pMode();$('p-text').focus()}
+$('prays').onclick=e=>{const t=e.target.dataset,p=prayers.find(x=>x.id===(t.pe||t.px));if(!p)return;const{id,...body}=p;
+  if(t.pe){pEdit=id;$('p-name').value=p.name||'';$('p-date').value=p.date||'';$('p-text').value=p.text||'';pMode();$('p-text').focus()}
   else run(()=>db.doc('prayers/'+id).delete()).then(ok=>{if(!ok)return;if(pEdit===id)pReset();toast('기도제목을 삭제했어요.',()=>run(()=>db.doc('prayers/'+id).set(body)))})};
 // 출석 화면에서 바로 적고 고치는 창
 let pop=null;
-const ask1=(p,m)=>{pop={p,m};$('pdt').textContent=(p?p.name:m?.name)?`${p?p.name:m.name} 기도제목`:'부서 전체 기도제목';$('pd-text').value=p?.text||'';$('pd-done').hidden=$('pd-del').hidden=!p;$('pd').showModal()};
+const ask1=(p,m)=>{pop={p,m};$('pdt').textContent=(p?p.name:m?.name)?`${p?p.name:m.name} 기도제목`:'부서 전체 기도제목';$('pd-text').value=p?.text||'';$('pd-del').hidden=!p;$('pd').showModal()};
 const tapP=e=>{const t=e.target.dataset;if(!okP)return;if(t.pp)ask1(prayers.find(x=>x.id===t.pp));else if('pa'in t)ask1(null,members.find(m=>m.id===t.pa))};
 $('groups').addEventListener('click',tapP);$('dept').addEventListener('click',tapP);
 $('pdf').onsubmit=e=>{e.preventDefault();const text=$('pd-text').value.trim(),{p,m}=pop;if(!text)return;$('pd').close();
   run(()=>p?db.doc('prayers/'+p.id).update({text,sample:false}):db.collection('prayers').doc().set({name:m?.name||'',group:m?.group||'',date,text,done:false}))};
-$('pd-done').onclick=()=>{const{id}=pop.p;$('pd').close();run(()=>db.doc('prayers/'+id).update({done:true})).then(ok=>ok&&toast('응답/완료로 표시했어요.',()=>run(()=>db.doc('prayers/'+id).update({done:false}))))};
 $('pd-del').onclick=()=>{const{id,...b}=pop.p;$('pd').close();run(()=>db.doc('prayers/'+id).delete()).then(ok=>ok&&toast('기도제목을 삭제했어요.',()=>run(()=>db.doc('prayers/'+id).set(b))))};
 $('pd-x').onclick=()=>$('pd').close();
 // ── 자료 올리기: 1) 파일 모으기 ──
@@ -683,7 +681,7 @@ async function start(s){
   db.collection('members').onSnapshot(s=>got(s,()=>{okM=true;people=s.docs.map(d=>{const x=d.data();return{...x,id:d.id,name:String(x.name||'이름 없음'),group:String(x.group||''),grade:String(x.grade||(GRADES.includes(x.group)?x.group:'')),cls:String(x.cls||''),yg:String(x.yg||''),ph:String(x.ph||''),bd:String(x.bd||''),n:Number(x.n)||1e6,gy:Number(x.gy)||new Date().getFullYear(),from:/^\d{4}-\d\d-\d\d$/.test(x.from)?x.from:''}})}),dead);
   db.collection('orders').onSnapshot(s=>{orders=new Map(s.docs.map(d=>[+d.id,d.data().groups||{}]));render()},()=>{});
   db.collection('classes').onSnapshot(s=>{classes=new Map(s.docs.map(d=>[+d.id,(d.data().list||[]).map(String)]));render()},()=>{});
-  db.collection('prayers').onSnapshot(s=>{if(s.metadata.fromCache&&!okP)return;okP=true;prayers=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>!!a.done-!!b.done||String(b.date).localeCompare(String(a.date))||String(a.name).localeCompare(String(b.name),'ko'));render()},dead);
+  db.collection('prayers').onSnapshot(s=>{if(s.metadata.fromCache&&!okP)return;okP=true;prayers=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.name).localeCompare(String(b.name),'ko'));render()},dead);
   db.collection('days').onSnapshot(s=>got(s,()=>{okD=true;days=new Map(s.docs.map(d=>[d.id,d.data()]))}),dead);
 }
 setInterval(()=>{if(ready()&&!document.hidden)render()},60000); // 시간이 지나면 자동 결석이 보이도록
