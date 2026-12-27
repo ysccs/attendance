@@ -204,10 +204,10 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 // 부서별 설정. ses는 출석 시간이고(세 개까지) 1시간 뒤에 자동 결석이 됩니다. 이름이 시각이 아니면 at에 시작 시각을 적고, 시각이 없는 모임은 다음 날 자동 결석이 됩니다. sub는 시간 옆에 보이는 모임 이름입니다. classes는 반이 보이는 순서입니다.
 const DEPTS={
   youth:{title:'용산중앙 중고등부SFC 교사보고서',ses:['09:30','11:00'],grades:['중1','중2','중3','고1','고2','고3'],classes:['중등부 남','중등부 여','고등부'],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['고등부','고1'],
-    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 중3은 고1이 되면서 고등부로 옮기고, 고3은 졸업으로 표시하고 출석표에서 빠져요. 다르게 해야 할 학생은 고치기에서 바꿔 주세요.'},
+    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 중3은 고1이 되면서 고등부로 옮기고, 고3은 청년부로 옮겨져요. 초등부에서 올라온 중1은 반 배정 전에 있으니 고치기에서 반을 정해 주세요. 다르게 해야 할 학생은 고치기에서 바꿔 주세요.'},
   kids:{title:'용산중앙 초등부 교사보고서',ses:['09:30'],grades:['초1','초2','초3','초4','초5','초6'],classes:[],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['1반','초1'],
-    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 초6은 졸업으로 표시하고 출석표에서 빠져요. 다르게 해야 할 학생은 고치기에서 바꿔 주세요.'},
-  young:{title:'용산중앙 청년부 조장보고서',ses:['11시','청년부','조모임'],at:['11:00','13:40',''],late:'조는 시작 1시간 뒤에(조모임은 다음 날)',grades:[],classes:[],staff:'조장/교역자',roles:['조장','부조장','교역자'],kid:'조원',cls:'조',lead:'조장',tch:'조장',gr:'또래',eg:['1조','01또래'],up:'조가 바뀐 사람은 고치기에서 조 이름만 바꾸면 돼요.'}};
+    up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 초6은 중1이 되어 중고등부로 옮겨져요. 다르게 해야 할 학생은 고치기에서 바꿔 주세요.'},
+  young:{title:'용산중앙 청년부 조장보고서',ses:['11시','청년부','조모임'],at:['11:00','13:40',''],late:'조는 시작 1시간 뒤에(조모임은 다음 날)',grades:[],classes:[],staff:'교역자',roles:['조장','부조장','교역자'],kid:'조원',cls:'조',lead:'조장',tch:'교역자',gr:'또래',eg:['1조','01또래'],up:'조장은 자기 조에서 함께 체크해요. 1월이 되면 고3이 조편성 전에 자동으로 들어와요. 조가 바뀐 사람은 고치기에서 조 이름만 바꾸면 되고, 지난해 날짜에는 지난해 조가 그대로 보여요.'}};
 const SES=[];let W,GRADES,ROLES,STAFF,CLASSES;const hm=l=>l.replace(/^0/,''),full=x=>x?hm(x.label)+(x.sub?' '+x.sub:''):'';
 function setDept(d){W=DEPTS[d]||DEPTS.youth;W.late=W.late||(W.cls==='조'?'조는 ':'반은 ')+(/:/.test(W.ses[0])?'시작 1시간 뒤에':'다음 날');GRADES=W.grades;ROLES=W.roles;STAFF=W.staff;CLASSES=W.classes;SES.splice(0,9,...W.ses.map((label,i)=>({key:['t0930','t1100','tgrp'][i],label,at:(W.at||W.ses)[i],sub:W.sub?.[i]||''})));
   document.body.classList.toggle('one',SES.length<2);document.body.classList.toggle('tri',SES.length>2);W.miss=['','결석이','두 시간 모두 결석한 날이','세 번 모두 결석한 날이'][SES.length];
@@ -233,24 +233,30 @@ function inYear(m,y){const i=GRADES.indexOf(m.grade),j=i+y-m.gy;if(m.grade===GRA
   if(j>=GRADES.length)return{...m,grade:GRAD,grad:true,group:i<3&&m.group.startsWith('중등부')?'고등부':m.group};
   return{...m,grade:GRADES[j],group:m.group===m.grade?GRADES[j]:i<3&&j>2&&m.group.startsWith('중등부')?'고등부':gradeCls(m.group,GRADES[j])}}
 const byRank=(a,b)=>spot([...GRADES,...ROLES],a.grade)-spot([...GRADES,...ROLES],b.grade)||a.n-b.n||a.name.localeCompare(b.name,'ko');
-let years=new Map;const inY=y=>{if(!years.has(y))years.set(y,new Map(people.map(m=>[m.id,inYear(m,y)])));return years.get(y)};
+// 해마다 조가 바뀌는 부서: yg에 "2027 / ○○ 조 / 조장 / 1" 처럼 한 줄에 한 해씩 (연도 / 반 / 학년·직분 / 순서 / 쉼). 그 해부터 이 내용으로 봅니다.
+const ygs=t=>String(t||'').split('\n').map(l=>l.split(/ \/(?: |$)/).map(x=>x.trim())).filter(l=>/^\d{4}$/.test(l[0])).map(([y,g,r,n,q])=>({y:+y,g:g||'',r:r||'',n:+n||0,q:q==='쉼'})).sort((a,b)=>a.y-b.y),ygt=l=>l.map(e=>[e.y,e.g,e.r,e.n||'',e.q?'쉼':''].join(' / ').replace(/[ /]+$/,'')).join('\n');
+const yearly=(m,y)=>{const e=ygs(m.yg).filter(e=>e.y<=y).at(-1);return e?{...m,group:e.g,grade:e.r,n:e.n||m.n,rest:e.q}:m};
+// 고칠 때: 고른 해에 맞는 줄이 있으면 그 줄만 바꿔서 지난해 조가 그대로 남게 합니다
+const fold=(o,p)=>{const l=ygs(o.yg),e=l.filter(e=>e.y<=year()).at(-1);if(!e)return p;const{group,grade,rest,gy,...b}=p;if(group!==undefined)e.g=group;if(grade!==undefined)e.r=grade;if(rest!==undefined)e.q=rest;return{...b,yg:ygt(l)}};
+let years=new Map;const inY=y=>{if(!years.has(y))years.set(y,new Map(people.map(m=>[m.id,inYear(yearly(m,y),y)])));return years.get(y)};
 // 직접 누른 기록만
 const raw=(id,d=date,k=ses)=>{const v=days.get(d)?.marks?.[k]?.[id];return v==='l'?'p':L[v]?v:''} /* 예전에 지각(l)으로 적은 기록은 출석으로 봅니다 */;
 // 자동 결석: 시작하고 AUTO분이 지났고, 같은 반에서 한 명이라도 체크했으면 빈칸을 결석으로 봅니다. 교사와 교역자는 자동으로 바꾸지 않습니다.
 // 저장하지 않고 볼 때마다 계산하므로, 늦게 온 학생은 눌러서 출석으로 바꾸면 됩니다. 등록하기 전 날짜는 세지 않습니다.
 const AUTO=60;let held=new Set;
-const prep=()=>{years=new Map;members=[...inY(year()).values()].sort(byRank);held=new Set;for(const d of days.keys())for(const x of SES)for(const m of inY(year(d)).values())if(raw(m.id,d,x.key))held.add(d+x.key+m.group)};
+const prep=()=>{years=new Map;members=[...inY(year()).values()].filter(m=>!m.from||+m.from.slice(0,4)<=year()).sort(byRank);held=new Set;for(const d of days.keys())for(const x of SES)for(const m of inY(year(d)).values())if(raw(m.id,d,x.key))held.add(d+x.key+m.group)};
 const passed=(d,k)=>{const n=new Date,t=iso(n),[h,m]=SES.find(x=>x.key===k).at.split(':');return d<t||d===t&&m!==undefined&&n.getHours()*60+n.getMinutes()>=h*60+ +m+AUTO};
 const auto1=(id,d,k)=>{const m=inY(year(d)).get(id);return!!m&&!m.grad&&!staff(m)&&!(m.from&&d<m.from)&&held.has(d+k+m.group)&&passed(d,k)};
 const mark=(id,d=date,k=ses)=>raw(id,d,k)||(auto1(id,d,k)?'a':'');
-const joined=()=>{const t=iso(new Date);return date<t?date:t};
+const joined=()=>{const t=iso(new Date);return year()>year(t)?year()+'-01-01':date<t?date:t};
 const spot=(l,v)=>{const i=l.indexOf(v);return i<0?99:i},lab=k=>SES.find(x=>x.key===k).label;
 const staff=m=>m.group===STAFF,place=m=>[m.group,m.grade].filter(Boolean).join(' ')||W.cls+' 없음',nextN=()=>Math.max(0,...members.map(m=>m.n<1e6?m.n:0))+1;
 // 반 칸에 학년만 적혀 있으면 학년으로 옮기기
-const tidy=(group,grade)=>!grade&&(GRADES.includes(group)||ROLES.includes(group))?{group:ROLES.includes(group)?STAFF:'',grade:group}:{group:group||(ROLES.includes(grade)?STAFF:''),grade:grade||''};
+const sr=x=>W.cls==='조'?x==='교역자':ROLES.includes(x);
+const tidy=(group,grade)=>!grade&&(GRADES.includes(group)||ROLES.includes(group))?{group:sr(group)?STAFF:'',grade:group}:{group:group||(sr(grade)?STAFF:''),grade:grade||''};
 // 이 기도제목이 이 사람의 것인지: 이름이 같고, 동명이인이 있으면 반까지 같아야 함
 const prays=(p,m)=>p.name===m.name&&(p.group===m.group||p.group===people.find(x=>x.id===m.id)?.group||active().filter(x=>x.name===m.name).length===1);
-const crank=g=>g===STAFF?999:g?spot(CLASSES,g):100;
+const crank=g=>g===STAFF?999:/(편성|배정) 전$/.test(g)?900:g?spot(CLASSES,g):100;
 const groups=ms=>{const g=new Map;for(const m of ms){const k=m.group;g.has(k)||g.set(k,[]);g.get(k).push(m)}const o=new Map([...g].map(([k,l])=>[k,Math.min(...l.map(m=>m.n))]));return[...g].sort((a,b)=>crank(a[0])-crank(b[0])||o.get(a[0])-o.get(b[0])||a[0].localeCompare(b[0],'ko',{numeric:true}))};
 const fail=e=>{$('warn').hidden=false;$('warn').textContent=e?.code==='quota_exceeded'?'저장 공간이 가득 차서 저장하지 못했어요.':'저장하지 못했어요. 인터넷 연결과 쓰기 권한을 확인한 뒤 다시 눌러 주세요.'};
 let q=Promise.resolve();
@@ -360,7 +366,7 @@ $('add').onsubmit=e=>{e.preventDefault();if(!ready())return;
 function openEdit(m){editing=m;const id=!!m.id;$('dt').textContent=id?'정보 고치기':'이름 추가';for(const k of['name','group','grade','cls'])$('e-'+k).value=m[k]||'';$('e-rest').textContent=m.rest?'다시 나와요':'잠시 쉬어요';$('e-rest').hidden=$('e-del').hidden=!id;clsLine();$('dlg').showModal()}
 const openAdd=group=>ready()&&openEdit({group}),clsLine=()=>$('e-cl').hidden=$('e-group').value.trim()!==STAFF;$('e-group').oninput=clsLine;
 $('roster').onclick=e=>{const m=members.find(x=>x.id===e.target.dataset.e);if(m)openEdit(m)};
-const change=p=>{const id=editing.id;$('dlg').close();run(()=>db.doc('members/'+id).update(p))};
+const change=p=>{const id=editing.id,o=people.find(m=>m.id===id);$('dlg').close();run(()=>db.doc('members/'+id).update(o?fold(o,p):p))};
 $('edit').onsubmit=e=>{e.preventDefault();const name=$('e-name').value.trim();if(!name)return;const v={name,...tidy($('e-group').value.trim(),$('e-grade').value.trim())};v.cls=v.group===STAFF?$('e-cls').value.trim():'';
   if(editing.id){const same=v.group===editing.group&&v.grade===editing.grade;if(same){delete v.group;delete v.grade}else v.gy=year();return change({...v,sample:false})}
   if(members.some(m=>m.name===name&&m.group===v.group))return toast('이미 있는 이름이에요.');
@@ -551,7 +557,7 @@ function commit(){let bad=0;eachState((k,[,b])=>bad+=b?1:0);if(bad||!ready()||!o
   let nn=nextN();const newM=m=>{const key=keyM(m);if(!made.has(key))made.set(key,put1(db.collection('members'),{name:m.name,group:m.group,grade:m.grade,cls:'',n:nn++,gy:year(),from:joined(),rest:false}));return made.get(key)};
   const dayW=p.days.map(d=>({d,l:d.marks.filter(k=>k.on).map(k=>({w:who(k),k}))}));
   for(const m of p.members){if(m.act==='add')newM(m);
-    if(m.act==='move'){const id=real().find(x=>x.name===m.name).id,o=people.find(x=>x.id===id);ops.push(()=>db.doc('members/'+o.id).update({group:m.group,grade:m.grade,gy:year()}));undo.push(()=>db.doc('members/'+o.id).update({group:o.group,grade:o.grade,gy:o.gy}))}}
+    if(m.act==='move'){const id=real().find(x=>x.name===m.name).id,o=people.find(x=>x.id===id);ops.push(()=>db.doc('members/'+o.id).update(fold(o,{group:m.group,grade:m.grade,gy:year()})));undo.push(()=>db.doc('members/'+o.id).update({group:o.group,grade:o.grade,gy:o.gy,yg:o.yg}))}}
   const now={},old={}; // 날짜 하나를 한 번에 저장
   for(const{d,l}of dayW)for(const{w,k}of l){const id=w.id||made.get(w.key)||newM(w.create);
     ((now[d.date]??={})[d.ses]??={})[id]=k.s;const o=(old[d.date]??={})[d.ses]??={};o[id]??=w.id?raw(id,d.date,d.ses):''}
@@ -584,7 +590,7 @@ async function start(s){
   c.use('downloads').then(d=>{downloads=d;render()});
   const dead=()=>{clearTimeout(timer);okM=okD=false;slow('기록과 연결이 끊어졌어요. 페이지를 새로 열어 주세요.')};
   const got=(s,f)=>{if(s.metadata.fromCache&&!ready())return;f();if(ready()){if(!s.metadata.fromCache){clearTimeout(timer);if(slowed){slowed=false;$('warn').hidden=true}}render()}};
-  db.collection('members').onSnapshot(s=>got(s,()=>{okM=true;people=s.docs.map(d=>{const x=d.data();return{...x,id:d.id,name:String(x.name||'이름 없음'),group:String(x.group||''),grade:String(x.grade||(GRADES.includes(x.group)?x.group:'')),cls:String(x.cls||''),n:Number(x.n)||1e6,gy:Number(x.gy)||new Date().getFullYear(),from:/^\d{4}-\d\d-\d\d$/.test(x.from)?x.from:''}})}),dead);
+  db.collection('members').onSnapshot(s=>got(s,()=>{okM=true;people=s.docs.map(d=>{const x=d.data();return{...x,id:d.id,name:String(x.name||'이름 없음'),group:String(x.group||''),grade:String(x.grade||(GRADES.includes(x.group)?x.group:'')),cls:String(x.cls||''),yg:String(x.yg||''),n:Number(x.n)||1e6,gy:Number(x.gy)||new Date().getFullYear(),from:/^\d{4}-\d\d-\d\d$/.test(x.from)?x.from:''}})}),dead);
   db.collection('prayers').onSnapshot(s=>{if(s.metadata.fromCache&&!okP)return;okP=true;prayers=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>!!a.done-!!b.done||String(b.date).localeCompare(String(a.date))||String(a.name).localeCompare(String(b.name),'ko'));render()},dead);
   db.collection('days').onSnapshot(s=>got(s,()=>{okD=true;days=new Map(s.docs.map(d=>[d.id,d.data()]))}),dead);
 }
