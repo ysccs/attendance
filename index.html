@@ -231,7 +231,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const DEPTS={
   youth:{title:'용산중앙 중고등부SFC 교사보고서',ses:['09:30','11:00'],grades:['중1','중2','중3','고1','고2','고3'],classes:['중등부 남','중등부 여','고등부'],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['고등부','고1'],
     up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 중3은 고1이 되면서 고등부로 옮기고, 고3은 청년부로 옮겨져요. 초등부에서 올라온 중1은 반 배정 전에 있으니 수정에서 반을 정해 주세요. 다르게 해야 할 학생은 수정에서 바꿔 주세요.'},
-  kids:{title:'용산중앙 초등부 교사보고서',ses:['09:30'],grades:['초1','초2','초3','초4','초5','초6'],classes:[],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['1반','초1'],
+  kids:{title:'용산중앙 초등부 교사보고서',ses:['09:30','11:00'],opt:['t1100'],grades:['초1','초2','초3','초4','초5','초6'],classes:[],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['1반','초1'],
     up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 초6은 중1이 되어 중고등부로 옮겨져요. 다르게 해야 할 학생은 수정에서 바꿔 주세요.'},
   young:{title:'용산중앙 청년부 조장보고서',ses:['11시','청년부','조모임'],at:['11:00','13:40',''],late:'조는 시작 1시간 뒤에(조모임은 다음 날)',grades:[],classes:[],staff:'교역자',roles:['조장','부조장','교역자'],kid:'조원',cls:'조',lead:'조장',tch:'교역자',gr:'또래',eg:['1조','01또래'],up:'조장은 자기 조에서 함께 체크해요. 1월이 되면 고3이 조편성 전에 자동으로 들어와요. 조가 바뀐 사람은 수정에서 조 이름만 바꾸면 되고, 지난해 날짜에는 지난해 조가 그대로 보여요.'}};
 const SES=[];let W,GRADES,ROLES,STAFF,CLASSES;const hm=l=>l.replace(/^0/,''),full=x=>x?hm(x.label)+(x.sub?' '+x.sub:''):'';
@@ -350,8 +350,8 @@ function render(){if(drag?.on)return;
 }
 const recorded=()=>[...days.keys()].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)&&members.some(m=>SES.some(x=>raw(m.id,d,x.key)))).sort();
 const rate=(m,ds,k)=>{const v=ds.map(d=>mark(m.id,d,k)).filter(Boolean);return v.length?Math.round(v.filter(x=>x!=='a').length/v.length*100)+'%':'–'};
-// 하루 전체: 한 번이라도 왔으면 참석, 두 시간 모두 결석이면 결석, 그 밖에는 판단하지 않음
-const whole=(m,d)=>{const v=SES.map(x=>mark(m.id,d,x.key));return v.includes('p')?'p':v.every(x=>x==='a')?'a':''};
+// 하루 전체: 한 번이라도 왔으면 참석, 두 시간 모두 결석이면 결석, 그 밖에는 판단하지 않음. 초등부 11:00는 그 반이 체크한 날만 셉니다 (전에는 9:30만 체크했음)
+const whole=(m,d)=>{const g=inY(year(d)).get(m.id)?.group,v=SES.filter(x=>!W.opt?.includes(x.key)||held.has(d+x.key+g)).map(x=>mark(m.id,d,x.key));return v.includes('p')?'p':v.every(x=>x==='a')?'a':''};
 const streak=(m,ds)=>{const v=ds.map(d=>whole(m,d)).filter(Boolean);let n=0;while(n<v.length&&v[v.length-1-n]==='a')n++;return n};
 function stats(ms){
   const ds=recorded(),last=ds.slice(-8),kids=ms.filter(m=>!staff(m));
@@ -368,7 +368,7 @@ function week(gs,kids,tch){
   put('wn',ym.map(m=>`<button data-m="${m}" data-k="w${m}">${mon(m)}</button>`).join(''));
   $('wh').nextElementSibling.nextElementSibling.hidden=!ds.length;
   const both=f=>ds.map(d=>SES.map((x,i)=>`<td${i?'':' class="s"'}>${f(d,x.key)}</td>`).join('')).join('');
-  const tot=(t,l)=>l.length?`<tr class="tt"><th scope="row">${t}</th>${both((d,k)=>l.filter(m=>mark(m.id,d,k)==='p').length)}</tr>`:'';
+  const tot=(t,l)=>l.length?`<tr class="tt"><th scope="row">${t}</th>${both((d,k)=>{const v=l.map(m=>mark(m.id,d,k)).filter(Boolean);return v.length?v.filter(x=>x==='p').length:'–'})}</tr>`:'';
   const part=l=>l.map(([g,p])=>`<tr class="cl"><th scope="row">${esc(g||W.cls+' 없음')}</th>${ds.map(d=>`<td colspan="${SES.length}" class="s"><button data-d="${d}" data-k="d${esc(g)+d}" aria-label="${short(d)} 출석체크로 가기">${short(d)}</button></td>`).join('')}</tr>`+p.map(m=>`<tr><th scope="row"><button class="nm" data-who="${esc(m.id)}">${esc(m.name)}<small>${esc(m.grade)}</small></button></th>${both((d,k)=>{const v=mark(m.id,d,k);return`<i class="${v||'x'}" role="img" aria-label="${L[v]||'체크 전'}"></i>`})}</tr>`).join('')).join('');
   put('wk',ds.length?`<table><thead><tr><th scope="row"></th>${ym.map(m=>`<th colspan="${ds.filter(d=>d.startsWith(m)).length*SES.length}" class="s mo" data-mo="${m}"><span>${mon(m)}</span></th>`).join('')}</tr><tr><th scope="row"></th>${ds.map(()=>SES.map((x,i)=>`<th${i?'':' class="s"'}>${hm(x.label)}</th>`).join('')).join('')}</tr></thead><tbody>${part(gs.filter(g=>g[0]!==STAFF))}${tot(W.kid+' 합계',members.filter(m=>!staff(m)))}${part(gs.filter(g=>g[0]===STAFF))}${tot(W.tch+' 합계',members.filter(staff))}</tbody></table>${members.some(m=>(m.rest||m.grad)&&ds.some(d=>SES.some(x=>raw(m.id,d,x.key))))?'<p class="soft" style="position:sticky;left:0;max-width:300px">합계에는 졸업했거나 쉬는 사람의 지난 기록도 들어 있어요.</p>':''}`:'<p class="soft">아직 체크한 출석이 없어요. 출석을 체크하면 여기에 나타나요.</p>');
 }
