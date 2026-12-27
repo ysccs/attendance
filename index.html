@@ -52,6 +52,13 @@ section{background:var(--bg);border-radius:20px;box-shadow:var(--lift);padding:2
 .one{--s2:0px}.one .ck .hd .ph{grid-area:ps}.one #wk .cl td{min-width:48px}.one #wk .cl button{white-space:nowrap}.one #tot{grid-template-columns:1fr}.one .ckey{display:none}.ck .hd span small{display:block;margin:0}
 /* 보기만 하는 사람 */
 .ro .ed,.ro #t-up,.ro .add,.ro .how,.ro #noted,.ro .ck li:has([data-all]),.ro #prays .row,.ro #roster button:not(.nm){display:none}.ro .cnl:has(.cn:placeholder-shown){display:none}.ro .mk,.ro .pt{pointer-events:none}
+/* 이름을 끌어서 순서 바꾸기 */
+.ck .nm{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ck .drag{background:var(--tint);border-radius:12px;box-shadow:0 0 0 2px var(--blue)}.dragging,.dragging *{cursor:grabbing!important}
+/* 교사: 명단과 반은 교역자가 고치고, 교사는 반에 새친구만 추가합니다 */
+.nl .ld,.nl #t-up,.nl .nonew,.nl #edit label:has(#e-group),.nl #roster button:not(.nm),.nl #wh-e{display:none!important}
+#cls li>span:first-child{flex:1}#cls .row{flex-wrap:nowrap;gap:6px}#cls .row button{padding:0 12px}#cnew{display:flex;gap:8px;margin-top:14px}#cnew button{flex:none}
+#cd{width:min(520px,calc(100% - 32px));max-height:88vh;overflow:auto}#cd fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#cd legend{padding:0;margin-bottom:8px;font-weight:500}#cd p{margin:0}#cd p:empty{display:none}
+.pk{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--fill);cursor:pointer;font-weight:500}.pk small{color:var(--soft);font-weight:400}.pk input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}.pk:has(:checked){background:var(--blue);color:var(--onfill)}.pk:has(:checked) small{color:inherit}.pk:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));column-gap:40px;padding:0;margin:0;list-style:none}
 .list li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;min-height:60px}
 button.nm{background:none;border-radius:8px;padding:0;min-height:44px;text-align:left}.wk button.nm small{display:inline}#who b{display:block;font-size:26px;letter-spacing:-.01em}#who a{display:flex;align-items:center;justify-content:center;min-height:52px;flex:1;border-radius:12px;background:var(--fill);font-weight:700;text-decoration:none;color:inherit;padding:0 16px}#who a.main{background:var(--blue);color:var(--onfill)}#who .row+.row{margin-top:8px}#who p{margin:0}#wh-b{margin:0 0 16px!important}#who b{margin:14px 0 4px}
@@ -123,7 +130,7 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <main class="in">
 <p id="warn" class="call" role="status" hidden></p>
 <div class="row sample" id="sample" hidden><span>지금 보이는 이름과 기록은 연습용 예시예요.</span><button id="clear">예시 모두 지우기</button></div>
-<div id="v-check"><div class="row chips" id="chips"></div><p class="soft how">한 번 누르면 출석, 다시 누르면 결석이에요. 한 명이라도 체크한 <span data-w="late"></span> 남은 칸이 자동으로 결석이 돼요.<span class="stf"> <span data-w="staff"></span>는 자동으로 바뀌지 않아요.</span> 이름을 누르면 전화번호와 생년월일이 보여요.</p><div id="groups"></div>
+<div id="v-check"><div class="row chips" id="chips"></div><p class="soft how">한 번 누르면 출석, 다시 누르면 결석이에요. 한 명이라도 체크한 <span data-w="late"></span> 남은 칸이 자동으로 결석이 돼요.<span class="stf"> <span data-w="staff"></span>는 자동으로 바뀌지 않아요.</span> 이름을 누르면 전화번호와 생년월일이 보이고<span class="ed">, 길게 눌러 위아래로 끌면 순서가 바뀌어요</span>.</p><div id="groups"></div>
 <section><h2>부서 전체 특이사항</h2><textarea id="note" rows="3" aria-label="특이사항" placeholder="새 친구, 행사, 광고 등"></textarea><p class="soft" id="noted">적으면 자동으로 저장돼요.</p></section>
 <section><h2>부서 전체 기도제목</h2><div id="dept"></div></section></div>
 <div id="v-week" hidden><section><h2 id="wh">출석현황</h2><div class="row chips" id="wn" role="group" aria-label="달 바로가기"></div><p class="soft key"><span><i class="p"></i> 출석</span><span><i class="a"></i> 결석</span><span><i class="x"></i> 체크 전</span><span>옆으로 밀면 지난주가 보여요. 날짜를 누르면 그날 출석체크로 가요.</span></p><div class="wk" id="wk" tabindex="0" role="region" aria-label="주별 출석표"></div></section></div>
@@ -142,11 +149,12 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <p class="soft" id="u-note">올린 자료는 정리를 위해 Claude에게 보내져요. 원본 파일은 이 출석부에 저장하지 않고, 확인을 마친 내용만 저장해요. 읽을 때마다 관리자의 Claude API 요금이 조금 나가요.</p></section>
 <section id="u-rv" hidden></section></div>
 <div id="v-roster" hidden>
-<section class="ed"><h2>사람 추가</h2><form id="add"><label><span data-w="cls"></span><input id="a-group" list="gl" maxlength="30" placeholder="예: 고등부" autocomplete="off"></label><datalist id="gl"></datalist><label><span><span data-w="gr"></span> 또는 직분</span><input id="a-grade" list="rl" maxlength="10" placeholder="예: 고1" autocomplete="off"></label><datalist id="rl"></datalist><label>이름 (한 줄에 한 명씩)<textarea id="a-names" rows="4"></textarea></label><button class="main">명단에 추가</button></form></section>
+<section class="ed ld"><h2>사람 추가</h2><form id="add"><label><span data-w="cls"></span><input id="a-group" list="gl" maxlength="30" placeholder="예: 고등부" autocomplete="off"></label><datalist id="gl"></datalist><label><span><span data-w="gr"></span> 또는 직분</span><input id="a-grade" list="rl" maxlength="10" placeholder="예: 고1" autocomplete="off"></label><datalist id="rl"></datalist><label>이름 (한 줄에 한 명씩)<textarea id="a-names" rows="4"></textarea></label><button class="main">명단에 추가</button></form></section>
+<section class="ed ld"><h2><span data-w="cls"></span> 관리</h2><p class="soft" id="chow"></p><ul class="list" id="cls"></ul><form id="cnew"><input id="c-new" maxlength="30" autocomplete="off" required><button class="main" id="c-add"></button></form></section>
 <section><h2 id="rcount">명단</h2><p class="soft" data-w="up"></p><ul class="list" id="roster"></ul></section>
 <p class="soft">실명은 개인정보예요. 이 부서의 비밀번호를 아는 사람은 명단과 기록을 모두 보고 고칠 수 있으니, 함께 맡은 선생님에게만 알려 주세요.</p></div>
 <div class="row"><button id="out" hidden>로그아웃</button><button id="pw" hidden>비밀번호 바꾸기</button></div></main>
-<dialog id="pwd" aria-labelledby="pwt"><form id="pwf"><h2 id="pwt">비밀번호 바꾸기</h2><label>누구의 비밀번호<select id="pw-who"><option value="kids">초등부</option><option value="youth">중고등부</option><option value="young">청년부</option><option value="pastor">담임목사</option><option value="admin">관리자</option></select></label><label>새 비밀번호 (8자 이상)<input type="password" id="pw-1" minlength="8" maxlength="200" autocomplete="new-password" required></label><label>한 번 더<input type="password" id="pw-2" maxlength="200" autocomplete="new-password" required></label><p id="pw-msg" role="status" style="margin:0"></p><div class="row"><button class="main" id="pw-go">저장</button><button type="button" id="pw-x">닫기</button></div></form></dialog>
+<dialog id="pwd" aria-labelledby="pwt"><form id="pwf"><h2 id="pwt">비밀번호 바꾸기</h2><label>누구의 비밀번호<select id="pw-who"></select></label><label>새 비밀번호 (8자 이상)<input type="password" id="pw-1" minlength="8" maxlength="200" autocomplete="new-password" required></label><label>한 번 더<input type="password" id="pw-2" maxlength="200" autocomplete="new-password" required></label><p id="pw-msg" role="status" style="margin:0"></p><div class="row"><button class="main" id="pw-go">저장</button><button type="button" id="pw-x">닫기</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">되돌리기</button></div>
 <dialog id="ud" aria-labelledby="udt"><form id="uf"><h2 id="udt"></h2>
 <div data-k="photo"><button type="button" id="u-cam">사진 찍어 올리기</button><input type="file" id="u-shot" accept="image/*" capture="environment" hidden><button type="button" id="u-alb">사진 고르기</button><input type="file" id="u-img" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden><p class="soft">글씨가 작은 표는 나눠 찍으면 더 잘 읽어요.</p></div>
@@ -155,14 +163,15 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <ul id="files"></ul><p id="u-msg" role="status"></p>
 <div class="row"><button class="main" id="u-go">올리기</button><button type="button" id="u-stop" hidden>멈추기</button><button type="button" id="u-x">닫기</button></div></form></dialog>
 <dialog id="dlg" aria-labelledby="dt"><form id="edit"><h2 id="dt">정보 고치기</h2><label>이름<input id="e-name" maxlength="40" required autocomplete="off"></label><label><span data-w="cls"></span><input id="e-group" list="gl" maxlength="30" autocomplete="off"></label><label><span><span data-w="gr"></span> 또는 직분</span><input id="e-grade" list="rl" maxlength="10" autocomplete="off"></label><label>전화번호<input id="e-ph" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000"></label><label>생년월일<input id="e-bd" maxlength="20" inputmode="numeric" autocomplete="off" placeholder="예: 2012-03-05"></label><label id="e-cl"><span>담당 <span data-w="cls"></span> (<span data-w="lead"></span>만)</span><input id="e-cls" list="gl" maxlength="30" autocomplete="off"></label><div class="row"><button class="main">저장</button><button type="button" id="e-rest"></button><button type="button" id="e-del" class="call">명단에서 삭제</button><button type="button" id="e-x">닫기</button></div></form></dialog>
+<dialog id="cd" aria-labelledby="cdt"><form id="cf"><h2 id="cdt"></h2><label>이름<input id="c-name" maxlength="30" required autocomplete="off"></label><fieldset id="c-t"></fieldset><fieldset id="c-s"></fieldset><p class="soft" id="c-hint"></p><p class="call" id="c-msg" role="alert"></p><div class="row"><button class="main">저장</button><button type="button" id="c-del" class="call">삭제</button><button type="button" id="c-x">닫기</button></div></form></dialog>
 <dialog id="who" aria-labelledby="wht"><h2 id="wht"></h2><p class="soft" id="wh-p"></p><b id="wh-n"></b><p id="wh-b"></p><div class="row" id="wh-c"><a class="main" id="wh-t">전화 걸기</a></div><div class="row"><button id="wh-e" class="ed"></button><button id="wh-x">닫기</button></div></dialog>
 <dialog id="pd" aria-labelledby="pdt"><form id="pdf"><h2 id="pdt"></h2><label>기도제목, 심방현황, 심방계획<textarea id="pd-text" rows="4" maxlength="2000" required></textarea></label><div class="row"><button class="main">저장</button><button type="button" id="pd-done">응답받았어요 / 마쳤어요</button><button type="button" id="pd-del" class="call">삭제</button><button type="button" id="pd-x">닫기</button></div></form></dialog>
 <script>
 // 웹사이트용 연결 코드: 로그인하고, 구글 시트에 있는 기록을 읽고 씁니다.
 {
 const KEY='attendance-token',el=i=>document.getElementById(i);
-let token='',ver=0,S=new Map(),subs=[],queue=[],flying=[],busy=false,ai=false,gate=null,dept='',role='',edit=true;
-const NAMES={kids:'초등부',youth:'중고등부',young:'청년부',pastor:'담임목사',admin:'관리자'};let mine=[];
+let token='',ver=0,S=new Map(),subs=[],queue=[],flying=[],busy=false,ai=false,gate=null,dept='',role='',edit=true,lead=true;
+const NAMES={kids:'초등부',youth:'중고등부',young:'청년부',pastor:'담임목사',admin:'관리자',kidsm:'초등부 교역자',youthm:'중고등부 교역자',youngm:'청년부 교역자'},base=r=>r.replace(/m$/,''),tch=r=>r==='young'?'청년부 조장':NAMES[r]+' 교사';let mine=[];
 try{token=localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||''}catch{}
 const keep=(t,long)=>{token=t;try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);if(t)(long?localStorage:sessionStorage).setItem(KEY,t)}catch{}};
 const API='https://script.google.com/macros/s/AKfycbwjwWr1QOA31Yze0BCh50-2Q1xqC3CUYcOHgxJlBYrwaAiaeGRCAE2jb0ZpOMCkF6tQ/exec'; // 화면을 다른 주소에 둘 때만 채웁니다 (build.py)
@@ -171,24 +180,26 @@ const chosen=()=>document.querySelector('[name=who]:checked')?.value||'';
 const step=()=>{const w=chosen();el('l-in').hidden=!w;el('l-lab').textContent=w?NAMES[w]+' 비밀번호':'';el('l-msg').textContent=''};
 el('l-who').onchange=()=>{step();el('l-pw').value='';el('l-pw').focus()};
 const login=()=>gate||=new Promise(done=>{el('login').hidden=false;document.body.classList.add('locked');el('l-pw').value='';
-  let w=role;try{w||=localStorage.getItem('attendance-who')}catch{}const i=w&&document.querySelector(`[name=who][value="${CSS.escape(w)}"]`);if(i)i.checked=true;step();
+  let w=base(role);try{w||=localStorage.getItem('attendance-who')}catch{}const i=w&&document.querySelector(`[name=who][value="${CSS.escape(w)}"]`);if(i)i.checked=true;step();
   el('lf').onsubmit=async e=>{e.preventDefault();const b=el('l-go'),w=chosen();if(!w)return;b.disabled=true;el('l-msg').textContent='확인하고 있어요.';
     try{const r=await server('login',w,el('l-pw').value);if(!r.ok){el('l-msg').textContent=r.msg;return}
       keep(r.token,el('l-keep').checked);try{localStorage.setItem('attendance-who',w)}catch{}el('l-pw').value='';el('l-msg').textContent='';
-      const moved=role&&role!==w;gate=null;if(moved){subs=[];S.clear();queue=[];document.body.innerHTML='<main class="in"><h1>다른 부서로 로그인했어요</h1><p>링크를 새로 열어 주세요.</p></main>';return}
+      const moved=role&&base(role)!==w;gate=null;if(moved){subs=[];S.clear();queue=[];document.body.innerHTML='<main class="in"><h1>다른 부서로 로그인했어요</h1><p>링크를 새로 열어 주세요.</p></main>';return}
       el('login').hidden=true;document.body.classList.remove('locked');done()}
     catch{el('l-msg').textContent='연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}finally{b.disabled=false}}});
 const api=async(fn,...a)=>{for(;;){if(!token)await login();const r=await server(fn,token,...a);if(!r||r.auth!==false)return r;keep('');}};
-const mix=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'?mix(o[k]||{},b[k]):b[k];return o};
+const mix=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?mix(o[k]||{},b[k]):b[k];return o};
 const apply=o=>{if(o.op==='delete')S.delete(o.path);else if(o.op==='set')S.set(o.path,o.data);else S.set(o.path,mix(S.get(o.path)||{},o.data))};
 const snap=c=>({docs:[...S].filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),exists:true,data:()=>v})),metadata:{fromCache:false}});
 const fire=()=>subs.forEach(([c,f])=>f(snap(c)));
-const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;S=new Map(Object.entries(r.docs));[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire()};
+const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();S=new Map(Object.entries(r.docs));[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire()};
 async function flush(){if(busy||!queue.length)return;busy=true;const d=queue[0].d,n=queue.findIndex(q=>q.d!==d);flying=queue.splice(0,Math.min(400,n<0?400:n));const now=flying;
   try{const r=await api('write',now.map(q=>q.o),d);if(!r.ok)throw{code:'invalid_argument',message:r.msg};now.forEach(q=>q.ok())}
   catch(e){flying=[];ver=0;now.forEach(q=>q.no(e));api('load',0,dept).then(take,()=>{})}
   flying=[];busy=false;flush()}
-const send=o=>new Promise((ok,no)=>{if(!edit)return no({code:'read_only'});apply(o);queue.push({o,ok,no,d:dept});fire();setTimeout(flush,60)});
+const send=o=>new Promise((ok,no)=>{if(!edit||!lead&&!/^(days|prayers|orders)\//.test(o.path)&&!(o.op==='set'&&o.path.startsWith('members/')&&!S.has(o.path)))return no({code:'read_only'});apply(o);queue.push({o,ok,no,d:dept});fire();setTimeout(flush,60)});
+// 비밀번호 바꾸기: 관리자는 모두, 교역자는 자기 부서의 둘만
+const pwOf=()=>{const l=role==='admin'?['kids','kidsm','youth','youthm','young','youngm','pastor','admin']:role.endsWith('m')?[base(role),role]:[],h=l.map(k=>`<option value="${k}">${DEPT3.includes(k)?tch(k):NAMES[k]}</option>`).join(''),e=el('pw-who');if(e._h!==h)e.innerHTML=e._h=h;el('pw').hidden=!l.length},DEPT3=['kids','youth','young'];
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(b=>'abcdefghijklmnopqrstuvwxyz234567'[b%32]).join('');
 const doc=path=>({id:path.split('/')[1],get:async()=>({exists:S.has(path),data:()=>S.get(path)}),set:data=>send({op:'set',path,data}),update:data=>send({op:'merge',path,data}),merge:data=>send({op:'merge',path,data}),delete:()=>send({op:'delete',path})});
 const db={bulk:true,doc,collection:c=>({doc:id=>doc(c+'/'+(id||uid())),onSnapshot:f=>{subs.push([c,f]);setTimeout(()=>f(snap(c)),0)}})};
@@ -198,15 +209,15 @@ sample.json=async(prompt,{images=[],signal}={})=>{const stop=new Promise((_,no)=
 const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
 // 부서 바꾸기 (담임목사, 관리자): 새 부서 자료를 받은 다음에 화면을 바꿉니다
 const pick=async(d,ready)=>{const r=await api('load',0,d);if(!r.docs)throw{code:'unavailable'};dept=d;ready();take(r)};
-window.claude={get dept(){return dept},get role(){return role},get edit(){return edit},get depts(){return mine.map(d=>[d,NAMES[d]])},get who(){return NAMES[role]},pick,noAI:'사진 읽기가 아직 꺼져 있어요. 관리자가 구글 시트의 출석부 메뉴에서 Claude API 키를 넣으면 켜져요. 글 올리기와 파일 올리기는 지금도 쓸 수 있어요.',
+window.claude={get dept(){return dept},get role(){return role},get edit(){return edit},get lead(){return lead},get depts(){return mine.map(d=>[d,NAMES[d]])},get who(){return NAMES[role]},pick,noAI:'사진 읽기가 아직 꺼져 있어요. 관리자가 구글 시트의 출석부 메뉴에서 Claude API 키를 넣으면 켜져요. 글 올리기와 파일 올리기는 지금도 쓸 수 있어요.',
   use:async n=>n==='db'?db:n==='downloads'?downloads:n==='sample'&&ai?sample:null,
   hot:{ready:async f=>{for(;;)try{const r=await api('load',0,dept);take(r);document.body.classList.remove('locked');break}catch{el('sum').textContent='연결하지 못했어요. 10초 뒤에 다시 해 볼게요.';await new Promise(r=>setTimeout(r,10000))}
-    el('out').hidden=false;el('pw').hidden=role!=='admin';f();
+    el('out').hidden=false;pwOf();f();
     setInterval(async()=>{if(document.hidden||busy||queue.length||gate)return;try{const v=ver,r=await api('load',v,dept);if(!busy&&!queue.length)take(r)}catch{}},20000)}}};
 el('l-show').onclick=()=>{const p=el('l-pw'),on=p.type==='password';p.type=on?'text':'password';el('l-show').textContent=on?'가리기':'보기'};
 el('pw').onclick=()=>{el('pwf').reset();el('pw-msg').textContent='';el('pwd').showModal()};el('pw-x').onclick=()=>el('pwd').close();
 el('pwf').onsubmit=async e=>{e.preventDefault();const w=el('pw-who').value,a=el('pw-1').value,m=t=>el('pw-msg').textContent=t;if(a!==el('pw-2').value)return m('두 비밀번호가 서로 달라요.');
-  el('pw-go').disabled=true;m('저장하고 있어요.');try{const r=await api('changePassword',w,a);if(!r.ok)return m(r.msg);el('pwf').reset();m(NAMES[w]+' 비밀번호를 바꿨어요. 쓰던 기기에서는 새 비밀번호로 다시 로그인해야 해요.')}catch{m('저장하지 못했어요. 다시 눌러 주세요.')}finally{el('pw-go').disabled=false}};
+  el('pw-go').disabled=true;m('저장하고 있어요.');try{const r=await api('changePassword',w,a);if(!r.ok)return m(r.msg);el('pwf').reset();m((DEPT3.includes(w)?tch(w):NAMES[w])+' 비밀번호를 바꿨어요. 쓰던 기기에서는 새 비밀번호로 다시 로그인해야 해요.')}catch{m('저장하지 못했어요. 다시 눌러 주세요.')}finally{el('pw-go').disabled=false}};
 el('out').onclick=()=>{keep('');subs=[];S.clear();document.body.innerHTML='<main class="in"><h1>로그아웃했어요</h1><p>다시 쓰려면 링크를 새로 열어 주세요.</p></main>'};
 }
 </script>
@@ -240,23 +251,28 @@ const active=()=>members.filter(m=>!m.rest&&!m.grad);
 // ── 해가 바뀌면 학년 올리기 ── people은 저장된 그대로(gy는 그 학년의 기준 연도), members는 고른 날짜의 연도에 맞춘 모습입니다.
 // 저장된 값은 고치지 않고 볼 때마다 계산하므로 지난해 날짜를 고르면 지난해 학년과 반이 그대로 보입니다.
 const year=(d=date)=>+d.slice(0,4),GRAD='졸업';
-const gradeCls=(g,gr)=>{if(!/^\d[\d,·~\s]*학년$/.test(g))return g;const n=gr.replace(/\D/g,''),h=x=>(x.match(/\d/g)||[]).includes(n);return h(g)?g:people.map(p=>p.group).find(x=>/^\d[\d,·~\s]+학년$|^\d학년$/.test(x)&&h(x))||n+'학년'};
+const gradeCls=(g,gr,y)=>{if(!/^\d[\d,·~\s]*학년$/.test(g))return g;const n=gr.replace(/\D/g,''),h=x=>(x.match(/\d/g)||[]).includes(n);return h(g)?g:[...clist(y),...people.map(p=>p.group)].find(x=>/^\d[\d,·~\s]+학년$|^\d학년$/.test(x)&&h(x))||n+'학년'};
+// 교역자가 정한 반과 순서. 해마다 따로 적고, 적지 않은 해는 가장 가까운 지난해 것을 씁니다 (조는 해마다 새로 짜므로 그 해 것만)
+let classes=new Map;const clist=(y=year())=>classes.get(W.cls==='조'?y:[...classes.keys()].filter(k=>k<=y).sort().at(-1))||[];
 function inYear(m,y){const i=GRADES.indexOf(m.grade),j=i+y-m.gy;if(m.grade===GRAD)return{...m,grad:y>=m.gy};if(i<0||m.group===STAFF||j===i||j<0)return m;
   if(j>=GRADES.length)return{...m,grade:GRAD,grad:true,group:i<3&&m.group.startsWith('중등부')?'고등부':m.group};
-  return{...m,grade:GRADES[j],group:m.group===m.grade?GRADES[j]:i<3&&j>2&&m.group.startsWith('중등부')?'고등부':gradeCls(m.group,GRADES[j])}}
+  return{...m,grade:GRADES[j],group:m.group===m.grade?GRADES[j]:i<3&&j>2&&m.group.startsWith('중등부')?'고등부':gradeCls(m.group,GRADES[j],y)}}
 const byRank=(a,b)=>spot([...GRADES,...ROLES],a.grade)-spot([...GRADES,...ROLES],b.grade)||a.n-b.n||a.name.localeCompare(b.name,'ko');
-// 해마다 조가 바뀌는 부서: yg에 "2027 / ○○ 조 / 조장 / 1" 처럼 한 줄에 한 해씩 (연도 / 반 / 학년·직분 / 순서 / 쉼). 그 해부터 이 내용으로 봅니다.
-const ygs=t=>String(t||'').split('\n').map(l=>l.split(/ \/(?: |$)/).map(x=>x.trim())).filter(l=>/^\d{4}$/.test(l[0])).map(([y,g,r,n,q])=>({y:+y,g:g||'',r:r||'',n:+n||0,q:q==='쉼'})).sort((a,b)=>a.y-b.y),ygt=l=>l.map(e=>[e.y,e.g,e.r,e.n||'',e.q?'쉼':''].join(' / ').replace(/[ /]+$/,'')).join('\n');
-const yearly=(m,y)=>{const e=ygs(m.yg).filter(e=>e.y<=y).at(-1);return e?{...m,group:e.g,grade:e.r,n:e.n||m.n,rest:e.q}:m};
-// 고칠 때: 고른 해에 맞는 줄이 있으면 그 줄만 바꿔서 지난해 조가 그대로 남게 합니다
-const fold=(o,p)=>{const l=ygs(o.yg),e=l.filter(e=>e.y<=year()).at(-1);if(!e)return p;const{group,grade,rest,gy,...b}=p;if(group!==undefined)e.g=group;if(grade!==undefined)e.r=grade;if(rest!==undefined)e.q=rest;return{...b,yg:ygt(l)}};
+// 해마다 조가 바뀌는 부서: yg에 "2027 / ○○ 조 / 조장 / 1" 처럼 한 줄에 한 해씩 (연도 / 반 / 학년·직분 / 순서 / 쉼 / 담당 반). 그 해부터 이 내용으로 봅니다. 담당 반이 -이면 없음입니다.
+const ygs=t=>String(t||'').split('\n').map(l=>l.split(/ \/(?: |$)/).map(x=>x.trim())).filter(l=>/^\d{4}$/.test(l[0])).map(([y,g,r,n,q,c])=>({y:+y,g:g||'',r:r||'',n:+n||0,q:q==='쉼',c:c?c==='-'?'':c:undefined})).sort((a,b)=>a.y-b.y),ygt=l=>l.map(e=>[e.y,e.g,e.r,e.n||'',e.q?'쉼':'',e.c===undefined?'':e.c||'-'].join(' / ').replace(/[ /]+$/,'')).join('\n');
+const yearly=(m,y)=>{const e=ygs(m.yg).filter(e=>e.y<=y).at(-1);return e?{...m,group:e.g,grade:e.r,n:e.n||m.n,rest:e.q,gy:e.y,cls:e.c??m.cls}:m};
+// 고칠 때: 처음 적은 해보다 뒤의 해를 보고 있으면 그 해의 줄에만 적어서, 지난해 반과 학년이 그대로 남게 합니다
+const fold=(o,p)=>{const y=year(),l=ygs(o.yg);let e=l.filter(e=>e.y<=y).at(-1);if(!e&&y<=o.gy)return p;
+  const{group,grade,rest,cls,gy,...b}=p,now=inY(y).get(o.id),ch={group,grade,rest,cls};if(!Object.keys(ch).some(k=>ch[k]!==undefined&&ch[k]!==(now[k]??(k==='rest'?false:''))))return b;
+  if(!e||e.y<y){e={y,g:now.group,r:now.grade,n:e?.n||0,q:!!now.rest,c:now.cls||undefined};l.push(e)}
+  if(group!==undefined)e.g=group;if(grade!==undefined)e.r=grade;if(rest!==undefined)e.q=rest;if(cls!==undefined&&cls!==(now.cls||''))e.c=cls;return{...b,yg:ygt(l)}};
 let years=new Map;const inY=y=>{if(!years.has(y))years.set(y,new Map(people.map(m=>[m.id,inYear(yearly(m,y),y)])));return years.get(y)};
 // 직접 누른 기록만
 const raw=(id,d=date,k=ses)=>{const v=days.get(d)?.marks?.[k]?.[id];return v==='l'?'p':L[v]?v:''} /* 예전에 지각(l)으로 적은 기록은 출석으로 봅니다 */;
 // 자동 결석: 시작하고 AUTO분이 지났고, 같은 반에서 한 명이라도 체크했으면 빈칸을 결석으로 봅니다. 교사와 교역자는 자동으로 바꾸지 않습니다.
 // 저장하지 않고 볼 때마다 계산하므로, 늦게 온 학생은 눌러서 출석으로 바꾸면 됩니다. 등록하기 전 날짜는 세지 않습니다.
 const AUTO=60;let held=new Set;
-const prep=()=>{years=new Map;members=[...inY(year()).values()].filter(m=>!m.from||+m.from.slice(0,4)<=year()).sort(byRank);held=new Set;for(const d of days.keys())for(const x of SES)for(const m of inY(year(d)).values())if(raw(m.id,d,x.key))held.add(d+x.key+m.group)};
+const prep=()=>{years=new Map;members=[...inY(year()).values()].filter(m=>!m.from||+m.from.slice(0,4)<=year()||[...days.keys()].some(d=>year(d)===year()&&SES.some(x=>raw(m.id,d,x.key)))).sort(byRank);held=new Set;for(const d of days.keys())for(const x of SES)for(const m of inY(year(d)).values())if(raw(m.id,d,x.key))held.add(d+x.key+m.group)};
 const passed=(d,k)=>{const n=new Date,t=iso(n),[h,m]=SES.find(x=>x.key===k).at.split(':');return d<t||d===t&&m!==undefined&&n.getHours()*60+n.getMinutes()>=h*60+ +m+AUTO};
 const auto1=(id,d,k)=>{const m=inY(year(d)).get(id);return!!m&&!m.grad&&!staff(m)&&!(m.from&&d<m.from)&&held.has(d+k+m.group)&&passed(d,k)};
 const mark=(id,d=date,k=ses)=>raw(id,d,k)||(auto1(id,d,k)?'a':'');
@@ -268,8 +284,10 @@ const sr=x=>W.cls==='조'?x==='교역자':ROLES.includes(x);
 const tidy=(group,grade)=>!grade&&(GRADES.includes(group)||ROLES.includes(group))?{group:sr(group)?STAFF:'',grade:group}:{group:group||(sr(grade)?STAFF:''),grade:grade||''};
 // 이 기도제목이 이 사람의 것인지: 이름이 같고, 동명이인이 있으면 반까지 같아야 함
 const prays=(p,m)=>p.name===m.name&&(p.group===m.group||p.group===people.find(x=>x.id===m.id)?.group||active().filter(x=>x.name===m.name).length===1);
-const crank=g=>g===STAFF?999:/(편성|배정) 전$/.test(g)?900:g?spot(CLASSES,g):100;
-const groups=ms=>{const g=new Map;for(const m of ms){const k=m.group;g.has(k)||g.set(k,[]);g.get(k).push(m)}const o=new Map([...g].map(([k,l])=>[k,Math.min(...l.map(m=>m.n))]));return[...g].sort((a,b)=>crank(a[0])-crank(b[0])||o.get(a[0])-o.get(b[0])||a[0].localeCompare(b[0],'ko',{numeric:true}))};
+let orders=new Map;const ordOf=(g,y=year())=>orders.get(y)?.[g]||[]; // 끌어서 정한 순서. 해마다 따로이고, 없으면 학년 순서
+const isWait=g=>/(편성|배정) 전$/.test(g),WAIT=()=>W.cls==='조'?'조편성 전':'반 배정 전';
+const crank=g=>g===STAFF?999:isWait(g)?900:g?clist().length?spot(clist(),g):spot(CLASSES,g):100;
+const groups=ms=>{const g=new Map;for(const m of ms){const k=m.group;g.has(k)||g.set(k,[]);g.get(k).push(m)}for(const[k,l]of g){const w=new Map(ordOf(k).map((id,i)=>[id,i]));if(w.size)l.sort((a,b)=>(w.get(a.id)??1e6)-(w.get(b.id)??1e6))}const o=new Map([...g].map(([k,l])=>[k,Math.min(...l.map(m=>m.n))]));return[...g].sort((a,b)=>crank(a[0])-crank(b[0])||o.get(a[0])-o.get(b[0])||a[0].localeCompare(b[0],'ko',{numeric:true}))};
 const fail=e=>{$('warn').hidden=false;$('warn').textContent=e?.code==='quota_exceeded'?'저장 공간이 가득 차서 저장하지 못했어요.':'저장하지 못했어요. 인터넷 연결과 쓰기 권한을 확인한 뒤 다시 눌러 주세요.'};
 let q=Promise.resolve();
 // 여러 항목 저장: db.bulk가 있으면 한꺼번에, 없으면 하나씩
@@ -290,7 +308,7 @@ function putNotes(html,lost){
   for(const t of $('groups').querySelectorAll('.cn')){const g=t.dataset.cn,on=was?.g===g;
     const v=on?was.v:noteT?.g===g&&noteT.d===date?noteT.v:noteOf(date,g);if(t.value!==v)t.value=v;
     if(on&&document.activeElement!==a){t.focus({preventScroll:true});t.setSelectionRange(was.s,was.e)}grow(t)}}
-function render(){
+function render(){if(drag?.on)return;
   $('date').value=date;$('dl').textContent=parse(date).toLocaleDateString('ko-KR',{year:date.slice(0,4)===iso(new Date).slice(0,4)?undefined:'numeric',month:'long',day:'numeric',weekday:'short'});$('dn').hidden=date!==sunday();
   $('wkbar').hidden=$('tot').hidden=view!=='check'; // 날짜와 합계는 출석체크 화면에서만 보여 줌
   for(const v of['check','week','stats','pray','roster','up']){$('v-'+v).hidden=v!==view;$('t-'+v).setAttribute('aria-selected',v===view)}
@@ -312,7 +330,7 @@ function render(){
   const total=(t,l)=>`<div class="sumrow"><span>${t} 합계</span>${SES.map(x=>`<b>${cnt(l,x.key)}명</b>`).join('')}</div>`;
   const cn=g=>`<label class="cnl"><span>${W.cls} 특이사항<small data-cm="${esc(g)}"></small></span><textarea class="cn" rows="1" maxlength="2000" data-cn="${esc(g)}" data-k="cn${esc(g)}" aria-label="${esc(g)} 특이사항" placeholder="새 친구, 생일, 알릴 일 등"${window.claude?.edit===false?' readonly':''}></textarea></label>`;
   const block=([g,l])=>{const t=g===STAFF?[]:ms.filter(m=>staff(m)&&m.cls===g).map(m=>m.name),nm=esc(g||W.cls+' 없음');
-    return`<section><ul class="ck"><li class="hd"><h2>${nm}${t.length?`<small>${W.lead} ${esc(t.join(', '))}</small>`:''}</h2>${SES.map(x=>`<span>${hm(x.label)}${x.sub?`<small>${x.sub}</small>`:''}</span>`).join('')}<span class="ph">기도제목 / 심방</span></li>${l.map(line).join('')}<li><span class="nm soft">남은 사람 모두</span>${SES.map(x=>`<button class="mk" data-all="${esc(g)}" data-t="${x.key}" data-k="all${x.key+esc(g)}" aria-label="${nm} 남은 사람 모두 ${hm(x.label)} 출석"${l.some(m=>!raw(m.id,date,x.key))?'':' disabled'}>출석</button>`).join('')}<button class="add" data-new="${esc(g)}" data-k="new${esc(g)}">+ 이름 추가</button></li></ul>${g&&g!==STAFF?cn(g):''}</section>`};
+    return`<section><ul class="ck"><li class="hd"><h2>${nm}${t.length?`<small>${W.lead} ${esc(t.join(', '))}</small>`:''}</h2>${SES.map(x=>`<span>${hm(x.label)}${x.sub?`<small>${x.sub}</small>`:''}</span>`).join('')}<span class="ph">기도제목 / 심방</span></li>${l.map(line).join('')}<li><span class="nm soft">남은 사람 모두</span>${SES.map(x=>`<button class="mk" data-all="${esc(g)}" data-t="${x.key}" data-k="all${x.key+esc(g)}" aria-label="${nm} 남은 사람 모두 ${hm(x.label)} 출석"${l.some(m=>!raw(m.id,date,x.key))?'':' disabled'}>출석</button>`).join('')}<button class="add${!g||g===STAFF||isWait(g)?' nonew':''}" data-new="${esc(g)}" data-k="new${esc(g)}">+ ${window.claude?.lead===false?'새친구':'이름'} 추가</button></li></ul>${g&&g!==STAFF?cn(g):''}</section>`};
   const kg=gs.filter(g=>g[0]!==STAFF),tg=gs.filter(g=>g[0]===STAFF),on=l=>l.filter(g=>!filter||g[0]===filter).map(block).join('');
   // 이름을 바꾼 반에 적어 둔 특이사항도 사라지지 않게 따로 보여 줍니다
   const lost=filter?[]:Object.entries(days.get(date)?.notes||{}).filter(([g,v])=>v&&!kg.some(x=>x[0]===g)).map(([g])=>`<section><h2>${esc(g)}</h2>${cn(g)}</section>`);
@@ -321,10 +339,11 @@ function render(){
   if(document.activeElement!==$('note')&&(!noteT||noteT.g))$('note').value=days.get(date)?.note||'';
   stats(ms);week(gs,kids,tch);
   prayList();if(prop)marks();
+  clsList();filterOk();
   $('rcount').textContent=`${year()}년 명단 ${ms.length}명`;
   put('roster',groups(members).flatMap(g=>g[1]).map(m=>`<li><span><button class="nm" data-who="${esc(m.id)}">${esc(m.name)}</button> <span class="soft">${esc(place(m))}${m.cls?' · '+esc(m.cls)+' '+W.lead:''}${m.rest?' · 쉬는 중':''}</span></span><button data-e="${esc(m.id)}" data-k="e${esc(m.id)}" aria-label="${esc(m.name)} 고치기">고치기</button></li>`).join('')||'<li class="soft">아직 아무도 없어요.</li>');
   const opt=l=>[...new Set(l.filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('');
-  put('gl',opt([...CLASSES,...members.map(m=>m.group),STAFF]));put('rl',opt([...GRADES,...ROLES,GRAD,...members.map(m=>m.grade)]));
+  put('gl',opt([...clist(),...CLASSES,...members.map(m=>m.group),STAFF]));put('rl',opt([...GRADES,...ROLES,GRAD,...members.map(m=>m.grade)]));
 }
 const recorded=()=>[...days.keys()].filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)&&members.some(m=>SES.some(x=>raw(m.id,d,x.key)))).sort();
 const rate=(m,ds,k)=>{const v=ds.map(d=>mark(m.id,d,k)).filter(Boolean);return v.length?Math.round(v.filter(x=>x!=='a').length/v.length*100)+'%':'–'};
@@ -368,6 +387,26 @@ $('groups').onclick=e=>{const t=e.target.dataset;if(t.go){view=t.go;render()}
   else if(t.m){const v=mark(t.m,date,t.t),next=v==='p'?'a':v==='a'&&!auto1(t.m,date,t.t)?'':'p';saveDay(date,{marks:{[t.t]:{[t.m]:next}}})}
   else if('all'in t){const d=date,k=t.t,l=active().filter(m=>m.group===t.all&&!raw(m.id,d,k)),set=v=>({[k]:Object.fromEntries(l.map(m=>[m.id,v]))});
     saveDay(d,{marks:set('p')}).then(ok=>ok&&toast(`${hm(lab(k))} ${l.length}명을 출석으로 표시했어요.`,()=>saveDay(d,{marks:set('')})))}};
+// ── 이름 끌어서 순서 바꾸기 ── 휴대폰은 길게 누른 뒤 끌고, 컴퓨터는 마우스로 누른 채 끕니다. 짧게 누르면 연락처가 열립니다.
+let drag=null,dragT=0;
+const setOrd=(y,o)=>{const r=db.doc('orders/'+y);return r.merge?r.merge({groups:o}):r.set({groups:{...orders.get(y),...o}})};
+const dragOn=()=>{drag.on=true;drag.li.classList.add('drag');document.body.classList.add('dragging');navigator.vibrate?.(20);
+  drag.roll=setInterval(()=>{const y=drag.y,v=y<100?-9:y>innerHeight-120?9:0;if(v){scrollBy(0,v);dragTo(y)}},16)};
+const dragTo=y=>{const li=drag.li,ok=x=>x?.querySelector(':scope>[data-who]');drag.y=y; // 끄는 줄은 그대로 두고 이웃 줄을 옮겨야 휴대폰에서 끌기가 끊기지 않습니다
+  for(let p;ok(p=li.previousElementSibling)&&y<p.getBoundingClientRect().top+p.offsetHeight/2;)li.after(p);
+  for(let n;ok(n=li.nextElementSibling)&&y>n.getBoundingClientRect().top+n.offsetHeight/2;)li.before(n)};
+const dragEnd=keep=>{if(!drag)return;const d=drag;drag=null;clearTimeout(d.t);clearInterval(d.roll);if(!d.on)return;
+  d.li.classList.remove('drag');document.body.classList.remove('dragging');dragT=Date.now();$('groups')._h=null;
+  const ids=[...d.li.parentNode.querySelectorAll(':scope>li>[data-who]')].map(b=>b.dataset.who),y=year(),g=d.g,was=ordOf(g);
+  if(!keep||ids.join()===d.ids.join())return render();
+  run(()=>setOrd(y,{[g]:ids})).then(ok=>{render();if(ok)toast('순서를 바꿨어요.',()=>run(()=>setOrd(y,{[g]:was})))});render()};
+$('groups').addEventListener('pointerdown',e=>{const b=e.target.closest('.ck [data-who]');dragEnd(false);if(!b||e.button||!ready()||window.claude?.edit===false)return;const li=b.parentNode,m=members.find(m=>m.id===b.dataset.who);if(!m)return;
+  drag={li,g:m.group,x0:e.clientX,y0:e.clientY,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse',ids:[...li.parentNode.querySelectorAll(':scope>li>[data-who]')].map(b=>b.dataset.who)};if(!drag.mouse)drag.t=setTimeout(dragOn,420)});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const far=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0);if(!drag.on){if(far<(drag.mouse?5:10))return;if(!drag.mouse)return dragEnd(false);dragOn()}dragTo(e.clientY)});
+addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)dragEnd(true)});addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)dragEnd(false)});
+$('groups').addEventListener('touchmove',e=>{if(drag?.on)e.preventDefault()},{passive:false});
+$('groups').addEventListener('contextmenu',e=>{if(e.target.closest('.ck [data-who]')&&(drag||Date.now()-dragT<600))e.preventDefault()});
+$('groups').addEventListener('dragstart',e=>e.preventDefault());
 $('undo').onclick=()=>{$('toast').hidden=true;undoFn?.()};
 $('add').onsubmit=e=>{e.preventDefault();if(!ready())return;
   const{group:g,grade}=tidy($('a-group').value.trim(),$('a-grade').value.trim()),n0=nextN(),have=new Set(members.filter(m=>!m.sample).map(m=>m.name+'|'+m.group)),all=[...new Set($('a-names').value.split(/[\n,]/).map(s=>s.trim().slice(0,40)).filter(Boolean))],ns=all.filter(n=>!have.has(n+'|'+g));
@@ -380,15 +419,15 @@ const telf=t=>{let n=String(t||'').replace(/[^\d+]/g,'');if(/^1[016-9]\d{7,8}$/.
 // 생년월일: 20120305, 120305, 2012.3.5 처럼 적어도 2012-03-05로. 날짜로 읽을 수 없으면 적은 그대로 둡니다.
 const bdf=t=>{t=String(t||'').trim();const m=/^(\d{4}|\d\d)(\d\d)(\d\d)$/.exec(t)||/^(\d{4}|\d\d)\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*[.일]?$/.exec(t);if(!m)return t;const y=m[1].length>2?+m[1]:+m[1]+(+m[1]>new Date().getFullYear()%100?1900:2000),d=new Date(Date.UTC(y,m[2]-1,+m[3]));return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[3]?d.toISOString().slice(0,10):t};
 let whoM=null;function openWho(id){const m=whoM=members.find(m=>m.id===id);if(!m)return;const t=telf(m.ph);$('wht').textContent=m.name;$('wh-p').textContent=place(m);$('wh-n').textContent=t||'전화번호가 아직 없어요';$('wh-n').style.fontSize=t?'':'17px';$('wh-c').hidden=!t;const bd=bdf(m.bd),bp=/^(\d{4})-(\d\d)-(\d\d)$/.exec(bd);$('wh-b').textContent=bd?'생년월일 '+(bp?`${bp[1]}년 ${+bp[2]}월 ${+bp[3]}일`:bd):'생년월일이 아직 없어요';$('wh-b').className=bd?'':'soft';$('wh-t').href='tel:'+t.replace(/-/g,'');$('wh-e').textContent=t||bd?'정보 고치기':'번호와 생년월일 적기';$('who').showModal()}
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-who]');if(b)openWho(b.dataset.who)});$('wh-x').onclick=()=>$('who').close();$('wh-e').onclick=()=>{$('who').close();openEdit(whoM);($('e-ph').value?$('e-bd'):$('e-ph')).focus()};
-function openEdit(m){editing=m;const id=!!m.id;$('dt').textContent=id?'정보 고치기':'이름 추가';for(const k of['name','group','grade','cls','ph','bd'])$('e-'+k).value=m[k]||'';$('e-rest').textContent=m.rest?'다시 나와요':'잠시 쉬어요';$('e-rest').hidden=$('e-del').hidden=!id;clsLine();$('dlg').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-who]');if(b&&Date.now()-dragT>350)openWho(b.dataset.who)});$('wh-x').onclick=()=>$('who').close();$('wh-e').onclick=()=>{$('who').close();openEdit(whoM);($('e-ph').value?$('e-bd'):$('e-ph')).focus()};
+function openEdit(m){editing=m;const id=!!m.id;$('dt').textContent=id?'정보 고치기':window.claude?.lead===false?m.group+' 새친구 추가':'이름 추가';for(const k of['name','group','grade','cls','ph','bd'])$('e-'+k).value=m[k]||'';$('e-rest').textContent=m.rest?'다시 나와요':'잠시 쉬어요';$('e-rest').hidden=$('e-del').hidden=!id;clsLine();$('dlg').showModal()}
 const openAdd=group=>ready()&&openEdit({group}),clsLine=()=>$('e-cl').hidden=$('e-group').value.trim()!==STAFF;$('e-group').oninput=clsLine;
 $('roster').onclick=e=>{const m=members.find(x=>x.id===e.target.dataset.e);if(m)openEdit(m)};
 const change=p=>{const id=editing.id,o=people.find(m=>m.id===id);$('dlg').close();run(()=>db.doc('members/'+id).update(o?fold(o,p):p))};
 $('edit').onsubmit=e=>{e.preventDefault();const name=$('e-name').value.trim();if(!name)return;const v={name,...tidy($('e-group').value.trim(),$('e-grade').value.trim())};v.cls=v.group===STAFF?$('e-cls').value.trim():'';const ph=telf($('e-ph').value);if(ph!==(editing.ph||''))v.ph=ph;const bd=bdf($('e-bd').value);if(bd!==(editing.bd||''))v.bd=bd;
   if(editing.id){const same=v.group===editing.group&&v.grade===editing.grade;if(same){delete v.group;delete v.grade}else v.gy=year();return change({...v,sample:false})}
   if(members.some(m=>m.name===name&&m.group===v.group))return toast('이미 있는 이름이에요.');
-  $('dlg').close();const ref=db.collection('members').doc();run(()=>ref.set({...v,n:nextN(),gy:year(),from:joined(),rest:false})).then(ok=>ok&&toast(`${name} 님을 추가했어요.`,()=>run(()=>ref.delete())))};
+  $('dlg').close();const ref=db.collection('members').doc();run(()=>ref.set({...v,n:nextN(),gy:year(),from:joined(),rest:false})).then(ok=>ok&&toast(`${name} 님을 추가했어요.`,window.claude?.lead===false?null:()=>run(()=>ref.delete())))};
 $('e-rest').onclick=()=>change(editing.rest?{rest:false,from:joined()}:{rest:true});$('e-x').onclick=()=>$('dlg').close();
 $('e-del').onclick=()=>{const{id,...body}=people.find(m=>m.id===editing.id);$('dlg').close();run(()=>db.doc('members/'+id).delete()).then(ok=>ok&&toast(`${body.name} 님을 삭제했어요.`,()=>run(()=>db.doc('members/'+id).set(body))))};
 $('clear').onclick=()=>{const sp=prayers.filter(p=>p.sample);const ids=new Set(members.filter(m=>m.sample).map(m=>m.id)),ms=people.filter(m=>ids.has(m.id)),old=[...days].filter(([,v])=>SES.some(x=>Object.keys(v.marks?.[x.key]||{}).some(k=>ids.has(k))));
@@ -401,6 +440,36 @@ $('clear').onclick=()=>{const sp=prayers.filter(p=>p.sample);const ids=new Set(m
 $('csv').onclick=async()=>{const ds=recorded(),cell=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
   const rows=[[W.cls,W.gr,'이름',...ds.flatMap(d=>SES.map(x=>d+' '+x.label)),...SES.map(x=>x.label+' 출석률')],...groups(active()).flatMap(g=>g[1]).map(m=>[m.group,m.grade,m.name,...ds.flatMap(d=>SES.map(x=>L[mark(m.id,d,x.key)]||'')),...SES.map(x=>rate(m,ds,x.key))])];
   try{await downloads.save({filename:W.title+'.csv',data:'\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')})}catch{toast('파일을 내려받지 않았어요.')}};
+// ── 반 관리 ── 고른 날짜의 해에 맞춰 보이고, 그 해의 반만 바꿉니다
+const josa=(w,a,b)=>w+((w.charCodeAt(w.length-1)-44032)%28?a:b);
+const allCls=()=>{const g=groups(members.filter(m=>!m.grad)).map(x=>x[0]).filter(g=>g&&g!==STAFF&&!isWait(g)),l=clist();return[...new Set([...l,...g])]};
+const heads=g=>active().filter(m=>W.cls==='조'?m.group===g&&m.grade===W.lead:staff(m)&&m.cls===g).map(m=>m.name);
+function clsList(){const l=allCls();$('chow').textContent=`${year()}년 ${josa(W.cls,'이에요','예요')}. ${W.cls==='조'?'조원':'담임과 학생'}을 정하려면 고치기를 눌러 주세요. 다른 해는 날짜를 그 해로 바꾸면 보여요.`;$('c-new').placeholder=`새 ${W.cls} 이름`;$('c-add').textContent=W.cls+' 만들기';
+  put('cls',l.map((g,i)=>{const n=active().filter(m=>m.group===g).length,h=heads(g);return`<li><span><b>${esc(g)}</b> <span class="soft">${n}명${h.length?` · ${W.lead} ${esc(h.join(', '))}`:''}</span></span><span class="row"><button data-cu="${i}" data-k="cu${esc(g)}" aria-label="${esc(g)} 위로"${i?'':' disabled'}>↑</button><button data-cd="${i}" data-k="cd${esc(g)}" aria-label="${esc(g)} 아래로"${i<l.length-1?'':' disabled'}>↓</button><button data-ce="${esc(g)}" data-k="ce${esc(g)}" aria-label="${esc(g)} 고치기">고치기</button></span></li>`}).join('')||`<li class="soft">아직 ${josa(W.cls,'이','가')} 없어요.</li>`)}
+// 바꾼 것을 한 번에 저장하고, 실행 취소도 한 번에 합니다
+const clsSave=(list,ps,ns,msg,ren)=>{const y=year(),had=classes.has(y),was=clist(y),ops=[()=>db.doc('classes/'+y).set({list})],undo=[()=>had?db.doc('classes/'+y).set({list:was}):db.doc('classes/'+y).delete()];
+  for(const[id,p]of ps){const o=people.find(m=>m.id===id);ops.push(()=>db.doc('members/'+id).update(b));const b=fold(o,p);undo.push(()=>db.doc('members/'+id).update({group:o.group,grade:o.grade,cls:o.cls,gy:o.gy,yg:o.yg}))}
+  for(const[d,a,b,v]of ns){ops.push(()=>saveNotes(d,{[a]:'',[b]:v}));undo.push(()=>saveNotes(d,{[a]:v,[b]:''}))}
+  if(ren&&ordOf(ren[0]).length){const l=ordOf(ren[0]);ops.push(()=>setOrd(y,{[ren[0]]:[],[ren[1]]:l}));undo.push(()=>setOrd(y,{[ren[0]]:l,[ren[1]]:[]}))}
+  return run(()=>each(ops,f=>f())).then(ok=>{if(ok)toast(msg,()=>run(()=>each(undo,f=>f())));return ok})};
+const saveNotes=(d,notes)=>{const r=db.doc('days/'+d);return r.merge?r.merge({notes}):r.update({notes:{...days.get(d)?.notes,...notes}})};
+const badCls=(n,old)=>n.includes('/')?'이름에 / 는 쓸 수 없어요.':n===STAFF||n===GRAD||isWait(n)||ROLES.includes(n)?'쓸 수 없는 이름이에요.':n!==old&&allCls().includes(n)?'이미 있는 이름이에요.':'';
+$('cnew').onsubmit=e=>{e.preventDefault();if(!ready())return;const n=$('c-new').value.trim(),bad=n&&badCls(n);if(!n)return;if(bad)return toast(bad);clsSave([...allCls(),n],[],[],`${josa(n,'을','를')} 만들었어요.`).then(ok=>{if(ok){$('c-new').value='';openCls(n)}})};
+$('cls').onclick=e=>{const t=e.target.dataset;if('ce'in t)return openCls(t.ce);const up='cu'in t;if(!up&&!('cd'in t))return;const l=allCls(),i=+(up?t.cu:t.cd),j=up?i-1:i+1;[l[i],l[j]]=[l[j],l[i]];clsSave(l,[],[],'순서를 바꿨어요.')};
+let cEd='';function openCls(g){cEd=g;const ms=active(),kids=ms.filter(m=>!staff(m)),pk=(m,on,sub)=>`<label class="pk"><input type="checkbox" value="${esc(m.id)}"${on?' checked':''}><span>${esc(m.name)} <small>${esc(sub)}</small></span></label>`;
+  $('cdt').textContent=g+' 고치기';$('c-name').value=g;$('c-msg').textContent='';$('c-t').hidden=W.cls==='조';
+  $('c-t').innerHTML=`<legend>${W.lead}</legend>`+ms.filter(staff).map(m=>pk(m,m.cls===g,m.cls&&m.cls!==g?m.cls:m.grade)).join('');
+  $('c-s').innerHTML=`<legend>${W.kid}</legend>`+[...kids.filter(m=>m.group===g),...groups(kids.filter(m=>m.group!==g)).flatMap(x=>x[1])].map(m=>pk(m,m.group===g,m.group===g?m.grade:place(m))).join('');
+  $('c-hint').textContent=(W.cls==='조'?'조장은 명단의 고치기에서 직분을 조장으로 적어 주세요. ':'')+`누른 ${josa(W.kid,'은','는')} 이 ${josa(W.cls,'으로','로')} 옮겨지고, 뺀 ${josa(W.kid,'은','는')} ${WAIT()}으로 가요.`;$('cd').showModal()}
+$('c-x').onclick=()=>$('cd').close();
+$('cf').onsubmit=e=>{e.preventDefault();const g=cEd,n=$('c-name').value.trim(),bad=!n?'이름을 적어 주세요.':badCls(n,g);if(bad)return $('c-msg').textContent=bad;
+  const on=f=>new Set([...$(f).querySelectorAll(':checked')].map(x=>x.value)),ts=on('c-t'),ks=on('c-s'),ps=[],mv=(m,to)=>ps.push([m.id,{group:to,grade:m.grade,gy:year()}]);
+  for(const m of members){if(m.grad)continue;if(staff(m)){if(W.cls==='조')continue;const h=m.rest?m.cls===g:ts.has(m.id),to=h?n:m.cls===g?'':m.cls;if(to!==m.cls)ps.push([m.id,{cls:to}])}
+    else{const to=(m.rest?m.group===g:ks.has(m.id))?n:m.group===g?WAIT():m.group;if(to!==m.group)mv(m,to)}}
+  const ns=n===g?[]:[...days].filter(([d,v])=>year(d)===year()&&v.notes?.[g]).map(([d,v])=>[d,g,n,v.notes[g]]);
+  $('cd').close();if(filter===g)filter=n;clsSave(allCls().map(x=>x===g?n:x),ps,ns,`${josa(n,'을','를')} 저장했어요.`,n!==g&&[g,n])};
+$('c-del').onclick=()=>{const g=cEd;if(members.some(m=>!m.grad&&m.group===g))return $('c-msg').textContent=`${josa(W.kid,'이','가')} 있는 ${josa(W.cls,'은','는')} 삭제할 수 없어요. 먼저 모두 빼고 저장해 주세요.`;
+  $('cd').close();clsSave(allCls().filter(x=>x!==g),members.filter(m=>staff(m)&&m.cls===g).map(m=>[m.id,{cls:''}]),[],`${josa(g,'을','를')} 삭제했어요.`)};
 // ── 기도제목 ──
 function prayList(){
   const names=[...new Set(prayers.map(p=>p.name))],w=names.includes(pWho)?pWho:null,l=w===null?prayers:prayers.filter(p=>p.name===w);
@@ -588,11 +657,11 @@ function commit(){let bad=0;eachState((k,[,b])=>bad+=b?1:0);if(bad||!ready()||!o
     if(d){flushNote();date=d.date;view='check'}else view=p.members.some(m=>m.act!=='skip')?'roster':'pray';render();scrollTo(0,0);
     toast('출석부에 반영했어요.',()=>run(()=>each(undo,f=>f())))})}
 const lab2=k=>SES.some(x=>x.key===k)?k:SES[0].key;
-const filterOk=()=>document.body.classList.toggle('ro',window.claude?.edit===false);
+const filterOk=()=>{document.body.classList.toggle('ro',window.claude?.edit===false);document.body.classList.toggle('nl',window.claude?.lead===false)};
 // 담임목사와 관리자는 여러 부서를 오갑니다
 const bar=()=>{const c=window.claude,l=c?.depts||[];$('dp').hidden=l.length<2;put('dp',l.map(([d,n])=>`<button data-d="${d}" data-k="dp${d}" aria-pressed="${d===c.dept}">${n}</button>`).join('')+(l.length<2?'':`<span class="soft">${c.who}${c.edit?'':' · 보기 전용'}</span>`));$('note').readOnly=c?.edit===false};
 $('dp').onclick=e=>{const d=e.target.dataset.d;if(!d||d===window.claude.dept)return;flushNote();$('dp').inert=true;
-  window.claude.pick(d,()=>{okM=okD=true;people=[];prayers=[];days=new Map;filter='';prop=null;files=[];pWho=null;editing=null;$('u-rv').hidden=true;$('u-in').hidden=false;$('toast').hidden=true;$('note').value='';setDept(d);pReset()}).then(()=>{bar();render();if(view==='week')latest()},fail).finally(()=>$('dp').inert=false)};
+  window.claude.pick(d,()=>{okM=okD=true;people=[];classes=new Map;orders=new Map;prayers=[];days=new Map;filter='';prop=null;files=[];pWho=null;editing=null;$('u-rv').hidden=true;$('u-in').hidden=false;$('toast').hidden=true;$('note').value='';setDept(d);pReset()}).then(()=>{bar();render();if(view==='week')latest()},fail).finally(()=>$('dp').inert=false)};
 async function start(s){
   const now=new Date;setDept(window.claude?.dept);filterOk();
   if(s?.date){date=s.date;view=s.view;ses=lab2(s.ses);filter=s.filter;$('a-names').value=s.names;$('a-group').value=s.group;$('a-grade').value=s.grade||'';prop=s.prop||null;$('u-text').value=s.ut||'';(s.pf||[]).forEach((v,i)=>$(['p-name','p-date','p-text'][i]).value=v);pEdit=s.pEdit||null;pMode();if(prop)review()}
@@ -609,6 +678,8 @@ async function start(s){
   const dead=()=>{clearTimeout(timer);okM=okD=false;slow('기록과 연결이 끊어졌어요. 페이지를 새로 열어 주세요.')};
   const got=(s,f)=>{if(s.metadata.fromCache&&!ready())return;f();if(ready()){if(!s.metadata.fromCache){clearTimeout(timer);if(slowed){slowed=false;$('warn').hidden=true}}render()}};
   db.collection('members').onSnapshot(s=>got(s,()=>{okM=true;people=s.docs.map(d=>{const x=d.data();return{...x,id:d.id,name:String(x.name||'이름 없음'),group:String(x.group||''),grade:String(x.grade||(GRADES.includes(x.group)?x.group:'')),cls:String(x.cls||''),yg:String(x.yg||''),ph:String(x.ph||''),bd:String(x.bd||''),n:Number(x.n)||1e6,gy:Number(x.gy)||new Date().getFullYear(),from:/^\d{4}-\d\d-\d\d$/.test(x.from)?x.from:''}})}),dead);
+  db.collection('orders').onSnapshot(s=>{orders=new Map(s.docs.map(d=>[+d.id,d.data().groups||{}]));render()},()=>{});
+  db.collection('classes').onSnapshot(s=>{classes=new Map(s.docs.map(d=>[+d.id,(d.data().list||[]).map(String)]));render()},()=>{});
   db.collection('prayers').onSnapshot(s=>{if(s.metadata.fromCache&&!okP)return;okP=true;prayers=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>!!a.done-!!b.done||String(b.date).localeCompare(String(a.date))||String(a.name).localeCompare(String(b.name),'ko'));render()},dead);
   db.collection('days').onSnapshot(s=>got(s,()=>{okD=true;days=new Map(s.docs.map(d=>[d.id,d.data()]))}),dead);
 }
