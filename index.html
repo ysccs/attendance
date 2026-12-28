@@ -58,7 +58,7 @@ section{background:var(--bg);border-radius:20px;box-shadow:var(--lift);padding:2
 /* 이름을 끌어서 순서 바꾸기 */
 .ck .nm{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ck .drag{background:var(--tint);border-radius:12px;box-shadow:0 0 0 2px var(--blue)}.dragging,.dragging *{cursor:grabbing!important}
 /* 교사: 명단과 반은 교역자가 고치고, 교사는 반에 새친구만 추가합니다 */
-.nl .ld,.nl:not(.oc) #t-up,.nl .ups button:not([data-up=photo]),.nl .nonew,.nl #edit label:has(#e-group),.nl #roster button:not(.nm),.nl #wh-e{display:none!important}
+.nl .ld,.nl .nonew,.nl #edit label:has(#e-group),.nl #roster button:not(.nm),.nl #wh-e{display:none!important}
 #cls li>span:first-child{flex:1}#cls .row{flex-wrap:nowrap;gap:6px}#cls .row button{padding:0 12px}#cnew{display:flex;gap:8px;margin-top:14px}#cnew button{flex:none}
 #cd{width:min(520px,calc(100% - 32px));max-height:88vh;overflow:auto}#cd fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#cd legend{padding:0;margin-bottom:8px;font-weight:500}#cd p{margin:0}#cd p:empty{display:none}
 .pk{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--fill);cursor:pointer;font-weight:500}.pk small{color:var(--soft);font-weight:400}.pk input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}.pk:has(:checked){background:var(--blue);color:var(--onfill)}.pk:has(:checked) small{color:inherit}.pk:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
@@ -654,7 +654,7 @@ $('uf').onsubmit=async e=>{e.preventDefault();if(ctl)return;
     prop={members:arr(o?.members).map(m=>({name:str(m.name),...tidy(str(m.group,30),str(m.grade,10)),act:''})).filter(m=>m.name),
       days:arr(o?.attendance).map(d=>({date:isD(d.date)?d.date:dd,guess:!isD(d.date)||!SES.some(x=>x.label===d.session),ses:SES.find(x=>x.label===d.session)?.key||ds,marks:arr(d.marks).map(late).filter(m=>L[m.s]&&str(m.name)).map(mk)})).filter(d=>d.marks.length),
       prayers:arr(o?.prayers).map(p=>({name:str(p.name),date:isD(p.date)?p.date:dd,text:String(p.text??'').trim().slice(0,2000),on:true})).filter(p=>p.text),
-      unsure:(Array.isArray(o?.unsure)?o.unsure:[]).map(x=>str(x,200)).filter(Boolean).slice(0,20)};if(oc)prop.raw=seen.map(x=>x.t.trim());if(window.claude?.lead===false)prop.members=[];const src=oc?imgs.map(f=>URL.createObjectURL(f)):[];
+      unsure:(Array.isArray(o?.unsure)?o.unsure:[]).map(x=>str(x,200)).filter(Boolean).slice(0,20)};if(oc)prop.raw=seen.map(x=>x.t.trim());if(window.claude?.lead===false&&prop.members.length){prop.unsure.push(`명단은 교역자만 고칠 수 있어서 명단 ${prop.members.length}명은 넣지 않았어요.`);prop.members=[]} /* 교사와 조장은 출석과 기도제목만 */const src=oc?imgs.map(f=>URL.createObjectURL(f)):[];
     if(!prop.members.length&&!prop.days.length&&!prop.prayers.length){const u=prop.unsure.join(' ');prop=null;umsg((oc?'출석이나 기도제목을 찾지 못했어요. 밝은 곳에서 글씨가 크게 나오게 다시 찍어 주세요. ':'명단, 출석, 기도제목을 찾지 못했어요. ')+u,true)}
     else{prop.members.forEach(m=>m.act=auto(m));prop.prayers.forEach(p=>p.on=!dupP(p));umsg('');$('ud').close();prop.src=src;review();$('u-rv').scrollIntoView({block:'start'})}
   }catch(x){umsg(x?.code==='cancelled'?'멈췄어요.':x?.msg||ERR[x?.code]||'자료를 읽지 못했어요. 잠시 뒤에 다시 눌러 주세요.',x?.code!=='cancelled')}
