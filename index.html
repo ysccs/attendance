@@ -560,8 +560,44 @@ const ask=text=>`${W.title} 출석부에 넣을 자료를 정리해 주세요. �
 <자료>
 ${text||'(글 없음. 첨부된 그림을 보세요.)'}
 </자료>`;
+// ── 성 없는 이름 채우기 ── 글에 조나 반이 적혀 있으면, 성을 뺀 이름을 그 조의 명단에서 찾아 온전한 이름으로 바꿉니다.
+// 한 조에 같은 이름이 둘이면 고르지 않고 pick에 남겨 확인 화면에서 고르게 합니다.
+function fillNames(text){
+  let y=year(),g='';const pick={},did=new Map,sp='[\\s:：,、·/()\\[\\]<>\\-–=]',tail='(?:이는|이가|이|은|는|가|님|쌤|언니|오빠|누나|형제|자매|형|조장|학생|선생님)?',B=/^[\s\-·•*>▶■□●○\d.)(\[<【]*/,stat=/^(출석|참석|결석|불참|지각|[oxOX○×✓✕])$/;
+  const flat=t=>t.replace(/\s/g,''),given=n=>/^[가-힣]{3}$/.test(n)?[n.slice(1)]:/^[가-힣]{4}$/.test(n)?[n.slice(2),n.slice(1)]:[];
+  const roll=y=>[...inY(y).values()].filter(m=>!m.grad),labels=y=>{const o=new Map,add=(k,v)=>o.set(k,o.has(k)&&o.get(k)!==v?'':v);for(const x of new Set(roll(y).map(m=>m.group).filter(x=>x&&x!==STAFF&&!isWait(x)))){const f=flat(x);add(f,x);if(/^[가-힣]{3,4}조$/.test(f))for(const n of given(f.slice(0,-1)))for(const e of['조','이조','이네조','네조'])add(n+e,x)}return[...o].filter(x=>x[1]).sort((a,b)=>b[0].length-a[0].length)};
+  const inG=(g,y)=>{const l=roll(y).filter(m=>m.group===g||staff(m)&&m.cls===g),on=l.filter(m=>!m.rest);return[on,l.filter(m=>m.rest)]};
+  // 이름 하나: 온전한 이름이면 그대로, 성이 없으면 이 조에서 한 사람일 때만
+  const pair=(l,w)=>[...new Set(l.filter(m=>given(m.name).includes(w)).map(m=>m.name))];
+  const find=(w,wide)=>{const[on,off]=g?inG(g,y):[[],[]];if(on.some(m=>m.name===w))return{n:w};for(const l of[on,off,wide?roll(y).filter(m=>!m.rest):[]]){const c=pair(l,w);if(c.length)return c.length===1?{n:c[0],w,far:l!==on&&l!==off}:{n:w,w,c}}return null};
+  const word=(t,wide)=>{let f=find(t,wide);if(f)return f;for(let n=t.length-1;n>1;n--)if(new RegExp('^'+tail+'$').test(t.slice(n))&&(f=find(t.slice(0,n),wide)))return f;return null};
+  const use=f=>{if(f.c)pick[f.w]=[...new Set([...(pick[f.w]||[]),...f.c])];else if(f.w){const k=f.far?'':g;(did.get(k)||did.set(k,new Map).get(k)).set(f.w,f.n)}return f.n};
+  const out=String(text).split(/\r?\n/).map(line=>{if(/^\[(시트|파일) /.test(line)||!line.trim())return line;
+    line=line.replace(/^\s*[<\[【(「]\s*([^<>\[\]【】()「」]+?)\s*[>\]】)」]\s*$/,'$1');if(/^\s*실천\s?(사항)?\s*[:：]?\s*$/.test(line))return'기도제목';
+    const dm=line.match(/(?:(20\d\d)\s*[-.년/]\s*)?(?<![\d:])(\d{1,2})\s*(?:월|\/|[-.])\s*(\d{1,2})(?![\d:])\s*일?(\s*\(?[월화수목금토일](?:요일)?\)?(?![가-힣]))?/);let rest=line;
+    if(dm&&(dm[1]||/월|\//.test(dm[0]))){const n=new Date,d=`${dm[1]||n.getFullYear()}-${pad(dm[2])}-${pad(dm[3])}`;if(isD(d)){let k=nearSun(d);if(!dm[1]&&(parse(k)-n)/864e5>31)k=(+k.slice(0,4)-1)+k.slice(4);const ny=year(k);if(ny!==y){y=ny;g=''}rest=line.replace(dm[0],' ')}}
+    // 1) 조 이름이 적힌 줄인지
+    const cells=line.split(/\t|,/).map(c=>flat(c.replace(/"/g,''))),body=rest.replace(B,''),lead=body.match(/^(?:조장|부조장|담임|교사|조)\s*[:：\s]\s*([가-힣]{2,4})\s*(?:조장|선생님|쌤)?\s*$/);let hit=null,pure=false;
+    for(const yy of[y,y+1]){const L=labels(yy);if(lead){const n=lead[1],m=roll(yy).find(m=>m.name===n&&(m.cls||W.cls==='조'&&m.group!==STAFF)),l=L.find(([k])=>k===n+'조');if(l||m){hit=l?l[1]:m.cls||m.group;pure=true}}
+      for(const[k,v]of hit?[]:L){const re='^'+[...k].map(c=>c.replace(/[^가-힣A-Za-z0-9]/g,'\\$&')).join('\\s*'),m=body.match(new RegExp(re+'(?=$|'+sp+'|조장|보고)'));
+        if(cells.length>2&&cells.includes(k)){hit=v;break}
+        if(m){const left=body.slice(m[0].length);if(/(조|반|학년|부)$/.test(k)||!clean0(left)){hit=v;if(/조$/.test(k)){line=line.slice(0,line.length-body.length)+left.replace(/^[\s:：,\-–]+/,'');if(rest!==line&&!line.includes(body)&&dm&&!line.includes(dm[0]))line=dm[0]+' '+left}break}}
+        else if(/조$/.test(k)){const f=flat(body),i=f.indexOf(k);if(i>0&&/^(용산중앙|교회|청년부|\d{4}|년|조장|보고서|기도제목|[:：\-–])*$/.test(f.slice(0,i))){hit=v;pure=/^(조장|보고서|기도제목|출석|명단|[:：\-–])*$/.test(f.slice(i+k.length));break}}}
+      if(hit){if(yy!==y)y=yy;break}}
+    if(hit){g=hit;if(!clean0(line.replace(dm?.[0]||'','').replace(hit,''))&&/[조반]$/.test(hit))return dm&&line.includes(dm[0])?dm[0]:'';if(pure)return(dm&&rest!==line?dm[0]:'')+(/기도/.test(line)?' 기도제목':'')}
+        // 2) 이름 자리에 있는 말만 바꿉니다: 줄의 맨 앞, 표의 이름 칸, 출결을 적은 줄에 늘어놓은 이름
+    const tk=[...line.matchAll(/[^\s:：,、·/()\[\]<>\-–=\t"]+/g)].map(m=>({t:m[0],i:m.index,e:m.index+m[0].length})),isS=t=>!!t&&(stat.test(t)||SES.some(x=>x.label===t)||/^\d/.test(t)),table=/\t/.test(line)||cells.length>2&&(hit||tk.some(x=>/^(o|x|○|×|출석|결석|출|결)$/i.test(x.t))),att=/출석|참석|결석|불참|지각|안\s?왔|못\s?왔/.test(line)||tk.some(x=>stat.test(x.t));
+    let first=true,named=false;const to=[];const lone=tk.filter(x=>!isS(x.t)),every=lone.length>1&&lone.every(x=>word(x.t));
+    tk.forEach((x,k)=>{if(isS(x.t)||/^(출석|결석|참석|불참|지각)(자|한|명단|인원)?$/.test(x.t)||/또래$|^학생$|^조원$/.test(x.t))return;const at0=first&&!line.slice(0,x.i).replace(B,'').replace(/(출석|결석|참석|불참|지각)(자|한\s?사람|명단|인원)?|\d{1,2}\s*(시|:\s*\d\d)|명/g,'').replace(/[\s:：,\-–·()\u0001]/g,'').replace(new RegExp(SES.map(q=>q.label).join('|'),'g'),'');first=first&&!at0&&table;
+      const pre=line.slice(tk[k-1]?.e??0,x.i),post=line.slice(x.e,tk[k+1]?.i??line.length),okPre=/[,、·/:：)\t]/.test(pre)||!k||isS(tk[k-1].t)||tk[k-1].n,okPost=/[,、·/(\t]/.test(post)||k===tk.length-1||isS(tk[k+1].t)||word(tk[k+1].t);
+      if(!(at0||table&&!named&&/[\t,]/.test(pre)&&/[\t,]|^$/.test(post)||every||att&&okPre&&okPost))return;const f=word(x.t,at0&&/^\s*[:：]/.test(line.slice(x.e)));if(f){x.n=true;named=true;to.push([x,use(f)])}});
+    for(const[x,n]of to.reverse())line=line.slice(0,x.i)+n+line.slice(x.e);return line});
+  const notes=[...did].map(([g,m])=>`성이 없는 이름은 ${g||'부서'} 명단에서 찾았어요: ${[...m].map(([a,b])=>`${a} → ${b}`).join(', ')}`);
+  return{text:out.join('\n'),pick,notes,names:[...did.values()].flatMap(m=>[...m.values()])}}
+const clean0=t=>t.replace(/[\s:：,.\-–·()]|조장|보고서|명단|기도제목/g,'');
+const nearSun=s=>{const d=parse(s),w=d.getDay();if(w)d.setDate(d.getDate()+(w>3?7-w:-w));return iso(d)};
 // Claude를 쓸 수 없는 곳에서는 명단에 있는 이름을 기준으로 글과 표를 읽습니다. 모르는 줄은 버리지 않고 '확실하지 않은 부분'에 남깁니다.
-function plain(text){const all=[...new Set(members.map(m=>m.name))].filter(n=>n.length>1).sort((a,b)=>b.length-a.length),days=new Map,pr=[],un=[];let day='',st='',se=[],last=null,pray=false;
+function plain(text){const fx=fillNames(text);text=fx.text;const all=[...new Set([...members.map(m=>m.name),...Object.keys(fx.pick)])].filter(n=>n.length>1).sort((a,b)=>b.length-a.length),days=new Map,pr=[],un=[];let day='',st='',se=[],last=null,pray=false;
   const put1=(n,s,l)=>{for(const x of l.length?l:[''])(days.get(day+'|'+x)||days.set(day+'|'+x,new Map).get(day+'|'+x)).set(n,s)};
   const P=/^(true|o|ㅇ|○|◯|✓|✔|v|출석|출|참석|지각)$/i,A=/^(x|×|✕|✗|결석|결|불참)$/i,no=/결석|불참|안\s?왔|못\s?왔|못\s?옴|안\s?옴|출석\s?(못|안)/,yes=/출석|참석|지각|왔음|왔어/;
   const names=t=>{const o=[];for(let i=0;i<t.length;){const n=all.find(n=>t.startsWith(n,i));if(n){o.push([n,i]);i+=n.length}else i++}return o},clean=t=>t.replace(/^[\s:：,.\-–·•*)(\]/|]+|[\s:：,\-–·(\[/|]+$/g,'').trim(),add=(n,t)=>{t=clean(t);if(t.length>1)pr.push({name:n,date:day,text:t})};
@@ -573,7 +609,7 @@ function plain(text){const all=[...new Set(members.map(m=>m.name))].filter(n=>n.
     const cells=line.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(c=>c.trim().replace(/^"|"$/g,'').replace(/""/g,'"')),si=cells.findIndex((c,i)=>i&&(P.test(c)||A.test(c)||/^false$/i.test(c))),ci=si<0?-1:cells.findLastIndex((c,i)=>i<si&&all.includes(c)),rest=cells.slice(ci+1);
     if(ci>=0&&cells.length>2){const n=cells[ci];let k=0;
       const two=rest.filter(c=>P.test(c)||A.test(c)||/^false$/i.test(c)).length>1;for(const c of rest){const s=P.test(c)?'p':A.test(c)?'a':'';if(s||/^false$/i.test(c)){if(s&&(SES.length===2||SES[k]))put1(n,s,two?[SES[Math.min(k,SES.length-1)].label]:se);k++}else if(c)add(n,c)}last=n;continue}
-    let t=when(line),h;[t,h]=hours(t);const f=names(t);if(!f.length){const b=clean(t.replace(/\d+명/g,''));if(h.length){se=h;st=''}
+    let t=when(line),h;if(/보고서|출석부/.test(t)&&!names(t).length)continue;[t,h]=hours(t);const f=names(t);if(!f.length){const b=clean(t.replace(/\d+명/g,''));if(h.length){se=h;st=''}
       if(!b){continue}
       if(/^(출석|참석|결석|불참)(자|한 사람|명단|인원)?$/.test(b)){st=no.test(b)?'a':'p';pray=false;continue}
       if(/^(기도\s?제목|기도|심방)[^:：]{0,8}$|^기도\s?제목\W*실천\s?사항/.test(b)){pray=true;st='';last=null;continue}
@@ -584,12 +620,12 @@ function plain(text){const all=[...new Set(members.map(m=>m.name))].filter(n=>n.
     const at=h.length?h:se,head=t.slice(0,f[0][1]);let s0=no.test(head)?'a':yes.test(head)?'p':'';if(h.length&&!clean(t.replace(new RegExp(all.join('|'),'g'),'')))s0||=st;
     const segs=f.map(([n,i],k)=>[n,t.slice(i+n.length,f[k+1]?.[1]??t.length)]),bare=segs.every(([,x])=>clean(x).length<2);
     if(s0||bare&&st){for(const[n,x]of segs){put1(n,no.test(x)?'a':s0||st,at)}const w=segs.filter(([,x])=>clean(x.replace(no,'').replace(yes,'').replace(/학생|선생님|명/g,'')).length>1);if(w.length)un.push(`함께 적힌 말은 넣지 않았어요: ${line.trim().slice(0,120)}`);continue}
-    let ok=0;segs.forEach(([n,x],k)=>{const w=clean(x.replace(/^\s*(학생|선생님|쌤)/,'')),z=w.split(/[\s,]+/)[0],m=P.test(z)?'p':A.test(z)?'a':/^(출석|결석|불참|참석)/.test(w)?no.test(w)?'a':'p':'';
+    let ok=0;segs.forEach(([n,x],k)=>{const w=clean(x.replace(/^\s*(학생|선생님|쌤)/,'')),tk=w.split(/[\s,]+/),z=tk[0],row=tk.slice(0,SES.length);if(SES.length>1&&!h.length&&row.length===SES.length&&row.every(c=>P.test(c)||A.test(c))){row.forEach((c,i)=>put1(n,P.test(c)?'p':'a',[SES[i].label]));add(n,tk.slice(SES.length).join(' '));ok=1;last=n;return}const m=P.test(z)?'p':A.test(z)?'a':/^(출석|결석|불참|참석)/.test(w)?no.test(w)?'a':'p':'';
       if(m){let g=n;for(let q=k-1,v=[];q>=0&&clean(segs[q][1]).length<2;q--)put1(segs[q][0],m,at);put1(g,m,at);add(n,w.slice(z.length));ok=1}else if(w.length>1){if(clean(head).length>1&&!/기도|심방/.test(head)&&!/[:：]/.test(x))return;add(n,w);ok=1}last=n});
     if(!ok)un.push(`이 줄은 읽지 못했어요: ${line.trim().slice(0,120)}`)}
-  return{members:[],attendance:[...days].map(([k,m])=>({date:k.split('|')[0],session:k.split('|')[1],marks:[...m].map(([name,s])=>({name,group:'',s}))})),prayers:pr,unsure:un}}
+  return{members:[],attendance:[...days].map(([k,m])=>({date:k.split('|')[0],session:k.split('|')[1],marks:[...m].map(([name,s])=>({name,group:'',s}))})),prayers:pr,unsure:[...fx.notes,...un],pick:fx.pick}}
 // 사진에서 읽은 글을 출석과 기도제목으로 나눕니다. 명단에 있는 이름만 쓰고, 애매한 것은 넣지 않고 '확실하지 않은 부분'에 남깁니다.
-function photo(text){const all=[...new Set(active().map(m=>m.name))].filter(n=>n.length>1).sort((a,b)=>b.length-a.length),out=new Map,pr=[],un=[],dep={초등부:'kids',중고등부:'youth',중등부:'youth',고등부:'youth',청년부:'young'};
+function photo(text){const fx=fillNames(text);text=fx.text;const all=[...new Set([...active().map(m=>m.name),...Object.keys(fx.pick),...fx.names])].filter(n=>n.length>1).sort((a,b)=>b.length-a.length),out=new Map,pr=[],un=[],dep={초등부:'kids',중고등부:'youth',중등부:'youth',고등부:'youth',청년부:'young'};
   let day='',se=[],cur=[],pray=false,st='',seen=new Set;const say=t=>{if(!un.includes(t))un.push(t)};
   const put1=(n,k,s)=>{seen.add(n);const key=day+'|'+(k?SES.find(x=>x.key===k).label:'');(out.get(key)||out.set(key,new Map).get(key)).set(n,s)},add=(n,t)=>{t=t.replace(/^[\s:：,.\-–·•*]+|[\s,\-–·•*]+$/g,'');if(t.length>1){const o=pr.at(-1);if(o&&o.go&&o.name===n&&o.date===day)o.text+=' '+t;else pr.push({name:n,date:day,text:t,go:1})}};
   const O=/^([oO0ㅇ○◯〇Vv✓✔√☑]|출석?|참석|지각)$/,X=/^([xX×✕✗✘]|결석?|불참)$/,sig=t=>O.test(t)?'p':X.test(t)?'a':'',must=()=>SES.filter(x=>!W.opt?.includes(x.key)).map(x=>x.key);
@@ -638,7 +674,7 @@ function photo(text){const all=[...new Set(active().map(m=>m.name))].filter(n=>n
     if(st&&!rest){(se.length?se:st==='a'?must():['']).forEach(k=>f.forEach(([n])=>put1(n,k,st)));cur=f.map(x=>x[0]);continue}
     cur=[f[0][0]];if(f[0][1]<3&&body.slice(f[0][2]).trim()){add(f[0][0],body.slice(f[0][2]));pray=true}else if(rest.length>1)say(`이 줄은 읽지 못했어요: ${l.slice(0,120)}`)}
   function tell(t){if(cur.length===1)return add(cur[0],t);if(cur.length>1)say(`누구의 기도제목인지 알 수 없어 부서 전체로 두었어요: ${t.slice(0,60)}`);add('',t)}
-  return{members:[],attendance:[...out].map(([k,m])=>({date:k.split('|')[0],session:k.split('|')[1],marks:[...m].map(([name,s])=>({name,group:'',s}))})),prayers:pr.map(({name,date,text})=>({name,date,text})),unsure:un}}
+  return{members:[],attendance:[...out].map(([k,m])=>({date:k.split('|')[0],session:k.split('|')[1],marks:[...m].map(([name,s])=>({name,group:'',s}))})),prayers:pr.map(({name,date,text})=>({name,date,text})),unsure:[...fx.notes,...un],pick:fx.pick}}
 const ERR={rate_limited:'지금은 Claude 사용 한도에 걸렸어요. 잠시 뒤에 다시 눌러 주세요.',session_expired:'Claude에 다시 로그인한 뒤 시도해 주세요.',image_rejected:'그림을 읽을 수 없어요. 20MB 이하의 JPG나 PNG로 올려 주세요.',invalid_json:'내용이 너무 많거나 정리가 잘 안 됐어요. 자료를 나눠서 다시 올려 주세요.',prompt_too_large:'글이 너무 길어요. 나눠서 올려 주세요.',not_granted:'Claude 사용을 허용해야 자료를 읽을 수 있어요. 페이지를 새로 열고 허용을 눌러 주세요. 이름만 넣을 때는 명단 탭에 붙여 넣어도 돼요.',refused:'이 자료는 정리하지 못했어요. 내용을 나눠서 다시 올려 주세요.'};
 const str=(v,n=40)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n),isD=v=>/^\d{4}-\d\d-\d\d$/.test(v)&&iso(parse(v))===v,arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'):[];
 $('uf').onsubmit=async e=>{e.preventDefault();if(ctl)return;
@@ -655,12 +691,12 @@ $('uf').onsubmit=async e=>{e.preventDefault();if(ctl)return;
     const parts=[typed];for(const f of files)if(f.file)parts.push(`[파일 ${f.name}]\n`+await textOf(f.file));
     const text=parts.filter(Boolean).join('\n\n');if(sample&&text.length>60000)throw{code:'prompt_too_large'};
     const seen=[],go=ctl.signal;if(oc)for(let i=0;i<imgs.length;i++){umsg(imgs.length>1?`사진을 읽고 있어요. ${i+1} / ${imgs.length}`:'사진을 읽고 있어요. 10초쯤 걸릴 수 있어요.');const t=await oc(imgs[i],go);seen.push({t,o:photo(t)})}
-    const o=oc?{members:[],attendance:seen.flatMap(x=>x.o.attendance),prayers:seen.flatMap(x=>x.o.prayers),unsure:[...new Set(seen.flatMap(x=>x.o.unsure))]}:!sample?plain(text):await sample.json(ask(text),{signal:ctl.signal,cache:false,...(imgs.length?{images:imgs}:{}),onText:()=>umsg('정리한 내용을 받고 있어요.')});
+    const o=oc?{members:[],attendance:seen.flatMap(x=>x.o.attendance),prayers:seen.flatMap(x=>x.o.prayers),unsure:[...new Set(seen.flatMap(x=>x.o.unsure))],pick:Object.assign({},...seen.map(x=>x.o.pick))}:!sample?plain(text):await sample.json(ask(text),{signal:ctl.signal,cache:false,...(imgs.length?{images:imgs}:{}),onText:()=>umsg('정리한 내용을 받고 있어요.')});
     const late=m=>m.s==='l'?{...m,s:'p'}:m,mk=m=>({name:str(m.name),group:str(m.group,30),s:L[m.s]?m.s:'p',on:true});
     prop={members:arr(o?.members).map(m=>({name:str(m.name),...tidy(str(m.group,30),str(m.grade,10)),act:''})).filter(m=>m.name),
       days:arr(o?.attendance).map(d=>({date:isD(d.date)?d.date:dd,guess:!isD(d.date)||!SES.some(x=>x.label===d.session),ses:SES.find(x=>x.label===d.session)?.key||ds,marks:arr(d.marks).map(late).filter(m=>L[m.s]&&str(m.name)).map(mk)})).filter(d=>d.marks.length),
       prayers:arr(o?.prayers).map(p=>({name:str(p.name),date:isD(p.date)?p.date:dd,text:String(p.text??'').trim().slice(0,2000),on:true})).filter(p=>p.text),
-      unsure:(Array.isArray(o?.unsure)?o.unsure:[]).map(x=>str(x,200)).filter(Boolean).slice(0,20)};if(oc)prop.raw=seen.map(x=>x.t.trim());if(window.claude?.lead===false&&prop.members.length){prop.unsure.push(`명단은 교역자만 고칠 수 있어서 명단 ${prop.members.length}명은 넣지 않았어요.`);prop.members=[]} /* 교사와 조장은 출석과 기도제목만 */const src=oc?imgs.map(f=>URL.createObjectURL(f)):[];
+      unsure:(Array.isArray(o?.unsure)?o.unsure:[]).map(x=>str(x,200)).filter(Boolean).slice(0,20)};prop.pick=o?.pick||{};if(oc)prop.raw=seen.map(x=>x.t.trim());if(window.claude?.lead===false&&prop.members.length){prop.unsure.push(`명단은 교역자만 고칠 수 있어서 명단 ${prop.members.length}명은 넣지 않았어요.`);prop.members=[]} /* 교사와 조장은 출석과 기도제목만 */const src=oc?imgs.map(f=>URL.createObjectURL(f)):[];
     if(!prop.members.length&&!prop.days.length&&!prop.prayers.length){const u=prop.unsure.join(' ');prop=null;umsg((oc?'출석이나 기도제목을 찾지 못했어요. 밝은 곳에서 글씨가 크게 나오게 다시 찍어 주세요. ':'명단, 출석, 기도제목을 찾지 못했어요. ')+u,true)}
     else{prop.members.forEach(m=>m.act=auto(m));prop.prayers.forEach(p=>p.on=!dupP(p));umsg('');$('ud').close();prop.src=src;prop.dd=dd;toSunday(prop);review();$('u-rv').scrollIntoView({block:'start'})}
   }catch(x){umsg(x?.code==='cancelled'?'멈췄어요.':x?.msg||ERR[x?.code]||'자료를 읽지 못했어요. 잠시 뒤에 다시 눌러 주세요.',x?.code!=='cancelled')}
@@ -683,7 +719,8 @@ function mState(m,i){const c=real().filter(x=>x.name===m.name),same=c.find(x=>x.
   return[c.length?'같은 이름이 있지만 다른 사람으로 추가해요.':'']}
 // 출석 기록의 이름이 누구인지 정하기: {id} 기존, {key} 새 사람, {err} 확인 필요
 const keyM=m=>[m.name,m.group,m.grade].join('|');
-function who(k){if(!k.name)return{err:'이름을 적어 주세요.'};
+const whom=n=>prop.pick&&Object.hasOwn(prop.pick,n)?`이름이 ${n}인 사람이 둘 이상이에요. 누구인지 골라 주세요.`:'';
+function who(k){if(!k.name)return{err:'이름을 적어 주세요.'};if(whom(k.name))return{err:whom(k.name)};
   const nw=prop.members.filter(m=>m.act==='add'&&m.name===k.name),mv=prop.members.filter(m=>m.act==='move'&&m.name===k.name);
   const c=[...real().filter(m=>m.name===k.name).map(m=>({id:m.id,at:[m.group,m.grade,...mv.map(x=>x.group),...mv.map(x=>x.grade)],w:place(mv[0]||m)})),...nw.map(m=>({key:keyM(m),at:[m.group,m.grade],w:place(m)}))];
   const x=k.group?c.filter(m=>m.at.includes(k.group)):[];
@@ -694,13 +731,13 @@ function who(k){if(!k.name)return{err:'이름을 적어 주세요.'};
 function kState(d,k){if(!k.on)return[''];const w=who(k);if(w.err)return[w.err,1];const v=w.id&&raw(w.id,d.date,d.ses);return[[w.note,v&&v!==k.s?`지금 기록은 ${L[v]}인데 바꿔요.`:''].filter(Boolean).join(' ')]}
 function eachState(f){prop.members.forEach((m,i)=>f(`m.${i}`,mState(m,i)));
   prop.days.forEach((d,i)=>{const n=d.marks.some(k=>k.on);f(`d.${i}`,n&&!isD(d.date)?['날짜를 골라 주세요.',1]:[d.guess?'자료에서 날짜나 시간을 찾지 못해 임시로 정했어요. 맞는지 확인해 주세요.':'']);d.marks.forEach((k,j)=>f(`k.${i}.${j}`,kState(d,k)))});
-  prop.prayers.forEach((p,i)=>f(`p.${i}`,p.on&&(!p.text||!isD(p.date))?['날짜와 내용을 적어 주세요.',1]:[dupP(p)?'이미 저장된 기도제목이에요.':'']))}
+  prop.prayers.forEach((p,i)=>f(`p.${i}`,p.on&&whom(p.name)?[whom(p.name),1]:p.on&&(!p.text||!isD(p.date))?['날짜와 내용을 적어 주세요.',1]:[dupP(p)?'이미 저장된 기도제목이에요.':'']))}
 function marks(){let bad=0;const el=new Map([...$('u-rv').querySelectorAll('[data-st]')].map(e=>[e.dataset.st,e]));
   eachState((k,[t,b])=>{const e=el.get(k);if(e){e.textContent=t;e.className='st'+(b?' bad':'')}bad+=b?1:0});
   const n=[prop.members.filter(m=>m.act!=='skip').length,prop.days.reduce((a,d)=>a+d.marks.filter(k=>k.on).length,0),prop.prayers.filter(p=>p.on).length],e=$('rv-sum'),dn=$('rv-dn');
   if(dn){const o=oneDate(prop);if($('rv-date')&&document.activeElement!==$('rv-date'))$('rv-date').value=o;dn.textContent=[...(prop.moved||[])].map(([a,b])=>`자료에 적힌 ${kDate(a)}은 주일이 아니어서 ${kDate(b)}로 맞췄어요. `).join('')+(isD(o)?`${kDate(o)} 출석체크 화면에 나와요.`+(o!==prop.dd?` 조금 전에 보시던 날짜(${kDate(prop.dd)})와 다르니 확인해 주세요.`:''):'날짜마다 그날의 출석체크 화면에 나와요.');dn.className=prop.moved||o!==prop.dd?'st bad':'soft'}
   if(e){e.textContent=bad?`빨간 글씨로 표시된 ${bad}곳을 먼저 고쳐 주세요.`:`${n[0]?`명단 ${n[0]}명, `:''}출석 ${n[1]}건, 기도제목 ${n[2]}개를 저장해요.`;$('rv-save').disabled=!!bad||!n.some(Boolean)}}
-function review(){const inp=(p,v,l,x='')=>`<input data-p="${p}" value="${esc(v)}" aria-label="${l}" ${x}>`,sel=(p,v,l,o)=>`<select data-p="${p}" aria-label="${l}">${o.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('')}</select>`,chk=(p,v)=>`<input type="checkbox" data-p="${p}" aria-label="저장하기"${v?' checked':''}>`,st=k=>`<span class="st" data-st="${k}"></span>`;
+function review(){const inp=(p,v,l,x='')=>`<input data-p="${p}" value="${esc(v)}" aria-label="${l}" ${x}>`,sel=(p,v,l,o)=>`<select data-p="${p}" aria-label="${l}">${o.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('')}</select>`,nam=(p,v,x)=>whom(v)?sel(p,v,'이름',[[v,v+' (고르기)'],...prop.pick[v].map(n=>[n,n])]):inp(p,v,'이름',x),chk=(p,v)=>`<input type="checkbox" data-p="${p}" aria-label="저장하기"${v?' checked':''}>`,st=k=>`<span class="st" data-st="${k}"></span>`;
   $('u-in').hidden=true;$('u-rv').hidden=false;
   $('u-rv').innerHTML=`<h2>읽은 내용을 확인해 주세요</h2><p>맞으면 맨 아래의 "출석부에 반영하기"를 눌러 주세요. 틀린 곳은 여기서 고치고, 필요 없는 줄은 빼면 돼요.</p>`
   +(prop.days.length+prop.prayers.length?`<section><h2>저장할 날짜</h2>${(d=>d?`<input type="date" id="rv-date" value="${d}" aria-label="저장할 날짜" style="width:auto">`:`<p>${[...new Set([...prop.days,...prop.prayers].map(x=>x.date))].sort().map(kDate).join(', ')}</p>`)(oneDate(prop))}<p class="soft" id="rv-dn" role="status"></p></section>`:'')
@@ -708,8 +745,8 @@ function review(){const inp=(p,v,l,x='')=>`<input data-p="${p}" value="${esc(v)}
   +(prop.unsure.length?`<h2>확실하지 않은 부분</h2><ul>${prop.unsure.map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:'')
   +(prop.raw?`<details><summary>사진에서 읽은 글 보기</summary>${prop.raw.map(t=>`<pre>${esc(t)}</pre>`).join('')}</details>`:'')
   +(prop.members.length?`<section><h2>명단 ${prop.members.length}명</h2>${prop.members.map((m,i)=>`<div class="rv b">${inp(`members.${i}.name`,m.name,'이름','maxlength="40"')}${inp(`members.${i}.group`,m.group,'반','list="gl" maxlength="30" placeholder="반"')}${inp(`members.${i}.grade`,m.grade,'학년 또는 직분','list="rl" maxlength="10" placeholder="학년"')}${sel(`members.${i}.act`,m.act,'처리 방법',[['add','추가'],['move','반/학년 바꾸기'],['skip','넣지 않기']])}${st(`m.${i}`)}</div>`).join('')}</section>`:'')
-  +prop.days.map((d,i)=>`<section><h2>출석 ${d.marks.length}명</h2><div class="row">${inp(`days.${i}.date`,d.date,'날짜','type="date" style="width:auto"')}${sel(`days.${i}.ses`,d.ses,'시간',SES.map(x=>[x.key,x.label]))}</div>${st(`d.${i}`)}${d.marks.map((k,j)=>{const p=`days.${i}.marks.${j}.`;return`<div class="rv m">${chk(p+'on',k.on)}${inp(p+'name',k.name,'이름','maxlength="40"')}${inp(p+'group',k.group,'반 또는 학년','list="gl" maxlength="30" placeholder="반"')}${sel(p+'s',k.s,'출석 상태',Object.entries(L))}${st(`k.${i}.${j}`)}</div>`}).join('')}</section>`).join('')
-  +(prop.prayers.length?`<section><h2>기도제목 ${prop.prayers.length}개</h2>${prop.prayers.map((p,i)=>`<div class="rv y">${chk(`prayers.${i}.on`,p.on)}${inp(`prayers.${i}.name`,p.name,'이름','maxlength="40" placeholder="부서 전체"')}${inp(`prayers.${i}.date`,p.date,'날짜','type="date"')}<textarea class="wide" rows="2" data-p="prayers.${i}.text" aria-label="기도제목" maxlength="2000">${esc(p.text)}</textarea>${st(`p.${i}`)}</div>`).join('')}</section>`:'')
+  +prop.days.map((d,i)=>`<section><h2>출석 ${d.marks.length}명</h2><div class="row">${inp(`days.${i}.date`,d.date,'날짜','type="date" style="width:auto"')}${sel(`days.${i}.ses`,d.ses,'시간',SES.map(x=>[x.key,x.label]))}</div>${st(`d.${i}`)}${d.marks.map((k,j)=>{const p=`days.${i}.marks.${j}.`;return`<div class="rv m">${chk(p+'on',k.on)}${nam(p+'name',k.name,'maxlength="40"')}${inp(p+'group',k.group,'반 또는 학년','list="gl" maxlength="30" placeholder="반"')}${sel(p+'s',k.s,'출석 상태',Object.entries(L))}${st(`k.${i}.${j}`)}</div>`}).join('')}</section>`).join('')
+  +(prop.prayers.length?`<section><h2>기도제목 ${prop.prayers.length}개</h2>${prop.prayers.map((p,i)=>`<div class="rv y">${chk(`prayers.${i}.on`,p.on)}${nam(`prayers.${i}.name`,p.name,'maxlength="40" placeholder="부서 전체"')}${inp(`prayers.${i}.date`,p.date,'날짜','type="date"')}<textarea class="wide" rows="2" data-p="prayers.${i}.text" aria-label="기도제목" maxlength="2000">${esc(p.text)}</textarea>${st(`p.${i}`)}</div>`).join('')}</section>`:'')
   +`<div class="save"><p id="rv-sum" role="status" style="margin:0 0 8px"></p><div class="row"><button class="main" id="rv-save">출석부에 반영하기</button><button id="rv-x">저장하지 않고 돌아가기</button></div></div>`;marks()}
 $('u-rv').addEventListener('change',e=>{if(e.target.id!=='rv-date'||!prop||!isD(e.target.value))return;for(const x of[...prop.days,...prop.prayers])x.date=e.target.value;prop.days.forEach(d=>d.guess=false);prop.prayers.forEach(p=>p.on=!dupP(p));prop.moved=null;review()});
 $('u-rv').addEventListener('input',e=>{const p=e.target.dataset.p;if(!p||!prop)return;const ks=p.split('.'),k=ks.pop(),o=ks.reduce((a,b)=>a[b],prop);o[k]=e.target.type==='checkbox'?e.target.checked:e.target.value.trim();
