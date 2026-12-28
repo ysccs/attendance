@@ -51,7 +51,7 @@ section{background:var(--bg);border-radius:20px;box-shadow:var(--lift);padding:2
 .how{margin:0 2px 14px}.cnl{margin-top:12px;gap:6px;font-size:14px;color:var(--soft)}.cnl small{margin-left:8px;font-weight:400}.cnl .cn{min-height:44px;resize:none;overflow:hidden;background:var(--fill);border-color:transparent;color:var(--ink);padding:9px 14px}.cnl .cn:focus{background:var(--bg)}
 .two>span{word-break:keep-all;white-space:nowrap}#dp{margin-bottom:12px;flex-wrap:wrap}#dp .soft{flex:none}
 .tri .ck li,.tri .sumrow{--n:120px;--s:64px;grid-template:"nm s1 s2 s3 ps ad" auto/var(--n) var(--s) var(--s) var(--s) minmax(0,1fr) auto}.tri .ck li>:nth-child(4){grid-area:s3}.tri .ck li>.add:nth-child(n){grid-area:ps}.tri .ck li>.ps+.add:nth-child(n){grid-area:ad}.tri #tot{grid-template-columns:repeat(3,1fr)}.ckey .s2,.chart .s2 b{background:#00806a}body:not(.tri) .k3{display:none}.tri .wbar{flex-basis:78px}.mk i,.ph i{font-style:normal}
-.tri .wk td{min-width:44px}
+.tri .stf{display:none}.tri .wk td{min-width:44px}
 .one{--s2:0px}.one .ck .hd .ph{grid-area:ps}.one #wk .cl td{min-width:48px}.one #wk .cl button{white-space:nowrap}.one #tot{grid-template-columns:1fr}.one .ckey{display:none}.ck .hd span small{display:block;margin:0}
 /* 보기만 하는 사람 */
 .ro .ed,.ro #t-up,.ro .add,.ro .how,.ro #noted,.ro .ck li:has([data-all]),.ro #prays .row,.ro #roster button:not(.nm){display:none}.ro .cnl:has(.cn:placeholder-shown){display:none}.ro .mk,.ro .pt{pointer-events:none}
@@ -67,7 +67,7 @@ section{background:var(--bg);border-radius:20px;box-shadow:var(--lift);padding:2
 button.nm{background:none;border-radius:8px;padding:0;min-height:44px;text-align:left}.wk button.nm small{display:inline}#who b{display:block;font-size:26px;letter-spacing:-.01em}#who a{display:flex;align-items:center;justify-content:center;min-height:52px;flex:1;border-radius:12px;background:var(--fill);font-weight:700;text-decoration:none;color:inherit;padding:0 16px}#who a.main{background:var(--blue);color:var(--onfill)}#who .row+.row{margin-top:8px}#who p{margin:0}#wh-b{margin:0 0 16px!important}#who b{margin:14px 0 4px}
 .nm{font-weight:500;font-size:16px}.nm small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 /* 출석표 */
-.mk{width:100%;padding:0;font-size:15px;font-weight:700}.mk.p{background:var(--blue);color:var(--onfill)}.mk.a{background:var(--rose);color:var(--red)}.mk.no{color:var(--soft);font-weight:400}.mk[data-all]{background:none;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;color:var(--red)}
+.mk{width:100%;padding:0;font-size:15px;font-weight:700}.mk.p{background:var(--blue);color:var(--onfill)}.mk.a{background:var(--rose);color:var(--red)}.mk.no{color:var(--soft);font-weight:400}.mk.auto{background:none;box-shadow:inset 0 0 0 1px #f3c3cc}.mk[data-all]{background:none;box-shadow:inset 0 0 0 1px var(--line);font-weight:500;color:var(--red)}
 .ck{list-style:none;margin:0;padding:0}.ck li,.sumrow{--n:140px;--s:76px;display:grid;grid-template:"nm s1 s2 ps ad" auto/var(--n) var(--s) var(--s2,var(--s)) minmax(0,1fr) auto;column-gap:10px;align-items:center}.ck li{border-bottom:1px solid var(--line);padding:8px 0;min-height:61px}.ck li:last-child{border:0;padding-bottom:0}
 .ck li>:nth-child(1){grid-area:nm}.ck li>:nth-child(2){grid-area:s1}.ck li>:nth-child(3){grid-area:s2}.ck li>.add,.ck li>.ps,.ck .ph{grid-area:ps}.ck li>.ps+.add{grid-area:ad}
 .ck .hd{padding:0 0 8px;font-size:13px;color:var(--soft);text-align:center;align-items:end;min-height:0}.ck .hd h2{color:var(--ink);text-align:left;margin:0}.ck .hd h2 small{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--soft)}.ck .ph{text-align:left;padding-left:6px}
@@ -139,12 +139,12 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <main class="in">
 <p id="warn" class="call" role="status" hidden></p>
 <div class="row sample" id="sample" hidden><span>지금 보이는 이름과 기록은 연습용 예시예요.</span><button id="clear">예시 모두 지우기</button></div>
-<div id="v-check"><div class="row chips" id="chips"></div><p class="soft how">한 번 누르면 출석, 다시 누르면 결석이에요. 체크하지 않은 칸은 그대로 남아 있으니, 맨 아래 "남은 사람 모두"에서 한 번에 결석으로 적을 수 있어요. 이름을 누르면 전화번호와 생년월일이 보이고<span class="ed">, 길게 눌러 위아래로 끌면 순서가 바뀌어요</span>.</p><div id="groups"></div>
+<div id="v-check"><div class="row chips" id="chips"></div><p class="soft how">한 번 누르면 출석, 다시 누르면 결석이에요. 한 <span data-w="cls"></span>에서 마지막으로 체크하고 1시간이 지나면 그 <span data-w="cls"></span>의 남은 칸이 자동으로 결석이 돼요.<span class="stf"> <span data-w="staff"></span>는 자동으로 바뀌지 않아요.</span> 이름을 누르면 전화번호와 생년월일이 보이고<span class="ed">, 길게 눌러 위아래로 끌면 순서가 바뀌어요</span>.</p><div id="groups"></div>
 <section><h2>부서 전체 특이사항</h2><textarea id="note" rows="3" aria-label="특이사항" placeholder="새 친구, 행사, 광고 등"></textarea><p class="soft" id="noted">적으면 자동으로 저장돼요.</p></section>
 <section><h2>부서 전체 기도제목</h2><div id="dept"></div></section></div>
 <div id="v-week" hidden><section><h2 id="wh">출석현황</h2><div class="row chips" id="wn" role="group" aria-label="달 바로가기"></div><p class="soft key"><span><i class="p"></i> 출석</span><span><i class="a"></i> 결석</span><span><i class="x"></i> 체크 전</span><span>옆으로 밀면 지난주가 보여요. 날짜를 누르면 그날 출석체크로 가요.</span></p><div class="wk" id="wk" tabindex="0" role="region" aria-label="주별 출석표"></div></section></div>
 <div id="v-stats" hidden>
-<section><h2>연락이 필요한 사람</h2><p class="soft"><span data-w="miss"></span> 2주 이상 이어진 <span data-w="kid"></span>이에요. 체크하지 않은 날은 세지 않아요.</p><ul class="list" id="calls"></ul></section>
+<section><h2>연락이 필요한 사람</h2><p class="soft"><span data-w="miss"></span> 2주 이상 이어진 <span data-w="kid"></span>이에요. 자동으로 결석이 된 날도 세요.</p><ul class="list" id="calls"></ul></section>
 <section><h2>사람별 출석률</h2><p class="soft">동그라미는 최근 8일이고 오른쪽이 가장 최근이에요. 채운 동그라미는 출석, 빨간 고리는 결석이에요. 체크하지 않은 날은 빼고 계산해요.</p><ul class="list" id="people"></ul></section>
 <button id="csv" hidden>엑셀용 파일(CSV) 내려받기</button>
 <section><h2>매주 <span data-w="kid"></span> 출석 인원</h2><p class="ckey"><span><i></i><span data-w="ses" data-s="0"></span></span><span><i class="s1"></i><span data-w="ses" data-s="1"></span></span><span class="k3"><i class="s2"></i><span data-w="ses" data-s="2"></span></span></p><div class="chart" id="bars" tabindex="0" role="group" aria-label="매주 출석 막대그래프"></div><p class="soft">오른쪽이 최근이에요. 왼쪽으로 밀면 지난 주를 볼 수 있어요.</p></section></div>
@@ -242,7 +242,7 @@ const DEPTS={
     up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 중3은 고1이 되면서 고등부로 옮기고, 고3은 청년부로 옮겨져요. 초등부에서 올라온 중1은 반 배정 전에 있으니 수정에서 반을 정해 주세요. 다르게 해야 할 학생은 수정에서 바꿔 주세요.'},
   kids:{title:'용산중앙 초등부 교사보고서',ses:['09:30','11:00'],opt:['t1100'],grades:['초1','초2','초3','초4','초5','초6'],classes:[],staff:'교사/교역자',roles:['교사','부장','교역자'],kid:'학생',cls:'반',lead:'담임',tch:'교사',gr:'학년',eg:['1반','초1'],
     up:'해가 바뀌면 학년이 자동으로 한 학년씩 올라가요. 초6은 중1이 되어 중고등부로 옮겨져요. 다르게 해야 할 학생은 수정에서 바꿔 주세요.'},
-  young:{title:'용산중앙 청년부 조장보고서',ses:['11시','청년부','조모임'],at:['11:00','13:40',''],paper:'2026-12-20',grades:[],classes:[],staff:'교역자',roles:['조장','부조장','교역자'],kid:'조원',cls:'조',lead:'조장',tch:'교역자',gr:'또래',eg:['1조','01또래'],up:'조장은 자기 조에서 함께 체크해요. 1월이 되면 고3이 조편성 전에 자동으로 들어와요. 조가 바뀐 사람은 수정에서 조 이름만 바꾸면 되고, 지난해 날짜에는 지난해 조가 그대로 보여요.'}};
+  young:{title:'용산중앙 청년부 조장보고서',ses:['11시','청년부','조모임'],at:['11:00','13:40',''],grades:[],classes:[],staff:'교역자',roles:['조장','부조장','교역자'],kid:'조원',cls:'조',lead:'조장',tch:'교역자',gr:'또래',eg:['1조','01또래'],up:'조장은 자기 조에서 함께 체크해요. 1월이 되면 고3이 조편성 전에 자동으로 들어와요. 조가 바뀐 사람은 수정에서 조 이름만 바꾸면 되고, 지난해 날짜에는 지난해 조가 그대로 보여요.'}};
 const SES=[];let W,GRADES,ROLES,STAFF,CLASSES;const hm=l=>l.replace(/^0/,''),full=x=>x?hm(x.label)+(x.sub?' '+x.sub:''):'';
 function setDept(d){W=DEPTS[d]||DEPTS.youth;GRADES=W.grades;ROLES=W.roles;STAFF=W.staff;CLASSES=W.classes;SES.splice(0,9,...W.ses.map((label,i)=>({key:['t0930','t1100','tgrp'][i],label,at:(W.at||W.ses)[i],sub:W.sub?.[i]||''})));
   document.body.classList.toggle('one',SES.length<2);document.body.classList.toggle('tri',SES.length>2);W.miss=['','결석이','두 시간 모두 결석한 날이','세 번 모두 결석한 날이'][SES.length];
@@ -281,12 +281,20 @@ const fold=(o,p)=>{const y=year(),l=ygs(o.yg);let e=l.filter(e=>e.y<=y).at(-1);i
 let years=new Map;const inY=y=>{if(!years.has(y))years.set(y,new Map(people.map(m=>[m.id,inYear(yearly(m,y),y)])));return years.get(y)};
 // 직접 누른 기록만
 const raw=(id,d=date,k=ses)=>{const v=days.get(d)?.marks?.[k]?.[id];return v==='l'?'p':L[v]?v:''} /* 예전에 지각(l)으로 적은 기록은 출석으로 봅니다 */;
-// 체크하지 않은 칸은 빈칸 그대로 둡니다. held는 그날 그 시간에 한 명이라도 체크한 반입니다
-// 다만 옛 시트에서 옮겨 온 기록(W.paper 날짜까지)은 온 사람만 적혀 있어서, 그때의 빈칸은 결석으로 읽습니다
+// 자동 결석: 한 반이 그 시간을 마지막으로 체크하고 1시간이 지나면 그 반의 빈칸을 결석으로 봅니다. 아무도 체크하지 않은 반과 교사, 교역자는 그대로 둡니다.
+// 저장하지 않고 볼 때마다 계산하므로, 늦게 온 학생은 눌러서 출석으로 바꾸면 됩니다. held는 그날 그 시간에 한 명이라도 체크한 반입니다.
+// 체크한 시각은 메모 탭에 "반 이름 / 체크 시각"으로 남깁니다. 시각이 없는 기록은 다음 날부터 1시간이 지난 것으로 봅니다.
+const AUTO=60,SK=' / 체크 시각',isSt=k=>k.endsWith(SK),skey=g=>(g||W.cls+' 없음')+SK;
+const stamps=(d,g)=>Object.fromEntries(String(days.get(d)?.notes?.[skey(g)]||'').split('\n').map(l=>/^(.+): (\d{4}-\d\d-\d\d) (\d\d:\d\d)$/.exec(l)).filter(Boolean).map(m=>[m[1],m[2]+' '+m[3]]));
+const over=(d,k,g)=>{const at=days.get(d)?.notes?.[skey(g)]&&stamps(d,g)[lab(k)];return at?Date.now()-Date.parse(at.replace(' ','T')+':00+09:00')>=AUTO*6e4:d<iso(new Date)};
+// 출석을 저장할 때 그 반의 체크 시각도 함께 적습니다. 이미 1시간이 지나 결석으로 바뀐 반은 고쳐도 시각을 그대로 둡니다.
+const timed=(d,marks)=>{const now=new Date(Date.now()+324e5).toISOString().slice(0,16).replace('T',' '),by={};
+  for(const k in marks)for(const id in marks[k]){const m=marks[k][id]&&inY(year(d)).get(id);if(m&&!staff(m)&&skey(m.group).length<=30&&!(held.has(d+k+m.group)&&over(d,k,m.group)))(by[m.group]??=stamps(d,m.group))[lab(k)]=now}
+  const g=Object.keys(by);return g.length?{marks,notes:Object.fromEntries(g.map(x=>[skey(x),Object.entries(by[x]).map(([a,b])=>a+': '+b).join('\n')]))}:{marks}};
 let held=new Set;
 const prep=()=>{years=new Map;members=[...inY(year()).values()].filter(m=>!m.from||+m.from.slice(0,4)<=year()||[...days.keys()].some(d=>year(d)===year()&&SES.some(x=>raw(m.id,d,x.key)))).sort(byRank);held=new Set;for(const d of days.keys())for(const x of SES)for(const m of inY(year(d)).values())if(raw(m.id,d,x.key))held.add(d+x.key+m.group)};
-const away=(id,d,k)=>{if(!W.paper||d>W.paper)return false;const m=inY(year(d)).get(id);return!!m&&!m.grad&&!staff(m)&&!(m.from&&d<m.from)&&held.has(d+k+m.group)};
-const mark=(id,d=date,k=ses)=>raw(id,d,k)||(away(id,d,k)?'a':'');
+const auto1=(id,d,k)=>{const m=inY(year(d)).get(id);return!!m&&!m.grad&&!staff(m)&&!(m.from&&d<m.from)&&d<=iso(new Date)&&held.has(d+k+m.group)&&over(d,k,m.group)};
+const mark=(id,d=date,k=ses)=>raw(id,d,k)||(auto1(id,d,k)?'a':'');
 const joined=()=>{const t=iso(new Date);return year()>year(t)?year()+'-01-01':date<t?date:t};
 const spot=(l,v)=>{const i=l.indexOf(v);return i<0?99:i},lab=k=>SES.find(x=>x.key===k).label;
 const staff=m=>m.group===STAFF,place=m=>[m.group,m.grade].filter(Boolean).join(' ')||W.cls+' 없음',nextN=()=>Math.max(0,...members.map(m=>m.n<1e6?m.n:0))+1;
@@ -333,7 +341,7 @@ function render(){if(drag?.on||settle)return;
   put('chips',gs.length>1?['',...gs.map(g=>g[0]).filter(Boolean)].map(g=>`<button data-g="${esc(g)}" data-k="g${esc(g)}" aria-pressed="${g===filter}">${esc(g||'전체')}</button>`).join(''):'');
   // 고른 날짜에 적은 내용만 보여 줍니다. 지난 내용은 기도제목 탭에 있습니다.
   const seen=prayers.filter(p=>p.date===date),used=new Set;
-  const cell=(m,x)=>{const v=mark(m.id,date,x.key);return`<button class="mk ${v||'no'}" data-m="${esc(m.id)}" data-t="${x.key}" data-k="${esc(m.id+x.key)}" aria-label="${esc(m.name)} ${hm(x.label)} ${v?L[v]:'체크 전'}">${v?L[v].replace(/(.)$/,'<i>$1</i>'):'출/결'}</button>`};
+  const cell=(m,x)=>{const v=mark(m.id,date,x.key),au=v&&!raw(m.id,date,x.key);return`<button class="mk ${v||'no'}${au?' auto':''}" data-m="${esc(m.id)}" data-t="${x.key}" data-k="${esc(m.id+x.key)}" aria-label="${esc(m.name)} ${hm(x.label)} ${v?(au?'자동 ':'')+L[v]:'체크 전'}">${v?L[v].replace(/(.)$/,'<i>$1</i>'):'출/결'}</button>`};
   const ps=l=>`<div class="ps">${l.map(p=>`<button class="pt" data-pp="${esc(p.id)}" data-k="pp${esc(p.id)}">${esc(p.text)}</button>`).join('')}</div>`;
   const add=(id,who,n)=>`<button class="add" data-pa="${esc(id)}" data-k="pa${esc(id)}" aria-label="${esc(who)} 기도제목/실천사항/특이사항/심방 적기">${n?'더 적기':'적기'}</button>`;
   const mine=new Map(ms.map(m=>{const l=seen.filter(p=>prays(p,m));l.forEach(p=>used.add(p.id));return[m.id,l]}));
@@ -344,7 +352,7 @@ function render(){if(drag?.on||settle)return;
     return`<section><ul class="ck"><li class="hd"><h2>${nm}${t.length?`<small>${W.lead} ${esc(t.join(', '))}</small>`:''}</h2>${SES.map(x=>`<span>${hm(x.label)}${x.sub?`<small>${x.sub}</small>`:''}</span>`).join('')}<span class="ph">기도제목 / 실천사항 / 특이사항 / 심방</span></li>${l.map(line).join('')}<li><span class="nm soft">남은 사람 모두</span>${SES.map(x=>`<button class="mk" data-all="${esc(g)}" data-t="${x.key}" data-k="all${x.key+esc(g)}" aria-label="${nm} 남은 사람 모두 ${hm(x.label)} 결석"${l.some(m=>!raw(m.id,date,x.key))?'':' disabled'}>결<i>석</i></button>`).join('')}<button class="add${!g||g===STAFF||isWait(g)?' nonew':''}" data-new="${esc(g)}" data-k="new${esc(g)}">+ ${window.claude?.lead===false?'새친구':'이름'} 추가</button></li></ul>${g&&g!==STAFF?cn(g):''}</section>`};
   const kg=gs.filter(g=>g[0]!==STAFF),tg=gs.filter(g=>g[0]===STAFF),on=l=>l.filter(g=>!filter||g[0]===filter).map(block).join('');
   // 이름을 바꾼 반에 적어 둔 특이사항도 사라지지 않게 따로 보여 줍니다
-  const lost=filter?[]:Object.entries(days.get(date)?.notes||{}).filter(([g,v])=>v&&!kg.some(x=>x[0]===g)).map(([g])=>`<section><h2>${esc(g)}</h2>${cn(g)}</section>`);
+  const lost=filter?[]:Object.entries(days.get(date)?.notes||{}).filter(([g,v])=>v&&!isSt(g)&&!kg.some(x=>x[0]===g)).map(([g])=>`<section><h2>${esc(g)}</h2>${cn(g)}</section>`);
   putNotes(ms.length?on(kg)+(filter||!kids.length?'':total(W.kid,kids))+on(tg)+(filter||!tch.length?'':total(W.tch,tch)):'<section><button class="main" data-go="roster">명단에 이름 추가하기</button></section>',lost.join(''));
   const all=seen.filter(p=>!used.has(p.id)&&(!p.name||!members.some(m=>m.name===p.name))).map(p=>p.name?{...p,text:p.name+': '+p.text}:p);put('dept',ps(all)+add('','부서 전체',all.length));
   if(document.activeElement!==$('note')&&(!noteT||noteT.g))$('note').value=days.get(date)?.note||'';
@@ -395,9 +403,9 @@ document.querySelector('nav').onclick=e=>{const v=e.target.closest('button')?.da
 $('chips').onclick=e=>{if('g'in e.target.dataset){filter=e.target.dataset.g;try{localStorage.setItem('attendance-class',filter)}catch{}render()}};
 $('groups').onclick=e=>{const t=e.target.dataset;if(t.go){view=t.go;render()}
   else if('new'in t)openAdd(t.new);
-  else if(t.m){const v=mark(t.m,date,t.t),next=v==='p'?'a':v==='a'&&!away(t.m,date,t.t)?'':'p';saveDay(date,{marks:{[t.t]:{[t.m]:next}}})}
+  else if(t.m){const v=mark(t.m,date,t.t),next=v==='p'?'a':v==='a'&&!auto1(t.m,date,t.t)?'':'p';saveDay(date,timed(date,{[t.t]:{[t.m]:next}}))}
   else if('all'in t){const d=date,k=t.t,l=active().filter(m=>m.group===t.all&&!raw(m.id,d,k)),set=v=>({[k]:Object.fromEntries(l.map(m=>[m.id,v]))});
-    saveDay(d,{marks:set('a')}).then(ok=>ok&&toast(`${hm(lab(k))} ${l.length}명을 결석으로 표시했어요.`,()=>saveDay(d,{marks:set('')})))}};
+    saveDay(d,timed(d,set('a'))).then(ok=>ok&&toast(`${hm(lab(k))} ${l.length}명을 결석으로 표시했어요.`,()=>saveDay(d,{marks:set('')})))}};
 // ── 이름 끌어서 순서 바꾸기 ── 휴대폰은 길게 누른 뒤 끌고, 컴퓨터는 마우스로 누른 채 끕니다. 짧게 누르면 연락처가 열립니다.
 let drag=null,dragT=0,settle=null; // settle: 놓은 줄이 제자리로 들어가는 동안
 const setOrd=(y,o)=>{const r=db.doc('orders/'+y);return r.merge?r.merge({groups:o}):r.set({groups:{...orders.get(y),...o}})};
@@ -450,7 +458,7 @@ $('e-del').onclick=()=>{const{id,...body}=people.find(m=>m.id===editing.id);$('d
 $('clear').onclick=()=>{const sp=prayers.filter(p=>p.sample);const ids=new Set(members.filter(m=>m.sample).map(m=>m.id)),ms=people.filter(m=>ids.has(m.id)),old=[...days].filter(([,v])=>SES.some(x=>Object.keys(v.marks?.[x.key]||{}).some(k=>ids.has(k))));
   $('clear').disabled=true;
   run(async()=>{await each(old,async([d,v])=>{const marks=Object.fromEntries(SES.map(x=>[x.key,Object.fromEntries(Object.entries(v.marks?.[x.key]||{}).filter(([k,y])=>y&&!ids.has(k)))])),note=v.sampleNote&&v.note===v.sampleNote?'':v.note||'';
-      if(note||Object.values(v.notes||{}).some(Boolean)||SES.some(x=>Object.keys(marks[x.key]).length))await db.doc('days/'+d).set({marks,note,...v.notes&&{notes:v.notes}});else await db.doc('days/'+d).delete()});
+      if(note||Object.entries(v.notes||{}).some(([g,x])=>x&&!isSt(g))||SES.some(x=>Object.keys(marks[x.key]).length))await db.doc('days/'+d).set({marks,note,...v.notes&&{notes:v.notes}});else await db.doc('days/'+d).delete()});
     await each([...ids],id=>db.doc('members/'+id).delete());await each(sp,p=>db.doc('prayers/'+p.id).delete())}).then(ok=>{$('clear').disabled=false;if(!ok)return;view='roster';render();
     toast('예시를 모두 지웠어요. 이제 실제 명단을 넣어 보세요.',()=>run(async()=>{await each(ms,({id,...b})=>db.doc('members/'+id).set(b));await each(sp,({id,...b})=>db.doc('prayers/'+id).set(b));
       await each(old,async([d,v])=>{const now=days.get(d);await db.doc('days/'+d).set({...v,marks:Object.fromEntries(SES.map(x=>[x.key,{...v.marks?.[x.key],...now?.marks?.[x.key]}])),note:now?.note||v.note||'',notes:{...v.notes,...now?.notes}})})}))})};
@@ -764,7 +772,7 @@ function commit(){let bad=0;eachState((k,[,b])=>bad+=b?1:0);if(bad||!ready()||!o
   const now={},old={}; // 날짜 하나를 한 번에 저장
   for(const{d,l}of dayW)for(const{w,k}of l){const id=w.id||made.get(w.key)||newM(w.create);
     ((now[d.date]??={})[d.ses]??={})[id]=k.s;const o=(old[d.date]??={})[d.ses]??={};o[id]??=w.id?raw(id,d.date,d.ses):''}
-  const wr=(d,x)=>async()=>{const r=db.doc('days/'+d);if(r.merge)await r.merge({marks:x});else if((await r.get()).exists)await r.update({marks:x});else await r.set({marks:x,note:''})};
+  const wr=(d,x)=>async()=>{const r=db.doc('days/'+d);if(r.merge)await r.merge(timed(d,x));else if((await r.get()).exists)await r.update({marks:x});else await r.set({marks:x,note:''})};
   for(const d in now){ops.push(wr(d,now[d]));undo.unshift(wr(d,old[d]))}
   for(const y of p.prayers)if(y.on)put1(db.collection('prayers'),{name:y.name,group:groupOf(y.name)||p.members.find(m=>m.name===y.name)?.group||'',date:y.date,text:y.text,done:false});
   let done=0;$('rv-sum').textContent='저장하고 있어요.';run(()=>each(ops,async f=>{await f();const e=$('rv-sum');if(e)e.textContent=`저장하고 있어요. ${++done} / ${ops.length}`})).then(async ok=>{
@@ -799,6 +807,7 @@ async function start(s){
   db.collection('prayers').onSnapshot(s=>{if(s.metadata.fromCache&&!okP)return;okP=true;prayers=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(a.name).localeCompare(String(b.name),'ko'));render()},dead);
   db.collection('days').onSnapshot(s=>got(s,()=>{okD=true;days=new Map(s.docs.map(d=>[d.id,d.data()]))}),dead);
 }
+setInterval(()=>{if(ready()&&!document.hidden)render()},60000); // 시간이 지나면 자동 결석이 보이도록
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({date,ses,view,filter,names:$('a-names').value,prop,ut:$('u-text').value,pf:['p-name','p-date','p-text'].map(i=>$(i).value),pEdit,group:$('a-group').value,grade:$('a-grade').value}));
 // 자료가 오기 전에 화면의 모양부터 희미하게 보여 줍니다 (이름이나 기록은 들어 있지 않습니다)
 const shell=on=>{document.body.classList.toggle('wait',on);for(const s of['nav','header','main'])document.querySelector(s).inert=on;if(!on)return;
