@@ -56,7 +56,7 @@ section{background:var(--bg);border-radius:20px;box-shadow:var(--lift);padding:2
 /* 보기만 하는 사람 */
 .ro .ed,.ro #t-up,.ro .add,.ro .how,.ro #noted,.ro .ck li:has([data-all]),.ro #prays .row,.ro #roster button:not(.nm){display:none}.ro .cnl:has(.cn:placeholder-shown){display:none}.ro .mk,.ro .pt{pointer-events:none}
 /* 이름을 끌어서 순서 바꾸기 */
-.ck .nm{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ck .drag{background:var(--tint);border-radius:12px;box-shadow:0 0 0 2px var(--blue)}.dragging,.dragging *{cursor:grabbing!important}
+.ck .nm{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sorting>li{transition:transform .2s cubic-bezier(.2,.8,.3,1)}.ck .drag{position:relative;z-index:3;background:var(--bg);border-radius:14px;border-color:transparent;box-shadow:0 0 0 7px var(--bg),0 6px 28px 7px #1b1d2838;will-change:transform;transition:box-shadow .15s}.ck .drag.drop{transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .18s;box-shadow:0 0 0 7px var(--bg)}@media(prefers-reduced-motion:reduce){.sorting>li,.ck .drag.drop{transition:none}}.dragging,.dragging *{cursor:grabbing!important}
 /* 교사: 명단과 반은 교역자가 고치고, 교사는 반에 새친구만 추가합니다 */
 .nl .ld,.nl .nonew,.nl #edit label:has(#e-group),.nl #roster button:not(.nm),.nl #wh-e{display:none!important}
 #cls li>span:first-child{flex:1}#cls .row{flex-wrap:nowrap;gap:6px}#cls .row button{padding:0 12px}#cnew{display:flex;gap:8px;margin-top:14px}#cnew button{flex:none}
@@ -320,7 +320,7 @@ function putNotes(html,lost){
   for(const t of $('groups').querySelectorAll('.cn')){const g=t.dataset.cn,on=was?.g===g;
     const v=on?was.v:noteT?.g===g&&noteT.d===date?noteT.v:noteOf(date,g);if(t.value!==v)t.value=v;
     if(on&&document.activeElement!==a){t.focus({preventScroll:true});t.setSelectionRange(was.s,was.e)}grow(t)}}
-function render(){if(drag?.on)return;
+function render(){if(drag?.on||settle)return;
   $('date').value=date;$('dl').textContent=parse(date).toLocaleDateString('ko-KR',{year:date.slice(0,4)===iso(new Date).slice(0,4)?undefined:'numeric',month:'long',day:'numeric',weekday:'short'});$('dn').hidden=date!==sunday();
   $('wkbar').hidden=$('tot').hidden=view!=='check'; // 날짜와 합계는 출석체크 화면에서만 보여 줌
   for(const v of['check','week','stats','pray','roster','up']){$('v-'+v).hidden=v!==view;$('t-'+v).setAttribute('aria-selected',v===view)}
@@ -400,21 +400,27 @@ $('groups').onclick=e=>{const t=e.target.dataset;if(t.go){view=t.go;render()}
   else if('all'in t){const d=date,k=t.t,l=active().filter(m=>m.group===t.all&&!raw(m.id,d,k)),set=v=>({[k]:Object.fromEntries(l.map(m=>[m.id,v]))});
     saveDay(d,{marks:set('a')}).then(ok=>ok&&toast(`${hm(lab(k))} ${l.length}명을 결석으로 표시했어요.`,()=>saveDay(d,{marks:set('')})))}};
 // ── 이름 끌어서 순서 바꾸기 ── 휴대폰은 길게 누른 뒤 끌고, 컴퓨터는 마우스로 누른 채 끕니다. 짧게 누르면 연락처가 열립니다.
-let drag=null,dragT=0;
+let drag=null,dragT=0,settle=null; // settle: 놓은 줄이 제자리로 들어가는 동안
 const setOrd=(y,o)=>{const r=db.doc('orders/'+y);return r.merge?r.merge({groups:o}):r.set({groups:{...orders.get(y),...o}})};
-const dragOn=()=>{drag.on=true;drag.li.classList.add('drag');document.body.classList.add('dragging');navigator.vibrate?.(20);
-  drag.roll=setInterval(()=>{const y=drag.y,v=y<100?-9:y>innerHeight-120?9:0;if(v){scrollBy(0,v);dragTo(y)}},16)};
-const dragTo=y=>{const li=drag.li,ok=x=>x?.querySelector(':scope>[data-who]');drag.y=y; // 끄는 줄은 그대로 두고 이웃 줄을 옮겨야 휴대폰에서 끌기가 끊기지 않습니다
-  for(let p;ok(p=li.previousElementSibling)&&y<p.getBoundingClientRect().top+p.offsetHeight/2;)li.after(p);
-  for(let n;ok(n=li.nextElementSibling)&&y>n.getBoundingClientRect().top+n.offsetHeight/2;)li.before(n)};
-const dragEnd=keep=>{if(!drag)return;const d=drag;drag=null;clearTimeout(d.t);clearInterval(d.roll);if(!d.on)return;
-  d.li.classList.remove('drag');document.body.classList.remove('dragging');dragT=Date.now();$('groups')._h=null;
-  const ids=[...d.li.parentNode.querySelectorAll(':scope>li>[data-who]')].map(b=>b.dataset.who),y=year(),g=d.g,was=ordOf(g);
-  if(!keep||ids.join()===d.ids.join())return render();
-  run(()=>setOrd(y,{[g]:ids})).then(ok=>{render();if(ok)toast('순서를 바꿨어요.',()=>run(()=>setOrd(y,{[g]:was})))});render()};
-$('groups').addEventListener('pointerdown',e=>{const b=e.target.closest('.ck [data-who]');dragEnd(false);if(!b||e.button||!ready()||window.claude?.edit===false)return;const li=b.parentNode,m=members.find(m=>m.id===b.dataset.who);if(!m)return;
-  drag={li,g:m.group,x0:e.clientX,y0:e.clientY,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse',ids:[...li.parentNode.querySelectorAll(':scope>li>[data-who]')].map(b=>b.dataset.who)};if(!drag.mouse)drag.t=setTimeout(dragOn,420)});
-addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const far=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0);if(!drag.on){if(far<(drag.mouse?5:10))return;if(!drag.mouse)return dragEnd(false);dragOn()}dragTo(e.clientY)});
+const rowsOf=li=>[...li.parentNode.children].filter(x=>x.querySelector(':scope>[data-who]'));
+// 끄는 동안에는 줄의 자리(DOM)를 바꾸지 않고 눈에 보이는 위치만 옮깁니다. 그래야 휴대폰에서 끌기가 끊기지 않고 부드럽습니다.
+const dragOn=()=>{const d=drag;if(!d.li.isConnected)return dragEnd(false);d.on=true;d.rows=rowsOf(d.li).map(li=>({li,y:li.getBoundingClientRect().top+scrollY,h:li.offsetHeight}));d.i=d.to=d.rows.findIndex(r=>r.li===d.li);d.s0=scrollY+d.y0;
+  d.li.parentNode.classList.add('sorting');d.li.classList.add('drag');document.body.classList.add('dragging');navigator.vibrate?.(12);d.raf=requestAnimationFrame(dragStep)};
+const dragStep=()=>{const d=drag;if(!d?.on)return;const y=d.y,top=y<120?(y-120)/7:y>innerHeight-140?(y-innerHeight+140)/7:0; // 화면 끝에 가까울수록 빨리 따라 움직입니다
+  if(top&&(top<0?d.to>0:d.to<d.rows.length-1))scrollBy(0,Math.max(-16,Math.min(16,top)));dragPaint(d);d.raf=requestAnimationFrame(dragStep)};
+const dragPaint=d=>{const me=d.rows[d.i],end=d.rows.at(-1),lo=d.rows[0].y-me.y-14,hi=end.y+end.h-me.y-me.h+14,dy=Math.max(lo,Math.min(hi,d.y+scrollY-d.s0)),a=me.y+dy,b=a+me.h;let to=d.i;
+  d.rows.forEach((r,k)=>{if(k===d.i)return;const mid=r.y+r.h/2,v=k<d.i&&a<mid?me.h:k>d.i&&b>mid?-me.h:0;if(v)to+=v>0?-1:1;if(r.v!==v){r.v=v;r.li.style.transform=v?`translateY(${v}px)`:''}});
+  d.to=to;d.li.style.transform=`translateY(${dy}px) scale(1.02)`};
+const dragEnd=keep=>{if(!drag)return;const d=drag;clearTimeout(d.t);if(!d.on){drag=null;return}
+  cancelAnimationFrame(d.raf);if(keep)dragPaint(d);else{d.to=d.i;d.rows.forEach(r=>r.li.style.transform='')}drag=null;dragT=Date.now();document.body.classList.remove('dragging');
+  const me=d.rows[d.i],ul=d.li.parentNode,list=d.rows.map(r=>r.li);list.splice(d.i,1);list.splice(d.to,0,d.li);let gap=0;d.rows.forEach((r,k)=>{if(k<d.i&&k>=d.to)gap-=r.h;if(k>d.i&&k<=d.to)gap+=r.h});
+  d.li.classList.add('drop');d.li.style.transform=`translateY(${gap}px)`;
+  const done=()=>{if(settle!==done)return;clearTimeout(t);settle=null;ul.classList.remove('sorting');d.li.classList.remove('drag','drop');const after=d.rows.at(-1).li.nextSibling;d.rows.forEach(r=>r.li.style.transform='');if(ul.isConnected&&d.to!==d.i)for(const li of list)ul.insertBefore(li,after);$('groups')._h=null;
+    if(d.to===d.i)return render();const ids=list.map(li=>li.querySelector(':scope>[data-who]').dataset.who),y=year(),g=d.g,was=ordOf(g);
+    run(()=>setOrd(y,{[g]:ids})).then(ok=>{render();if(ok)toast('순서를 바꿨어요.',()=>run(()=>setOrd(y,{[g]:was})))});render()},t=setTimeout(done,190);settle=done};
+$('groups').addEventListener('pointerdown',e=>{const b=e.target.closest('.ck [data-who]');dragEnd(false);settle?.();if(!b?.isConnected||e.button||!ready()||window.claude?.edit===false)return;const li=b.parentNode,m=members.find(m=>m.id===b.dataset.who);if(!m)return;
+  drag={li,g:m.group,x0:e.clientX,y0:e.clientY,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse'};if(!drag.mouse)drag.t=setTimeout(dragOn,320)});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const far=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0);if(!drag.on){if(far<(drag.mouse?5:10))return;if(!drag.mouse)return dragEnd(false);dragOn();if(!drag?.on)return}drag.y=e.clientY});
 addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)dragEnd(true)});addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id)dragEnd(false)});
 $('groups').addEventListener('touchmove',e=>{if(drag?.on)e.preventDefault()},{passive:false});
 $('groups').addEventListener('contextmenu',e=>{if(e.target.closest('.ck [data-who]')&&(drag||Date.now()-dragT<600))e.preventDefault()});
