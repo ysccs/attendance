@@ -572,7 +572,7 @@ ${text||'(글 없음. 첨부된 그림을 보세요.)'}
 function fillNames(text){
   let y=year(),g='';const pick={},did=new Map,sp='[\\s:：,、·/()\\[\\]<>\\-–=]',tail='(?:이는|이가|이|은|는|가|님|쌤|언니|오빠|누나|형제|자매|형|조장|학생|선생님)?',B=/^[\s\-·•*>▶■□●○\d.)(\[<【]*/,stat=/^(출석|참석|결석|불참|지각|[oxOX○×✓✕])$/;
   const flat=t=>t.replace(/\s/g,''),given=n=>/^[가-힣]{3}$/.test(n)?[n.slice(1)]:/^[가-힣]{4}$/.test(n)?[n.slice(2),n.slice(1)]:[];
-  const roll=y=>[...inY(y).values()].filter(m=>!m.grad),labels=y=>{const o=new Map,add=(k,v)=>o.set(k,o.has(k)&&o.get(k)!==v?'':v);for(const x of new Set(roll(y).map(m=>m.group).filter(x=>x&&x!==STAFF&&!isWait(x)))){const f=flat(x);add(f,x);if(/^[가-힣]{3,4}조$/.test(f))for(const n of given(f.slice(0,-1)))for(const e of['조','이조','이네조','네조'])add(n+e,x)}return[...o].filter(x=>x[1]).sort((a,b)=>b[0].length-a[0].length)};
+  const roll=y=>[...inY(y).values()].filter(m=>!m.grad),labels=y=>{const o=new Map,on=new Set(roll(y).filter(m=>!m.rest).map(m=>m.group)),add=(k,v)=>o.has(k)&&!on.has(v)||o.set(k,o.has(k)&&o.get(k)!==v?'':v);/* 쉬는 사람만 남은 지난해 조 이름은 뒤로 */for(const x of new Set([...on,...roll(y).map(m=>m.group)].filter(x=>x&&x!==STAFF&&!isWait(x)))){const f=flat(x);add(f,x);if(!/^[가-힣]{2,4}조$/.test(f))continue;const h=f.slice(0,-1);for(const n of h.length>2?given(h):[h,...roll(y).filter(m=>m.group===x&&m.grade===W.lead&&given(m.name).includes(h)).map(m=>m.name)])for(const e of['조','이조','이네조','네조'])add(n+e,x)}return[...o].filter(x=>x[1]).sort((a,b)=>b[0].length-a[0].length)};
   const inG=(g,y)=>{const l=roll(y).filter(m=>m.group===g||staff(m)&&m.cls===g),on=l.filter(m=>!m.rest);return[on,l.filter(m=>m.rest)]};
   // 이름 하나: 온전한 이름이면 그대로, 성이 없으면 이 조에서 한 사람일 때만
   const pair=(l,w)=>[...new Set(l.filter(m=>given(m.name).includes(w)).map(m=>m.name))];
