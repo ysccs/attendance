@@ -19,9 +19,9 @@
 <meta name="color-scheme" content="only light">
 <script>
 // 글꼴: [시트에 적는 이름, 메뉴에 보이는 이름, 글꼴 이름, 구글 폰트 주소]. 0번은 지금 글꼴이라 따로 불러오지 않습니다. 모두 무료로 쓸 수 있는 구글 폰트입니다.
-window.FONTS=[['Noto Sans','본고딕 (기본)','Noto Sans KR',''],['Nanum Gothic','나눔고딕','Nanum Gothic','Nanum+Gothic:wght@400;700;800'],['Noto Serif','본명조','Noto Serif KR','Noto+Serif+KR:wght@400;500;700'],['Nanum Myeongjo','나눔명조','Nanum Myeongjo','Nanum+Myeongjo:wght@400;700;800'],['Jua','주아','Jua','Jua'],['Gaegu','개구','Gaegu','Gaegu:wght@400;700'],['Hi Melody','하이멜로디','Hi Melody','Hi+Melody']];
+window.FONTS=[['Noto Sans','본고딕 (기본)','Noto Sans KR',''],['Nanum Gothic','나눔고딕','Nanum Gothic','Nanum+Gothic:wght@400;700;800'],['Noto Serif','본명조','Noto Serif KR','Noto+Serif+KR:wght@400;500;700'],['Nanum Myeongjo','나눔명조','Nanum Myeongjo','Nanum+Myeongjo:wght@400;700;800'],['Jua','주아','Jua','Jua'],['Gaegu','개구','Gaegu','Gaegu:wght@400;700'],['Hi Melody','하이멜로디','Hi Melody','Hi+Melody'],['Gamja Flower','감자꽃','Gamja Flower','Gamja+Flower'],['Poor Story','푸어스토리','Poor Story','Poor+Story'],['Yeon Sung','연성','Yeon Sung','Yeon+Sung']];
 window.attFont=i=>{i=String(i);const f=FONTS[i],h=document.documentElement;if(!f||i==='0'){delete h.dataset.f;h.style.removeProperty('--ff')}else{h.dataset.f=i;h.style.setProperty('--ff','"'+f[2]+'"');if(!document.getElementById('ff'+i)){const l=document.createElement('link');l.id='ff'+i;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f[3]+'&display=swap';document.head.append(l)}}try{localStorage.setItem('attendance-font',f?i:'0')}catch{}};
-try{const k=localStorage.getItem('attendance-skin');if(/^[1-6]$/.test(k))document.documentElement.dataset.d=k;const f=localStorage.getItem('attendance-font');if(/^[1-6]$/.test(f))attFont(f)}catch{}</script>
+try{const k=localStorage.getItem('attendance-skin');if(/^[1-9]$/.test(k))document.documentElement.dataset.d=k;const f=localStorage.getItem('attendance-font');if(/^[1-9]$/.test(f))attFont(f)}catch{}</script>
 <style>
 :root{color-scheme:only light;background:#f4f5fa;--page:#f4f5fa;--bg:#fff;--ink:#1b1d28;--soft:#626878;--line:#e8eaf1;--tint:#eeeffd;--fill:#f3f4f8;--grid:#c3c7d3;--blue:#5558e8;--red:#d8344f;--rose:#fdecef;--onfill:#fff;--lift:0 1px 2px #1b1d280a,0 4px 16px #1b1d280a}
 *{box-sizing:border-box;min-width:0}
@@ -131,7 +131,7 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 .locked{overflow:hidden}.locked>:not(#login){visibility:hidden}#out,#pw{background:none;color:var(--soft)}#login form{gap:18px}fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}#l-who label{grid-column:span 2;position:relative;display:block;text-align:center;background:var(--fill);border-radius:14px;padding:13px 4px;font-weight:700;cursor:pointer;line-height:1.35}#l-who label:nth-of-type(n+4){grid-column:span 3}#l-who small{display:block;font-size:12px;font-weight:400;color:var(--soft)}#l-who input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}#l-who label:has(:checked){background:var(--blue);color:var(--onfill)}#l-who label:has(:checked) small{color:inherit}#l-who label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}#l-in{display:grid;gap:14px}
 </style>
 <style id="design">
-.skin{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}:root[data-f] body{font-family:var(--ff),"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}.skin select{width:auto;min-height:44px}
+#staffc{display:grid;gap:4px;margin:4px 2px 12px;font-size:15px}#staffc p{margin:0}#staffc a{color:var(--blue);font-weight:500;text-decoration:none;margin-left:4px}.skin{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}:root[data-f] body{font-family:var(--ff),"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}.skin select{width:auto;min-height:44px}
 /* 새 디자인: html의 data-d(1=보라, 2=하늘)와 data-s(A=선택 칸 진하게, B=연하게)로 고릅니다. 없으면 지금 디자인 그대로. 색과 광택만 바꾸고 배치는 그대로 둡니다. */
 :root[data-d="1"]{background:#f6f3fc;--page:#f6f3fc;--ink:#1e1630;--soft:#5e5078;--line:#e4dcf2;--tint:#efe8fc;--fill:#f4f0fa;--grid:#8678a0;--blue:#6d3bb8;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:109 59 184;
   --g1:#e5d9fb;--g2:#f0eafd;--lt1:#fbf8ff;--lt2:#e4d5fb;--lti:#472180;--sel1:#8a58d6;--sel2:#582b9b;--sb1:#f7f1ff;--sb2:#cdb6f5;--sbi:#3a1670;--c1:#b26a00;--c2:#007a6e}
@@ -145,6 +145,12 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
   --g1:#f8d5e3;--g2:#fce6ef;--lt1:#fff7fa;--lt2:#f6cfdf;--lti:#5e1538;--sel1:#d1538f;--sel2:#93245a;--sb1:#fff2f7;--sb2:#f2b6cf;--sbi:#4d0f2d;--c1:#b26a00;--c2:#0a6c8f}
 :root[data-d="6"]{background:#fdfaea;--page:#fdfaea;--ink:#26220a;--soft:#6b6440;--line:#eee8c8;--tint:#faf3cf;--fill:#fbf8e6;--grid:#8f8860;--blue:#7a6400;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:122 100 0;
   --g1:#fbf0b5;--g2:#fdf6d6;--lt1:#fffdf0;--lt2:#f8eaa3;--lti:#4a3d00;--sel1:#d4af12;--sel2:#8f7400;--sb1:#fffbe6;--sb2:#f3de7a;--sbi:#3d3200;--c1:#0a6c8f;--c2:#7c4dcc}
+:root[data-d="7"]{background:#ecf8f8;--page:#ecf8f8;--ink:#0e2424;--soft:#486666;--line:#d0eaea;--tint:#d8f1f1;--fill:#e8f6f6;--grid:#6b8a8a;--blue:#0f7470;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:15 116 112;
+  --g1:#c5ecea;--g2:#dcf4f3;--lt1:#f2fcfc;--lt2:#bfe9e7;--lti:#0a4644;--sel1:#22a19b;--sel2:#0c6763;--sb1:#ebfbfa;--sb2:#93dcd7;--sbi:#073836;--c1:#b26a00;--c2:#7c4dcc}
+:root[data-d="8"]{background:#f9f5ee;--page:#f9f5ee;--ink:#26200f;--soft:#6b5f4a;--line:#ebe2d1;--tint:#f3ead9;--fill:#f7f1e6;--grid:#8e8268;--blue:#8a6228;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:138 98 40;
+  --g1:#efe2c8;--g2:#f6eedf;--lt1:#fffbf4;--lt2:#ecdcbc;--lti:#4f3810;--sel1:#b98c4a;--sel2:#7d5720;--sb1:#fcf6ea;--sb2:#e3cc9f;--sbi:#3f2c0b;--c1:#0a6c8f;--c2:#7c4dcc}
+:root[data-d="9"]{background:#fdf2ef;--page:#fdf2ef;--ink:#2a1410;--soft:#72534c;--line:#f2ddd7;--tint:#fce6e0;--fill:#fbefeb;--grid:#9a7a72;--blue:#b33d2a;--red:#6e4a12;--rose:#f6efe3;--auto:#a8835a;--e:179 61 42;
+  --g1:#fbd3c9;--g2:#fde5de;--lt1:#fff7f5;--lt2:#f8cfc4;--lti:#6b1d10;--sel1:#e36a52;--sel2:#a8341f;--sb1:#fff2ee;--sb2:#f5b6a6;--sbi:#58170c;--c1:#0a6c8f;--c2:#7c4dcc}
 :root[data-d]{--onfill:#fff;--lift:0 1px 2px rgb(var(--e)/.07),0 6px 22px rgb(var(--e)/.09),inset 0 0 0 1px rgb(255 255 255/.9);
   --shine:radial-gradient(ellipse 88% 62% at 50% -4%,rgb(255 255 255/.98) 0,rgb(255 255 255/.62) 36%,rgb(255 255 255/0) 64%);
   --glow:radial-gradient(ellipse 72% 46% at 50% 108%,rgb(255 255 255/.7),rgb(255 255 255/0) 72%);
@@ -157,6 +163,7 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 :where(:root[data-d]) .chips button,:where(:root[data-d]) section .chips button{background:var(--shine),var(--glow),linear-gradient(180deg,#fff,var(--fill));box-shadow:var(--rim)}
 :where(:root[data-d]) .ups button,:where(:root[data-d]) #ud [data-k]>button{background:var(--shine),var(--glow),linear-gradient(180deg,var(--lt1),var(--lt2));box-shadow:var(--rim);color:var(--lti)}
 :where(:root[data-d]) .mk.a{background:var(--shine),linear-gradient(180deg,#fff7f8,#f9d9df);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(179 21 50/.28),0 2px 6px rgb(179 21 50/.14);color:var(--red)}
+:where(:root[data-d="9"]) .mk.a{background:var(--shine),linear-gradient(180deg,#fffcf6,#efe3cf);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(110 74 18/.3),0 2px 6px rgb(110 74 18/.14)}
 :where(:root[data-d="5"]) .mk.a{background:var(--shine),linear-gradient(180deg,#fffaf5,#fbe0cc);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(154 59 0/.3),0 2px 6px rgb(154 59 0/.14)}
 :where(:root[data-d]) .mk.auto{background:none;box-shadow:inset 0 0 0 1.5px var(--auto)}
 :where(:root[data-d]) .mk[data-all]{background:none;box-shadow:inset 0 0 0 1px var(--line)}
@@ -215,7 +222,8 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <section class="ed ld"><h2><span data-w="cls"></span> 관리</h2><p class="soft" id="chow"></p><ul class="list" id="cls"></ul><form id="cnew"><input id="c-new" maxlength="30" autocomplete="off" required><button class="main" id="c-add"></button></form></section>
 <section><h2 id="rcount">명단</h2><p class="soft" data-w="up"></p><ul class="list" id="roster"></ul></section>
 <p class="soft">실명은 개인정보예요. 이 부서의 비밀번호를 아는 사람은 명단과 기록을 모두 보고 고칠 수 있으니, 함께 맡은 선생님에게만 알려 주세요.</p></div>
-<div class="row"><button id="out" hidden>로그아웃</button><button id="pw" hidden>비밀번호 바꾸기</button><label class="skin" id="skin-l" hidden>Skin<select id="skin"><option value="0">Indigo</option><option value="1">Lavender</option><option value="2">Sky</option><option value="3">Mint</option><option value="4">Peach</option><option value="5">Rose</option><option value="6">Lemon</option></select></label><label class="skin" id="font-l" hidden>Font<select id="font"></select></label><span class="soft" id="skin-m" role="status"></span></div></main>
+<div id="staffc" hidden></div><div class="row"><button id="out" hidden>로그아웃</button><button id="pw" hidden>비밀번호 바꾸기</button><button id="sc-b" hidden>교역자 연락처</button><label class="skin" id="skin-l" hidden>Skin<select id="skin"><option value="0">Indigo</option><option value="1">Lavender</option><option value="2">Sky</option><option value="3">Mint</option><option value="4">Peach</option><option value="5">Rose</option><option value="6">Lemon</option><option value="7">Aqua</option><option value="8">Sand</option><option value="9">Coral</option></select></label><label class="skin" id="font-l" hidden>Font<select id="font"></select></label><span class="soft" id="skin-m" role="status"></span></div></main>
+<dialog id="scd" aria-labelledby="sct"><form id="scf"><h2 id="sct">교역자 연락처</h2><p class="soft" style="margin:0">화면 맨 아래 로그아웃 위에 보여요. 비워 두면 그 줄은 보이지 않아요.</p><label>담임목사 (모든 부서)<input id="sc-hn" maxlength="30" autocomplete="off" placeholder="예: 홍길동 목사"></label><label>담임목사 전화번호<input id="sc-hp" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000"></label><label><span>담당 교역자 (<span id="sc-dn"></span>)</span><input id="sc-dm" maxlength="30" autocomplete="off" placeholder="예: 홍길동 목사"></label><label>담당 교역자 전화번호<input id="sc-dp" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000"></label><p id="sc-msg" role="status" style="margin:0"></p><div class="row"><button class="main" id="sc-go">저장</button><button type="button" id="sc-x">닫기</button></div></form></dialog>
 <dialog id="pwd" aria-labelledby="pwt"><form id="pwf"><h2 id="pwt">비밀번호 바꾸기</h2><label>누구의 비밀번호<select id="pw-who"></select></label><label>새 비밀번호 (8자 이상)<input type="password" id="pw-1" minlength="8" maxlength="200" autocomplete="new-password" required></label><label>한 번 더<input type="password" id="pw-2" maxlength="200" autocomplete="new-password" required></label><p id="pw-msg" role="status" style="margin:0"></p><div class="row"><button class="main" id="pw-go">저장</button><button type="button" id="pw-x">닫기</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">되돌리기</button></div>
 <dialog id="ud" aria-labelledby="udt"><form id="uf"><h2 id="udt"></h2>
@@ -256,11 +264,14 @@ const apply=o=>{if(o.op==='delete')S.delete(o.path);else if(o.op==='set')S.set(o
 const snap=c=>({docs:[...S].filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),exists:true,data:()=>v})),metadata:{fromCache:false}});
 const fire=()=>subs.forEach(([c,f])=>f(snap(c)));
 // 스킨: 관리자가 고르면 모든 부서, 교역자가 고르면 자기 부서 시트의 반 탭에 '9999 / 스킨 이름' 한 줄로 저장합니다. 9999년 줄은 반 목록에 쓰이지 않습니다.
-const SKIN={'Indigo':'0','Gray':'0','Lavender':'1','Sky':'2','Mint':'3','Peach':'4','Rose':'5','Lemon':'6','현재':'0','보라 연하게':'1','하늘 연하게':'2'},SKIN_KEY='classes/9999';
+const SKIN={'Indigo':'0','Gray':'0','Lavender':'1','Sky':'2','Mint':'3','Peach':'4','Rose':'5','Lemon':'6','Aqua':'7','Sand':'8','Coral':'9','현재':'0','보라 연하게':'1','하늘 연하게':'2'},SKIN_KEY='classes/9999';
 // 글꼴도 스킨처럼 반 탭에 '9998 / 글꼴 이름' 한 줄로 저장합니다
-const fpaint=v=>attFont(v),FONT_KEY='classes/9998',fontOf=()=>String(Math.max(0,FONTS.findIndex(f=>f[0]===(S.get(FONT_KEY)?.list||[])[0])));el('font').innerHTML=FONTS.map((f,i)=>`<option value="${i}">${f[1]}</option>`).join('');
-const skin=v=>{v=/^[1-6]$/.test(v)?v:'0';const h=document.documentElement;if(v==='0')delete h.dataset.d;else h.dataset.d=v;try{localStorage.setItem('attendance-skin',v)}catch{}el('skin').value=v};
-const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;ocr=!!r.ocr&&r.edit;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();el('skin-l').hidden=el('font-l').hidden=!(role==='admin'||lead&&edit&&role.endsWith('m'));S=new Map(Object.entries(r.docs));skin(SKIN[(S.get(SKIN_KEY)?.list||[])[0]]);el('font').value=fontOf();fpaint(fontOf());[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire();
+const fpaint=v=>attFont(v),FONT_KEY='classes/9998',fontOf=()=>String(Math.max(0,FONTS.findIndex(f=>f[0]===(S.get(FONT_KEY)?.list||[])[0])));// 교역자 연락처: 담임목사는 모든 부서의 반 탭에 '9997', 부서 담당 교역자는 그 부서에만 '9996' 줄로 [이름, 전화번호]를 저장합니다
+const SC_HEAD='classes/9997',SC_DEPT='classes/9996',sce=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const paintStaff=()=>{const line=(t,l)=>l&&l[0]?`<p><span class="soft">${t}</span> <b>${sce(l[0])}</b>${l[1]?`<a href="tel:${sce(l[1].replace(/[^\d+]/g,''))}">${sce(l[1])}</a>`:''}</p>`:'',x=line('담당 교역자',S.get(SC_DEPT)?.list)+line('담임목사',S.get(SC_HEAD)?.list);el('staffc').innerHTML=x;el('staffc').hidden=!x;el('sc-b').hidden=role!=='admin'};
+el('font').innerHTML=FONTS.map((f,i)=>`<option value="${i}">${f[1]}</option>`).join('');
+const skin=v=>{v=/^[1-9]$/.test(v)?v:'0';const h=document.documentElement;if(v==='0')delete h.dataset.d;else h.dataset.d=v;try{localStorage.setItem('attendance-skin',v)}catch{}el('skin').value=v};
+const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;ocr=!!r.ocr&&r.edit;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();el('skin-l').hidden=el('font-l').hidden=!(role==='admin'||lead&&edit&&role.endsWith('m'));S=new Map(Object.entries(r.docs));skin(SKIN[(S.get(SKIN_KEY)?.list||[])[0]]);el('font').value=fontOf();fpaint(fontOf());paintStaff();[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire();
   if(r.old)setTimeout(async()=>{try{const d=dept,x=await api('load',ver,d,true);if(!busy&&!queue.length&&d===dept)take(x)}catch{}},300)}; // 먼저 보여 주고, 시트와 다시 맞춰 봅니다
 async function flush(){if(busy||!queue.length)return;busy=true;const d=queue[0].d,n=queue.findIndex(q=>q.d!==d);flying=queue.splice(0,Math.min(400,n<0?400:n));const now=flying;
   try{const r=await api('write',now.map(q=>q.o),d);if(!r.ok)throw{code:'invalid_argument',message:r.msg};now.forEach(q=>q.ok())}
@@ -294,6 +305,14 @@ el('skin').onchange=async()=>{const s=el('skin'),v=s.value,lab=Object.keys(SKIN)
 el('font').onchange=async()=>{const s=el('font'),v=s.value,lab=FONTS[v][0],m=el('skin-m'),was=fontOf();s.disabled=true;fpaint(v);const all=role==='admin',to=all?mine:[dept],where=all?'모든 부서':NAMES[dept];m.textContent=where+'에 저장하고 있어요.';
   try{for(const d of to){const r=await api('write',[{op:'set',path:FONT_KEY,data:{list:[lab]}}],d);if(!r||!r.ok)throw 0}S.set(FONT_KEY,{list:[lab]});m.textContent=where+' 화면에 '+FONTS[v][1]+' 글꼴을 적용했어요.'}
   catch{s.value=was;fpaint(was);m.textContent='저장하지 못했어요. 다시 골라 주세요.'}finally{s.disabled=false}};
+el('sc-b').onclick=()=>{const h=S.get(SC_HEAD)?.list||[],d=S.get(SC_DEPT)?.list||[];el('sc-hn').value=h[0]||'';el('sc-hp').value=h[1]||'';el('sc-dm').value=d[0]||'';el('sc-dp').value=d[1]||'';el('sc-dn').textContent=NAMES[dept];el('sc-msg').textContent='';el('scd').showModal()};el('sc-x').onclick=()=>el('scd').close();
+el('scf').onsubmit=async e=>{e.preventDefault();const b=el('sc-go'),m=t=>el('sc-msg').textContent=t,v=id=>el(id).value.trim(),op=(path,l)=>l[0]?{op:'set',path,data:{list:l.filter(Boolean)}}:{op:'delete',path};
+  const h=[v('sc-hn'),v('sc-hp')],d=[v('sc-dm'),v('sc-dp')],same=(a,x)=>JSON.stringify((S.get(x)?.list||[]))===JSON.stringify(a.filter(Boolean).length&&a[0]?a.filter(Boolean):[]);
+  b.disabled=true;m('저장하고 있어요.');
+  try{if(!same(h,SC_HEAD))for(const x of mine){const r=await api('write',[op(SC_HEAD,h)],x);if(!r||!r.ok)throw 0}
+    if(!same(d,SC_DEPT)){const r=await api('write',[op(SC_DEPT,d)],dept);if(!r||!r.ok)throw 0}
+    h[0]?S.set(SC_HEAD,{list:h.filter(Boolean)}):S.delete(SC_HEAD);d[0]?S.set(SC_DEPT,{list:d.filter(Boolean)}):S.delete(SC_DEPT);paintStaff();m('저장했어요.')}
+  catch{m('저장하지 못했어요. 다시 눌러 주세요.')}finally{b.disabled=false}};
 el('out').onclick=()=>{keep('');subs=[];S.clear();document.body.innerHTML='<main class="in"><h1>로그아웃했어요</h1><p>다시 쓰려면 링크를 새로 열어 주세요.</p></main>'};
 }
 </script>
