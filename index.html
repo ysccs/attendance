@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ko" data-s="B"><head><meta charset="utf-8">
 <title>용산중앙교회 교회학교 출석부</title>
 <meta property="og:title" content="용산중앙교회 교회학교 출석부">
 <meta property="og:site_name" content="용산중앙교회 교회학교 출석부">
@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
+<script>try{const k=localStorage.getItem('attendance-skin');if(k==='1'||k==='2')document.documentElement.dataset.d=k}catch{}</script>
 <style>
 :root{color-scheme:only light;background:#f4f5fa;--page:#f4f5fa;--bg:#fff;--ink:#1b1d28;--soft:#626878;--line:#e8eaf1;--tint:#eeeffd;--fill:#f3f4f8;--grid:#c3c7d3;--blue:#5558e8;--red:#d8344f;--rose:#fdecef;--onfill:#fff;--lift:0 1px 2px #1b1d280a,0 4px 16px #1b1d280a}
 *{box-sizing:border-box;min-width:0}
@@ -124,7 +125,46 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 @media(max-width:420px){.hist{gap:3px}.hist i{width:11px;height:11px}.two>span{gap:6px;grid-template-columns:42px auto 40px}}
 #login{position:fixed;inset:0;background:var(--page);z-index:20;overflow:auto;padding:12vh 20px 40px}#login form{max-width:400px;margin:auto;background:var(--bg);border-radius:24px;box-shadow:var(--lift);padding:28px 24px}#login p{margin:0}#login h1{padding:0;font-size:22px}#l-show{flex:none}.pw{display:flex;gap:8px}.pw input{font-size:18px}.ck1{display:flex;align-items:center;gap:10px}
 .locked{overflow:hidden}.locked>:not(#login){visibility:hidden}#out,#pw{background:none;color:var(--soft)}#login form{gap:18px}fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}#l-who label{grid-column:span 2;position:relative;display:block;text-align:center;background:var(--fill);border-radius:14px;padding:13px 4px;font-weight:700;cursor:pointer;line-height:1.35}#l-who label:nth-of-type(n+4){grid-column:span 3}#l-who small{display:block;font-size:12px;font-weight:400;color:var(--soft)}#l-who input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}#l-who label:has(:checked){background:var(--blue);color:var(--onfill)}#l-who label:has(:checked) small{color:inherit}#l-who label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}#l-in{display:grid;gap:14px}
-</style></head><body class="locked">
+</style>
+<style id="design">
+.skin{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px}.skin select{width:auto;min-height:44px}
+/* 새 디자인: html의 data-d(1=보라, 2=하늘)와 data-s(A=선택 칸 진하게, B=연하게)로 고릅니다. 없으면 지금 디자인 그대로. 색과 광택만 바꾸고 배치는 그대로 둡니다. */
+:root[data-d="1"]{background:#f6f3fc;--page:#f6f3fc;--ink:#1e1630;--soft:#5e5078;--line:#e4dcf2;--tint:#efe8fc;--fill:#f4f0fa;--grid:#8678a0;--blue:#6d3bb8;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:109 59 184;
+  --g1:#e5d9fb;--g2:#f0eafd;--lt1:#fbf8ff;--lt2:#e4d5fb;--lti:#472180;--sel1:#8a58d6;--sel2:#582b9b;--sb1:#f7f1ff;--sb2:#cdb6f5;--sbi:#3a1670;--c1:#b26a00;--c2:#007a6e}
+:root[data-d="2"]{background:#eef6fb;--page:#eef6fb;--ink:#10202b;--soft:#4c6473;--line:#d4e5ee;--tint:#dceff7;--fill:#eaf4f9;--grid:#708594;--blue:#0a6c8f;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:10 108 143;
+  --g1:#c7e4f4;--g2:#dff0f8;--lt1:#f3fbff;--lt2:#c3e6f5;--lti:#083e56;--sel1:#1a8fb5;--sel2:#075a78;--sb1:#ecf9ff;--sb2:#93d1ec;--sbi:#063247;--c1:#b26a00;--c2:#7c4dcc}
+:root[data-d]{--onfill:#fff;--lift:0 1px 2px rgb(var(--e)/.07),0 6px 22px rgb(var(--e)/.09),inset 0 0 0 1px rgb(255 255 255/.9);
+  --shine:radial-gradient(ellipse 88% 62% at 50% -4%,rgb(255 255 255/.98) 0,rgb(255 255 255/.62) 36%,rgb(255 255 255/0) 64%);
+  --glow:radial-gradient(ellipse 72% 46% at 50% 108%,rgb(255 255 255/.7),rgb(255 255 255/0) 72%);
+  --rim:inset 0 1px 0 rgb(255 255 255/.95),inset 0 0 0 1px rgb(var(--e)/.2),inset 0 -3px 6px rgb(var(--e)/.13),0 2px 7px rgb(var(--e)/.16)}
+:where(:root[data-d]) body{background:linear-gradient(180deg,var(--g1) 0,var(--g2) 300px,var(--page) 680px) no-repeat,var(--page)}
+:where(:root[data-d]) #login{background:linear-gradient(180deg,var(--g1) 0,var(--g2) 45%,var(--page) 100%)}
+:where(:root[data-d]) nav{background:rgb(255 255 255/.8);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+/* 버튼: 유리구슬 */
+:where(:root[data-d]) button,:where(:root[data-d]) #l-who label,:where(:root[data-d]) .pk,:where(:root[data-d]) #who a,:where(:root[data-d]) .sample button{background:var(--shine),var(--glow),linear-gradient(180deg,#fff,var(--fill));box-shadow:var(--rim)}
+:where(:root[data-d]) .chips button,:where(:root[data-d]) section .chips button{background:var(--shine),var(--glow),linear-gradient(180deg,#fff,var(--fill));box-shadow:var(--rim)}
+:where(:root[data-d]) .ups button,:where(:root[data-d]) #ud [data-k]>button{background:var(--shine),var(--glow),linear-gradient(180deg,var(--lt1),var(--lt2));box-shadow:var(--rim);color:var(--lti)}
+:where(:root[data-d]) .mk.a{background:var(--shine),linear-gradient(180deg,#fff7f8,#f9d9df);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(179 21 50/.28),0 2px 6px rgb(179 21 50/.14);color:var(--red)}
+:where(:root[data-d]) .mk.auto{background:none;box-shadow:inset 0 0 0 1.5px var(--auto)}
+:where(:root[data-d]) .mk[data-all]{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+/* 배경이 없는 버튼(메뉴, 이름, 화살표 등)은 그대로 */
+:where(:root[data-d]) :is(nav button,.date>button,.add,button.nm,.wk .cl button,.pt){box-shadow:none}
+:where(:root[data-d]) #toast button{box-shadow:none}
+/* 선택된 칸 A: 진한 유리구슬 + 흰 글자 */
+:where(:root[data-d]) .main,:where(:root[data-d]) .mk.p,:where(:root[data-d]) .chips [aria-pressed=true],:where(:root[data-d]) section .chips [aria-pressed=true],:where(:root[data-d]) #l-who label:has(:checked),:where(:root[data-d]) .pk:has(:checked),:where(:root[data-d]) #who a.main{
+  background:radial-gradient(ellipse 86% 58% at 50% -6%,rgb(255 255 255/.62) 0,rgb(255 255 255/.18) 40%,rgb(255 255 255/0) 62%),radial-gradient(ellipse 70% 45% at 50% 110%,rgb(255 255 255/.28),rgb(255 255 255/0) 70%),linear-gradient(180deg,var(--sel1),var(--sel2));
+  color:#fff;text-shadow:0 1px 1px rgb(0 0 0/.18);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(var(--e)/.55),inset 0 -3px 7px rgb(0 0 0/.16),0 3px 10px rgb(var(--e)/.32)}
+/* 선택된 칸 B: 연한 유리구슬 + 진한 글자 */
+:where(:root[data-d][data-s="B"]) .main,:where(:root[data-d][data-s="B"]) .mk.p,:where(:root[data-d][data-s="B"]) .chips [aria-pressed=true],:where(:root[data-d][data-s="B"]) section .chips [aria-pressed=true],:where(:root[data-d][data-s="B"]) #l-who label:has(:checked),:where(:root[data-d][data-s="B"]) .pk:has(:checked),:where(:root[data-d][data-s="B"]) #who a.main{
+  background:var(--shine),var(--glow),linear-gradient(180deg,var(--sb1),var(--sb2));color:var(--sbi);text-shadow:none;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 2px rgb(var(--e)/.7),inset 0 -3px 6px rgb(var(--e)/.16),0 3px 9px rgb(var(--e)/.24)}
+/* 점, 막대, 그래프 */
+:where(:root[data-d]) .wk i.p,:where(:root[data-d]) .key i.p,:where(:root[data-d]) .hist i.p{background:radial-gradient(circle at 35% 28%,#fff 0 14%,var(--sel1) 48%,var(--sel2));border-color:var(--sel2)}
+:where(:root[data-d]) .wk i.a,:where(:root[data-d]) .key i.a,:where(:root[data-d]) .hist i.a{border-color:var(--red)}
+:where(:root[data-d]) #tot i i,:where(:root[data-d]) .wbar b,:where(:root[data-d]) .ckey i{background:linear-gradient(180deg,var(--sel1),var(--sel2))}
+:where(:root[data-d]) .ckey .s1,:where(:root[data-d]) .chart .s1 b{background:var(--c1)}
+:where(:root[data-d]) .ckey .s2,:where(:root[data-d]) .chart .s2 b{background:var(--c2)}
+</style>
+</head><body class="locked">
 <div id="login" hidden><form id="lf"><h1>용산중앙 교회학교 출석부</h1><fieldset id="l-who"><legend>어느 부서를 섬기시나요?</legend><label><input type="radio" name="who" value="kids">초등부<small>교사 / 교역자</small></label><label><input type="radio" name="who" value="youth">중고등부<small>교사 / 교역자</small></label><label><input type="radio" name="who" value="young">청년부<small>조장 / 교역자</small></label><label><input type="radio" name="who" value="pastor">담임목사</label><label><input type="radio" name="who" value="admin">관리자</label></fieldset>
 <div id="l-in" hidden><label for="l-pw" id="l-lab"></label><div class="pw"><input type="password" id="l-pw" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" required><button type="button" id="l-show">보기</button></div><label class="ck1"><input type="checkbox" id="l-keep" checked>이 기기에서 30일 동안 로그인 유지</label><button class="main" id="l-go">로그인</button></div><p id="l-msg" role="alert"></p></form></div>
 <nav><div class="in" role="tablist">
@@ -162,7 +202,7 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <section class="ed ld"><h2><span data-w="cls"></span> 관리</h2><p class="soft" id="chow"></p><ul class="list" id="cls"></ul><form id="cnew"><input id="c-new" maxlength="30" autocomplete="off" required><button class="main" id="c-add"></button></form></section>
 <section><h2 id="rcount">명단</h2><p class="soft" data-w="up"></p><ul class="list" id="roster"></ul></section>
 <p class="soft">실명은 개인정보예요. 이 부서의 비밀번호를 아는 사람은 명단과 기록을 모두 보고 고칠 수 있으니, 함께 맡은 선생님에게만 알려 주세요.</p></div>
-<div class="row"><button id="out" hidden>로그아웃</button><button id="pw" hidden>비밀번호 바꾸기</button></div></main>
+<div class="row"><button id="out" hidden>로그아웃</button><button id="pw" hidden>비밀번호 바꾸기</button><label class="skin" id="skin-l" hidden>화면 스킨<select id="skin"><option value="0">현재</option><option value="1">보라 연하게</option><option value="2">하늘 연하게</option></select></label><span class="soft" id="skin-m" role="status"></span></div></main>
 <dialog id="pwd" aria-labelledby="pwt"><form id="pwf"><h2 id="pwt">비밀번호 바꾸기</h2><label>누구의 비밀번호<select id="pw-who"></select></label><label>새 비밀번호 (8자 이상)<input type="password" id="pw-1" minlength="8" maxlength="200" autocomplete="new-password" required></label><label>한 번 더<input type="password" id="pw-2" maxlength="200" autocomplete="new-password" required></label><p id="pw-msg" role="status" style="margin:0"></p><div class="row"><button class="main" id="pw-go">저장</button><button type="button" id="pw-x">닫기</button></div></form></dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">되돌리기</button></div>
 <dialog id="ud" aria-labelledby="udt"><form id="uf"><h2 id="udt"></h2>
@@ -202,7 +242,10 @@ const mix=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='obje
 const apply=o=>{if(o.op==='delete')S.delete(o.path);else if(o.op==='set')S.set(o.path,o.data);else S.set(o.path,mix(S.get(o.path)||{},o.data))};
 const snap=c=>({docs:[...S].filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),exists:true,data:()=>v})),metadata:{fromCache:false}});
 const fire=()=>subs.forEach(([c,f])=>f(snap(c)));
-const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;ocr=!!r.ocr&&r.edit;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();S=new Map(Object.entries(r.docs));[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire();
+// 화면 스킨: 관리자가 고르면 모든 부서 시트의 반 탭에 '9999 / 스킨 이름' 한 줄로 저장합니다. 9999년 줄은 반 목록에 쓰이지 않습니다.
+const SKIN={'현재':'0','보라 연하게':'1','하늘 연하게':'2'},SKIN_KEY='classes/9999';
+const skin=v=>{v=['1','2'].includes(v)?v:'0';const h=document.documentElement;if(v==='0')delete h.dataset.d;else h.dataset.d=v;try{localStorage.setItem('attendance-skin',v)}catch{}el('skin').value=v};
+const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;ocr=!!r.ocr&&r.edit;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();el('skin-l').hidden=role!=='admin';S=new Map(Object.entries(r.docs));skin(SKIN[(S.get(SKIN_KEY)?.list||[])[0]]);[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire();
   if(r.old)setTimeout(async()=>{try{const d=dept,x=await api('load',ver,d,true);if(!busy&&!queue.length&&d===dept)take(x)}catch{}},300)}; // 먼저 보여 주고, 시트와 다시 맞춰 봅니다
 async function flush(){if(busy||!queue.length)return;busy=true;const d=queue[0].d,n=queue.findIndex(q=>q.d!==d);flying=queue.splice(0,Math.min(400,n<0?400:n));const now=flying;
   try{const r=await api('write',now.map(q=>q.o),d);if(!r.ok)throw{code:'invalid_argument',message:r.msg};now.forEach(q=>q.ok())}
@@ -230,6 +273,9 @@ el('l-show').onclick=()=>{const p=el('l-pw'),on=p.type==='password';p.type=on?'t
 el('pw').onclick=()=>{el('pwf').reset();el('pw-msg').textContent='';el('pwd').showModal()};el('pw-x').onclick=()=>el('pwd').close();
 el('pwf').onsubmit=async e=>{e.preventDefault();const w=el('pw-who').value,a=el('pw-1').value,m=t=>el('pw-msg').textContent=t;if(a!==el('pw-2').value)return m('두 비밀번호가 서로 달라요.');
   el('pw-go').disabled=true;m('저장하고 있어요.');try{const r=await api('changePassword',w,a);if(!r.ok)return m(r.msg);el('pwf').reset();m((DEPT3.includes(w)?tch(w):NAMES[w])+' 비밀번호를 바꿨어요. 쓰던 기기에서는 새 비밀번호로 다시 로그인해야 해요.')}catch{m('저장하지 못했어요. 다시 눌러 주세요.')}finally{el('pw-go').disabled=false}};
+el('skin').onchange=async()=>{const s=el('skin'),v=s.value,lab=Object.keys(SKIN).find(k=>SKIN[k]===v),m=el('skin-m'),was=SKIN[(S.get(SKIN_KEY)?.list||[])[0]]||'0';s.disabled=true;skin(v);m.textContent='모든 부서에 저장하고 있어요.';
+  try{for(const d of mine){const r=await api('write',[{op:'set',path:SKIN_KEY,data:{list:[lab]}}],d);if(!r||!r.ok)throw 0}S.set(SKIN_KEY,{list:[lab]});m.textContent='모든 부서 화면에 '+lab+' 스킨을 적용했어요.'}
+  catch{skin(was);m.textContent='저장하지 못했어요. 다시 골라 주세요.'}finally{s.disabled=false}};
 el('out').onclick=()=>{keep('');subs=[];S.clear();document.body.innerHTML='<main class="in"><h1>로그아웃했어요</h1><p>다시 쓰려면 링크를 새로 열어 주세요.</p></main>'};
 }
 </script>
