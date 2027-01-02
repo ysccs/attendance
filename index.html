@@ -1,20 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>용산중앙교회 교회학교 출석부</title>
-<meta property="og:title" content="용산중앙교회 교회학교 출석부">
-<meta property="og:site_name" content="용산중앙교회 교회학교 출석부">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ysccs.github.io/attendance/">
-<meta property="og:description" content="교사와 교역자가 출석과 기도제목을 적는 곳입니다.">
-<meta property="og:image" content="https://ysccs.github.io/attendance/church.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="교회 그림">
-<meta name="twitter:card" content="summary_large_image">
+<title>출석부 디자인 미리보기</title>
+<meta name="claude:search" content="교회학교 출석부 앱의 색깔 디자인 미리보기입니다. 실제 앱 화면에 예시 자료를 넣고, 위쪽 막대에서 현재 디자인, 1안 보라, 2안 하늘과 선택 칸 진하게 또는 연하게를 바꿔 볼 수 있습니다. 유리구슬 느낌의 버튼입니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://script.google.com" crossorigin>
-<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <meta name="color-scheme" content="only light">
 <style>
@@ -124,7 +113,60 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 @media(max-width:420px){.hist{gap:3px}.hist i{width:11px;height:11px}.two>span{gap:6px;grid-template-columns:42px auto 40px}}
 #login{position:fixed;inset:0;background:var(--page);z-index:20;overflow:auto;padding:12vh 20px 40px}#login form{max-width:400px;margin:auto;background:var(--bg);border-radius:24px;box-shadow:var(--lift);padding:28px 24px}#login p{margin:0}#login h1{padding:0;font-size:22px}#l-show{flex:none}.pw{display:flex;gap:8px}.pw input{font-size:18px}.ck1{display:flex;align-items:center;gap:10px}
 .locked{overflow:hidden}.locked>:not(#login){visibility:hidden}#out,#pw{background:none;color:var(--soft)}#login form{gap:18px}fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}#l-who label{grid-column:span 2;position:relative;display:block;text-align:center;background:var(--fill);border-radius:14px;padding:13px 4px;font-weight:700;cursor:pointer;line-height:1.35}#l-who label:nth-of-type(n+4){grid-column:span 3}#l-who small{display:block;font-size:12px;font-weight:400;color:var(--soft)}#l-who input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer}#l-who label:has(:checked){background:var(--blue);color:var(--onfill)}#l-who label:has(:checked) small{color:inherit}#l-who label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}#l-in{display:grid;gap:14px}
-</style></head><body class="locked">
+</style>
+<style id="design">
+/* 새 디자인: html의 data-d(1=보라, 2=하늘)와 data-s(A=선택 칸 진하게, B=연하게)로 고릅니다. 없으면 지금 디자인 그대로. 색과 광택만 바꾸고 배치는 그대로 둡니다. */
+:root[data-d="1"]{background:#f6f3fc;--page:#f6f3fc;--ink:#1e1630;--soft:#5e5078;--line:#e4dcf2;--tint:#efe8fc;--fill:#f4f0fa;--grid:#8678a0;--blue:#6d3bb8;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:109 59 184;
+  --g1:#e5d9fb;--g2:#f0eafd;--lt1:#fbf8ff;--lt2:#e4d5fb;--lti:#472180;--sel1:#8a58d6;--sel2:#582b9b;--sb1:#f7f1ff;--sb2:#cdb6f5;--sbi:#3a1670;--c1:#b26a00;--c2:#007a6e}
+:root[data-d="2"]{background:#eef6fb;--page:#eef6fb;--ink:#10202b;--soft:#4c6473;--line:#d4e5ee;--tint:#dceff7;--fill:#eaf4f9;--grid:#708594;--blue:#0a6c8f;--red:#b31532;--rose:#fdecef;--auto:#c9607a;--e:10 108 143;
+  --g1:#c7e4f4;--g2:#dff0f8;--lt1:#f3fbff;--lt2:#c3e6f5;--lti:#083e56;--sel1:#1a8fb5;--sel2:#075a78;--sb1:#ecf9ff;--sb2:#93d1ec;--sbi:#063247;--c1:#b26a00;--c2:#7c4dcc}
+:root[data-d]{--onfill:#fff;--lift:0 1px 2px rgb(var(--e)/.07),0 6px 22px rgb(var(--e)/.09),inset 0 0 0 1px rgb(255 255 255/.9);
+  --shine:radial-gradient(ellipse 88% 62% at 50% -4%,rgb(255 255 255/.98) 0,rgb(255 255 255/.62) 36%,rgb(255 255 255/0) 64%);
+  --glow:radial-gradient(ellipse 72% 46% at 50% 108%,rgb(255 255 255/.7),rgb(255 255 255/0) 72%);
+  --rim:inset 0 1px 0 rgb(255 255 255/.95),inset 0 0 0 1px rgb(var(--e)/.2),inset 0 -3px 6px rgb(var(--e)/.13),0 2px 7px rgb(var(--e)/.16)}
+:where(:root[data-d]) body{background:linear-gradient(180deg,var(--g1) 0,var(--g2) 300px,var(--page) 680px) no-repeat,var(--page)}
+:where(:root[data-d]) #login{background:linear-gradient(180deg,var(--g1) 0,var(--g2) 45%,var(--page) 100%)}
+:where(:root[data-d]) nav{background:rgb(255 255 255/.8);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
+/* 버튼: 유리구슬 */
+:where(:root[data-d]) button,:where(:root[data-d]) #l-who label,:where(:root[data-d]) .pk,:where(:root[data-d]) #who a,:where(:root[data-d]) .sample button{background:var(--shine),var(--glow),linear-gradient(180deg,#fff,var(--fill));box-shadow:var(--rim)}
+:where(:root[data-d]) .chips button,:where(:root[data-d]) section .chips button{background:var(--shine),var(--glow),linear-gradient(180deg,#fff,var(--fill));box-shadow:var(--rim)}
+:where(:root[data-d]) .ups button,:where(:root[data-d]) #ud [data-k]>button{background:var(--shine),var(--glow),linear-gradient(180deg,var(--lt1),var(--lt2));box-shadow:var(--rim);color:var(--lti)}
+:where(:root[data-d]) .mk.a{background:var(--shine),linear-gradient(180deg,#fff7f8,#f9d9df);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(179 21 50/.28),0 2px 6px rgb(179 21 50/.14);color:var(--red)}
+:where(:root[data-d]) .mk.auto{background:none;box-shadow:inset 0 0 0 1.5px var(--auto)}
+:where(:root[data-d]) .mk[data-all]{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+/* 선택된 칸 A: 진한 유리구슬 + 흰 글자 */
+:where(:root[data-d]) .main,:where(:root[data-d]) .mk.p,:where(:root[data-d]) .chips [aria-pressed=true],:where(:root[data-d]) section .chips [aria-pressed=true],:where(:root[data-d]) #l-who label:has(:checked),:where(:root[data-d]) .pk:has(:checked),:where(:root[data-d]) #who a.main{
+  background:radial-gradient(ellipse 86% 58% at 50% -6%,rgb(255 255 255/.62) 0,rgb(255 255 255/.18) 40%,rgb(255 255 255/0) 62%),radial-gradient(ellipse 70% 45% at 50% 110%,rgb(255 255 255/.28),rgb(255 255 255/0) 70%),linear-gradient(180deg,var(--sel1),var(--sel2));
+  color:#fff;text-shadow:0 1px 1px rgb(0 0 0/.18);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),inset 0 0 0 1px rgb(var(--e)/.55),inset 0 -3px 7px rgb(0 0 0/.16),0 3px 10px rgb(var(--e)/.32)}
+/* 선택된 칸 B: 연한 유리구슬 + 진한 글자 */
+:where(:root[data-d][data-s="B"]) .main,:where(:root[data-d][data-s="B"]) .mk.p,:where(:root[data-d][data-s="B"]) .chips [aria-pressed=true],:where(:root[data-d][data-s="B"]) section .chips [aria-pressed=true],:where(:root[data-d][data-s="B"]) #l-who label:has(:checked),:where(:root[data-d][data-s="B"]) .pk:has(:checked),:where(:root[data-d][data-s="B"]) #who a.main{
+  background:var(--shine),var(--glow),linear-gradient(180deg,var(--sb1),var(--sb2));color:var(--sbi);text-shadow:none;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 2px rgb(var(--e)/.7),inset 0 -3px 6px rgb(var(--e)/.16),0 3px 9px rgb(var(--e)/.24)}
+/* 점, 막대, 그래프 */
+:where(:root[data-d]) .wk i.p,:where(:root[data-d]) .key i.p,:where(:root[data-d]) .hist i.p{background:radial-gradient(circle at 35% 28%,#fff 0 14%,var(--sel1) 48%,var(--sel2));border-color:var(--sel2)}
+:where(:root[data-d]) .wk i.a,:where(:root[data-d]) .key i.a,:where(:root[data-d]) .hist i.a{border-color:var(--red)}
+:where(:root[data-d]) #tot i i,:where(:root[data-d]) .wbar b,:where(:root[data-d]) .ckey i{background:linear-gradient(180deg,var(--sel1),var(--sel2))}
+:where(:root[data-d]) .ckey .s1,:where(:root[data-d]) .chart .s1 b{background:var(--c1)}
+:where(:root[data-d]) .ckey .s2,:where(:root[data-d]) .chart .s2 b{background:var(--c2)}
+</style>
+</head><body class="locked">
+<div id="pv" role="region" aria-label="미리보기 도구"><b>미리보기</b>
+<div role="group" aria-label="디자인"><span>디자인</span><button data-pd="0">현재</button><button data-pd="1">1안 보라</button><button data-pd="2">2안 하늘</button></div>
+<div role="group" aria-label="선택 칸"><span>선택 칸</span><button data-ps="A">A 진하게</button><button data-ps="B">B 연하게</button></div></div>
+<style>
+#pv{position:fixed;inset:0 0 auto;z-index:40;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:8px 10px;background:#1b1d28;color:#fff;font:14px/1.3 "Noto Sans KR",sans-serif}
+#pv b{font-size:13px;opacity:.75}#pv div{display:flex;gap:4px;align-items:center}#pv span{font-size:13px;opacity:.75;margin-right:2px}
+#pv button{min-height:36px;padding:0 11px;border-radius:99px;background:#ffffff1f;color:#fff;box-shadow:none;text-shadow:none;font-size:14px;font-weight:500}
+#pv button[aria-pressed=true]{background:#fff;color:#1b1d28;font-weight:700}#pv button:disabled{opacity:.35}
+body{padding-top:var(--pv,52px)}#login{padding-top:calc(var(--pv,52px) + 8vh)}
+@media(min-width:601px){nav{top:var(--pv,52px)}}
+</style>
+<script>
+{const r=document.documentElement,pv=document.getElementById('pv');let d='2',s='A';try{d=localStorage.getItem('pv-d')||d;s=localStorage.getItem('pv-s')||s}catch{}
+const set=()=>{if(d==='0')delete r.dataset.d;else r.dataset.d=d;r.dataset.s=s;for(const b of pv.querySelectorAll('[data-pd]'))b.setAttribute('aria-pressed',b.dataset.pd===d);for(const b of pv.querySelectorAll('[data-ps]')){b.setAttribute('aria-pressed',b.dataset.ps===s);b.disabled=d==='0'}try{localStorage.setItem('pv-d',d);localStorage.setItem('pv-s',s)}catch{}};
+pv.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.pd)d=t.dataset.pd;if(t.dataset.ps)s=t.dataset.ps;set()};
+const fit=()=>r.style.setProperty('--pv',pv.offsetHeight+'px');new ResizeObserver(fit).observe(pv);set();fit()}
+</script>
+
 <div id="login" hidden><form id="lf"><h1>용산중앙 교회학교 출석부</h1><fieldset id="l-who"><legend>어느 부서를 섬기시나요?</legend><label><input type="radio" name="who" value="kids">초등부<small>교사 / 교역자</small></label><label><input type="radio" name="who" value="youth">중고등부<small>교사 / 교역자</small></label><label><input type="radio" name="who" value="young">청년부<small>조장 / 교역자</small></label><label><input type="radio" name="who" value="pastor">담임목사</label><label><input type="radio" name="who" value="admin">관리자</label></fieldset>
 <div id="l-in" hidden><label for="l-pw" id="l-lab"></label><div class="pw"><input type="password" id="l-pw" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200" required><button type="button" id="l-show">보기</button></div><label class="ck1"><input type="checkbox" id="l-keep" checked>이 기기에서 30일 동안 로그인 유지</label><button class="main" id="l-go">로그인</button></div><p id="l-msg" role="alert"></p></form></div>
 <nav><div class="in" role="tablist">
@@ -176,63 +218,64 @@ main{padding-block:0 calc(92px + env(safe-area-inset-bottom))}section{padding:18
 <dialog id="who" aria-labelledby="wht"><h2 id="wht"></h2><p class="soft" id="wh-p"></p><b id="wh-n"></b><p id="wh-b"></p><div class="row" id="wh-c"><a class="main" id="wh-t">전화 걸기</a></div><div class="row"><button id="wh-e" class="ed"></button><button id="wh-x">닫기</button></div></dialog>
 <dialog id="pd" aria-labelledby="pdt"><form id="pdf"><h2 id="pdt"></h2><label>기도제목 / 실천사항 / 특이사항 / 심방<textarea id="pd-text" rows="4" maxlength="2000" required></textarea></label><div class="row"><button class="main">저장</button><button type="button" id="pd-del" class="call">삭제</button><button type="button" id="pd-x">닫기</button></div></form></dialog>
 <script>
-// 웹사이트용 연결 코드: 로그인하고, 구글 시트에 있는 기록을 읽고 씁니다.
+// 미리보기 전용 연결 코드: 실제 구글 시트에 연결하지 않고, 이 화면 안에서만 예시 자료를 씁니다.
 {
-const KEY='attendance-token',el=i=>document.getElementById(i);
-let token='',ver=0,S=new Map(),subs=[],queue=[],flying=[],busy=false,ai=false,gate=null,dept='',role='',edit=true,lead=true,ocr=false,pre=null;
-const NAMES={kids:'초등부',youth:'중고등부',young:'청년부',pastor:'담임목사',admin:'관리자',kidsm:'초등부 교역자',youthm:'중고등부 교역자',youngm:'청년부 교역자'},base=r=>r.replace(/m$/,''),tch=r=>r==='young'?'청년부 조장':NAMES[r]+' 교사';let mine=[];
-try{token=localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||''}catch{}
-const keep=(t,long)=>{token=t;try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);if(t)(long?localStorage:sessionStorage).setItem(KEY,t)}catch{}};
-const API='https://script.google.com/macros/s/AKfycbzExXUDltvjReAbpE_jJG6wqEVX5RJFmec4j14xk-lotOHP5L8YYAypuXKmJMlu_l1m/exec'; // 화면을 다른 주소에 둘 때만 채웁니다 (build.py)
-const server=(fn,...a)=>API?fetch(API,{method:'POST',body:JSON.stringify({f:fn,a}),credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(x=>{if('r'in x)return x.r;throw 0}).catch(()=>{throw{code:'unavailable'}}):new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>no({code:'unavailable',message:String(e&&e.message||e)}))[fn](...a));
+const el=i=>document.getElementById(i);
+let token='',ver=0,S=new Map(),subs=[],gate=null,dept='',role='',mine=[];
+const NAMES={kids:'초등부',youth:'중고등부',young:'청년부',pastor:'담임목사',admin:'관리자'},DEPT3=['kids','youth','young'];
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const sun=k=>{const d=new Date;d.setDate(d.getDate()-d.getDay()-7*k);return iso(d)};
+const FIRST='민준 서연 지후 하은 도윤 서윤 예준 지우 시우 하린 주원 수아 건우 지아 우진 채원 선우 윤서 현우 다은 유준 소율 정우 예린'.split(' ');
+const LAST='김 이 박 최 정 강 조 윤 장 임 한 오'.split(' ');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function make(d){seed={kids:11,youth:23,young:37}[d];const docs={},Y=new Date(sun(0)).getFullYear();
+  const plan={youth:{staff:'교사/교역자',roles:['교사','부장','교역자'],g:[['중등부 남',['중1','중2','중3']],['중등부 여',['중1','중2','중3']],['고등부',['고1','고2','고3']]]},
+    kids:{staff:'교사/교역자',roles:['교사','부장','교역자'],g:[['1반',['초1','초2']],['2반',['초3','초4']],['3반',['초5','초6']]]},
+    young:{staff:'교역자',roles:['교역자'],g:[['1조',['01또래','02또래']],['2조',['03또래','04또래']],['3조',['05또래','06또래']]]}}[d];
+  const ids=[];let n=1,k=0;const add=(group,grade)=>{const id='m'+d+n;docs['members/'+id]={name:LAST[(k*5)%LAST.length]+FIRST[k%FIRST.length],group,grade,cls:'',n:n++,gy:Y,from:'2025-03-02',rest:false,sample:true};ids.push([id,group]);k++};
+  for(const[g,gr]of plan.g)for(let i=0;i<5;i++)add(g,gr[i%gr.length]);
+  add(plan.staff,plan.roles[0]);add(plan.staff,plan.roles[plan.roles.length-1]);
+  const keys=d==='young'?['t0930','t1100','tgrp']:['t0930','t1100'];
+  for(let w=0;w<10;w++){const day=sun(w),marks={};for(const key of keys){marks[key]={};if(w===0&&key!=='t0930')continue;for(const[id,g]of ids){if(w===0&&g===plan.g[2][0])continue;const r=rnd();marks[key][id]=r<.72?'p':r<.9?'a':''}}
+    docs['days/'+day]={marks,note:w===0?'새 친구 1명 (예시)':'',notes:{}}}
+  const pr=['시험 기간에 건강하게 지내도록 (예시)','가족과 함께 예배드리도록 (예시)','새 학기에 좋은 친구를 만나도록 (예시)','수련회를 잘 준비하도록 (예시)'];
+  pr.forEach((t,i)=>{const m=docs['members/'+ids[i*3][0]];docs['prayers/p'+d+i]={name:m.name,group:m.group,date:sun(i),text:t,done:false,sample:true}});
+  docs['prayers/p'+d+'x']={name:'',group:'',date:sun(0),text:'부서 전체가 새해를 믿음으로 시작하도록 (예시)',done:false,sample:true};
+  return docs}
+const store={};const docsOf=d=>store[d]||=make(d);
+const who=w=>DEPT3.includes(w)?w:'youth';
+const server=async(fn,...a)=>{await new Promise(r=>setTimeout(r,120));
+  if(fn==='login'){const[w]=a;role=w;return{ok:true,token:'preview-'+w,data:null}}
+  if(fn==='load'){if(!a[0])return{auth:false};const d=a[2]||dept||who(role);const all=DEPT3.includes(role)?[role]:DEPT3;return{docs:{...docsOf(d)},v:++ver,ai:false,ocr:false,dept:d,role,depts:all,edit:true,lead:true}}
+  if(fn==='write'){const[,ops,d]=a;const x=docsOf(d);for(const o of ops){if(o.op==='delete')delete x[o.path];else if(o.op==='set')x[o.path]=o.data;else x[o.path]={...(x[o.path]||{}),...o.data}}return{ok:true}}
+  if(fn==='changePassword')return{ok:false,msg:'미리보기에서는 비밀번호를 바꾸지 않아요.'};
+  return{ok:false,msg:'미리보기에서는 쓸 수 없어요.'}};
 const chosen=()=>document.querySelector('[name=who]:checked')?.value||'';
-const step=()=>{const w=chosen();el('l-in').hidden=!w;el('l-lab').textContent=w?NAMES[w]+' 비밀번호':'';el('l-msg').textContent=''};
+const step=()=>{const w=chosen();el('l-in').hidden=!w;el('l-lab').textContent=w?NAMES[w]+' 비밀번호 (미리보기: 아무 글자나 넣으세요)':'';el('l-msg').textContent=''};
 el('l-who').onchange=()=>{step();el('l-pw').value='';el('l-pw').focus()};
-const login=()=>gate||=new Promise(done=>{server('load','').catch(()=>{}); // 비밀번호를 적는 동안 서버를 미리 깨워 둡니다
-  el('login').hidden=false;document.body.classList.add('locked');el('l-pw').value='';
-  let w=base(role);try{w||=localStorage.getItem('attendance-who')}catch{}const i=w&&document.querySelector(`[name=who][value="${CSS.escape(w)}"]`);if(i)i.checked=true;step();
-  el('lf').onsubmit=async e=>{e.preventDefault();const b=el('l-go'),w=chosen();if(!w)return;b.disabled=true;el('l-msg').textContent='확인하고 있어요.';
-    try{const r=await server('login',w,el('l-pw').value);if(!r.ok){el('l-msg').textContent=r.msg;return}
-      keep(r.token,el('l-keep').checked);pre=r.data?.docs?r.data:null;try{localStorage.setItem('attendance-who',w)}catch{}el('l-pw').value='';el('l-msg').textContent='';
-      const moved=role&&base(role)!==w;gate=null;if(moved){subs=[];S.clear();queue=[];document.body.innerHTML='<main class="in"><h1>다른 부서로 로그인했어요</h1><p>링크를 새로 열어 주세요.</p></main>';return}
-      el('login').hidden=true;document.body.classList.remove('locked');done()}
-    catch{el('l-msg').textContent='연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.'}finally{b.disabled=false}}});
-const api=async(fn,...a)=>{for(;;){if(!token){await login();const d=pre;pre=null;if(d&&fn==='load'&&(!dept||d.dept===dept))return d}const r=await server(fn,token,...a);if(!r||r.auth!==false)return r;keep('');}};
+const login=()=>gate||=new Promise(done=>{el('login').hidden=false;document.body.classList.add('locked');el('l-pw').value='';step();
+  el('lf').onsubmit=async e=>{e.preventDefault();const w=chosen();if(!w)return;const r=await server('login',w,el('l-pw').value);token=r.token;el('l-pw').value='';gate=null;el('login').hidden=true;document.body.classList.remove('locked');done()}});
+const api=async(fn,...a)=>{for(;;){if(!token)await login();const r=await server(fn,token,...a);if(!r||r.auth!==false)return r;token=''}};
 const mix=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?mix(o[k]||{},b[k]):b[k];return o};
 const apply=o=>{if(o.op==='delete')S.delete(o.path);else if(o.op==='set')S.set(o.path,o.data);else S.set(o.path,mix(S.get(o.path)||{},o.data))};
 const snap=c=>({docs:[...S].filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),exists:true,data:()=>v})),metadata:{fromCache:false}});
 const fire=()=>subs.forEach(([c,f])=>f(snap(c)));
-const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;ocr=!!r.ocr&&r.edit;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();S=new Map(Object.entries(r.docs));[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire();
-  if(r.old)setTimeout(async()=>{try{const d=dept,x=await api('load',ver,d,true);if(!busy&&!queue.length&&d===dept)take(x)}catch{}},300)}; // 먼저 보여 주고, 시트와 다시 맞춰 봅니다
-async function flush(){if(busy||!queue.length)return;busy=true;const d=queue[0].d,n=queue.findIndex(q=>q.d!==d);flying=queue.splice(0,Math.min(400,n<0?400:n));const now=flying;
-  try{const r=await api('write',now.map(q=>q.o),d);if(!r.ok)throw{code:'invalid_argument',message:r.msg};now.forEach(q=>q.ok())}
-  catch(e){flying=[];ver=0;now.forEach(q=>q.no(e));api('load',0,dept).then(take,()=>{})}
-  flying=[];busy=false;flush()}
-const send=o=>new Promise((ok,no)=>{if(!edit||!lead&&!/^(days|prayers|orders)\//.test(o.path)&&!(o.op==='set'&&o.path.startsWith('members/')&&!S.has(o.path)))return no({code:'read_only'});apply(o);queue.push({o,ok,no,d:dept});fire();setTimeout(flush,60)});
-// 비밀번호 바꾸기: 관리자는 모두, 교역자는 자기 부서의 둘만
-const pwOf=()=>{const l=role==='admin'?['kids','kidsm','youth','youthm','young','youngm','pastor','admin']:role.endsWith('m')?[base(role),role]:[],h=l.map(k=>`<option value="${k}">${DEPT3.includes(k)?tch(k):NAMES[k]}</option>`).join(''),e=el('pw-who');if(e._h!==h)e.innerHTML=e._h=h;el('pw').hidden=!l.length},DEPT3=['kids','youth','young'];
+const take=r=>{if(!r||!r.docs)return;dept=r.dept;role=r.role;mine=r.depts;S=new Map(Object.entries(r.docs));fire()};
+const send=o=>{apply(o);fire();return server('write',token,[o],dept)};
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(b=>'abcdefghijklmnopqrstuvwxyz234567'[b%32]).join('');
 const doc=path=>({id:path.split('/')[1],get:async()=>({exists:S.has(path),data:()=>S.get(path)}),set:data=>send({op:'set',path,data}),update:data=>send({op:'merge',path,data}),merge:data=>send({op:'merge',path,data}),delete:()=>send({op:'delete',path})});
 const db={bulk:true,doc,collection:c=>({doc:id=>doc(c+'/'+(id||uid())),onSnapshot:f=>{subs.push([c,f]);setTimeout(()=>f(snap(c)),0)}})};
-const jpeg=async b=>{const i=await createImageBitmap(b,{imageOrientation:'from-image'}).catch(()=>{throw{code:'image_rejected'}}),k=Math.min(1,2000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1]};
-const sample=()=>{};sample.limits=async()=>({images:{maxCount:5}});
-sample.json=async(prompt,{images=[],signal}={})=>{const stop=new Promise((_,no)=>signal?.addEventListener('abort',()=>no({code:'cancelled'}))),work=(async()=>{const r=await api('readMaterial',prompt,await Promise.all(images.map(jpeg)));if(!r.ok)throw{code:r.code,msg:r.msg};return JSON.parse(r.json)})();work.catch(()=>{});return Promise.race([work,stop])};
-const readPhoto=(f,signal)=>{const stop=new Promise((_,no)=>signal?.addEventListener('abort',()=>no({code:'cancelled'}))),work=(async()=>{const r=await api('readPhoto',await jpeg(f));if(!r.ok)throw{code:'photo',msg:r.msg};return r.text})();work.catch(()=>{});return Promise.race([work,stop])};
-const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
-// 부서 바꾸기 (담임목사, 관리자, 교역자): 새 부서 자료를 받은 다음에 화면을 바꿉니다
-const pick=async(d,ready)=>{const r=await api('load',0,d);if(!r.docs)throw{code:'unavailable'};dept=d;ready();take(r)};
-window.claude={get last(){let w='';try{w=localStorage.getItem('attendance-who')||''}catch{}return DEPT3.includes(w)?w:'young'},get dept(){return dept},get role(){return role},get edit(){return edit},get lead(){return lead},get depts(){return mine.map(d=>[d,NAMES[d]])},get readPhoto(){return ocr?readPhoto:null},get hides(){return!edit&&role.endsWith('m')},get who(){return NAMES[role]},pick,noAI:'사진 읽기가 아직 꺼져 있어요. 글 올리기와 파일 올리기는 지금도 쓸 수 있어요.',
-  use:async n=>n==='db'?db:n==='downloads'?downloads:n==='sample'&&ai?sample:null,
-  hot:{ready:async f=>{if(token)document.body.classList.remove('locked');for(;;)try{const r=await api('load',0,dept);take(r);document.body.classList.remove('locked');break}catch{el('sum').textContent='연결하지 못했어요. 10초 뒤에 다시 해 볼게요.';await new Promise(r=>setTimeout(r,10000))}
-    el('out').hidden=false;pwOf();f();
-    setInterval(async()=>{if(document.hidden||busy||queue.length||gate)return;try{const v=ver,r=await api('load',v,dept);if(!busy&&!queue.length)take(r)}catch{}},20000)}}};
+const pick=async(d,ready)=>{const r=await api('load',0,d);dept=d;ready();take(r)};
+window.claude={get last(){return 'youth'},get dept(){return dept},get role(){return role},get edit(){return true},get lead(){return true},get depts(){return mine.map(d=>[d,NAMES[d]])},get readPhoto(){return null},get hides(){return false},get who(){return NAMES[role]},pick,noAI:'미리보기에서는 사진 읽기를 쓰지 않아요.',
+  use:async n=>n==='db'?db:null,
+  hot:{ready:async f=>{const r=await api('load',0,dept);take(r);document.body.classList.remove('locked');el('out').hidden=false;el('pw').hidden=role!=='admin';f()}}};
 el('l-show').onclick=()=>{const p=el('l-pw'),on=p.type==='password';p.type=on?'text':'password';el('l-show').textContent=on?'가리기':'보기'};
 el('pw').onclick=()=>{el('pwf').reset();el('pw-msg').textContent='';el('pwd').showModal()};el('pw-x').onclick=()=>el('pwd').close();
-el('pwf').onsubmit=async e=>{e.preventDefault();const w=el('pw-who').value,a=el('pw-1').value,m=t=>el('pw-msg').textContent=t;if(a!==el('pw-2').value)return m('두 비밀번호가 서로 달라요.');
-  el('pw-go').disabled=true;m('저장하고 있어요.');try{const r=await api('changePassword',w,a);if(!r.ok)return m(r.msg);el('pwf').reset();m((DEPT3.includes(w)?tch(w):NAMES[w])+' 비밀번호를 바꿨어요. 쓰던 기기에서는 새 비밀번호로 다시 로그인해야 해요.')}catch{m('저장하지 못했어요. 다시 눌러 주세요.')}finally{el('pw-go').disabled=false}};
-el('out').onclick=()=>{keep('');subs=[];S.clear();document.body.innerHTML='<main class="in"><h1>로그아웃했어요</h1><p>다시 쓰려면 링크를 새로 열어 주세요.</p></main>'};
+el('pwf').onsubmit=e=>{e.preventDefault();el('pw-msg').textContent='미리보기에서는 비밀번호를 바꾸지 않아요.'};
+el('out').onclick=()=>location.reload();
 }
 </script>
+
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
