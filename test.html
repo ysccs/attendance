@@ -254,7 +254,7 @@ const server=async(fn,...a)=>{await new Promise(r=>setTimeout(r,120));
 
 const chosen=()=>document.querySelector('[name=who]:checked')?.value||'';
 const step=()=>{const w=chosen();el('l-in').hidden=!w;el('l-lab').textContent=w?NAMES[w]+' 비밀번호':'';el('l-msg').textContent=''};
-el('l-who').onchange=()=>{step();el('l-pw').value='';el('l-pw').focus()};
+el('l-pw').required=false;el('l-who').onchange=()=>{step();el('l-pw').value='';el('l-pw').focus()};
 const login=()=>gate||=new Promise(done=>{server('load','').catch(()=>{}); // 비밀번호를 적는 동안 서버를 미리 깨워 둡니다
   el('login').hidden=false;document.body.classList.add('locked');el('l-pw').value='';
   let w=base(role);try{w||=localStorage.getItem('attendance-who')}catch{}const i=w&&document.querySelector(`[name=who][value="${CSS.escape(w)}"]`);if(i)i.checked=true;step();
