@@ -242,10 +242,10 @@ const mix=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='obje
 const apply=o=>{if(o.op==='delete')S.delete(o.path);else if(o.op==='set')S.set(o.path,o.data);else S.set(o.path,mix(S.get(o.path)||{},o.data))};
 const snap=c=>({docs:[...S].filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),exists:true,data:()=>v})),metadata:{fromCache:false}});
 const fire=()=>subs.forEach(([c,f])=>f(snap(c)));
-// 스킨: 관리자가 고르면 모든 부서 시트의 반 탭에 '9999 / 스킨 이름' 한 줄로 저장합니다. 9999년 줄은 반 목록에 쓰이지 않습니다.
+// 스킨: 관리자가 고르면 모든 부서, 교역자가 고르면 자기 부서 시트의 반 탭에 '9999 / 스킨 이름' 한 줄로 저장합니다. 9999년 줄은 반 목록에 쓰이지 않습니다.
 const SKIN={'Indigo':'0','Gray':'0','Lavender':'1','Sky':'2','현재':'0','보라 연하게':'1','하늘 연하게':'2'},SKIN_KEY='classes/9999';
 const skin=v=>{v=['1','2'].includes(v)?v:'0';const h=document.documentElement;if(v==='0')delete h.dataset.d;else h.dataset.d=v;try{localStorage.setItem('attendance-skin',v)}catch{}el('skin').value=v};
-const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;ocr=!!r.ocr&&r.edit;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();el('skin-l').hidden=role!=='admin';S=new Map(Object.entries(r.docs));skin(SKIN[(S.get(SKIN_KEY)?.list||[])[0]]);[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire();
+const take=r=>{if(!r||!r.docs||dept&&r.dept!==dept)return;ver=r.v;ai=r.ai;ocr=!!r.ocr&&r.edit;dept=r.dept;role=r.role;mine=r.depts;edit=r.edit;lead=r.lead!==false;pwOf();el('skin-l').hidden=!(role==='admin'||lead&&edit&&role.endsWith('m'));S=new Map(Object.entries(r.docs));skin(SKIN[(S.get(SKIN_KEY)?.list||[])[0]]);[...flying,...queue].filter(q=>q.d===dept).forEach(q=>apply(q.o));fire();
   if(r.old)setTimeout(async()=>{try{const d=dept,x=await api('load',ver,d,true);if(!busy&&!queue.length&&d===dept)take(x)}catch{}},300)}; // 먼저 보여 주고, 시트와 다시 맞춰 봅니다
 async function flush(){if(busy||!queue.length)return;busy=true;const d=queue[0].d,n=queue.findIndex(q=>q.d!==d);flying=queue.splice(0,Math.min(400,n<0?400:n));const now=flying;
   try{const r=await api('write',now.map(q=>q.o),d);if(!r.ok)throw{code:'invalid_argument',message:r.msg};now.forEach(q=>q.ok())}
@@ -273,8 +273,8 @@ el('l-show').onclick=()=>{const p=el('l-pw'),on=p.type==='password';p.type=on?'t
 el('pw').onclick=()=>{el('pwf').reset();el('pw-msg').textContent='';el('pwd').showModal()};el('pw-x').onclick=()=>el('pwd').close();
 el('pwf').onsubmit=async e=>{e.preventDefault();const w=el('pw-who').value,a=el('pw-1').value,m=t=>el('pw-msg').textContent=t;if(a!==el('pw-2').value)return m('두 비밀번호가 서로 달라요.');
   el('pw-go').disabled=true;m('저장하고 있어요.');try{const r=await api('changePassword',w,a);if(!r.ok)return m(r.msg);el('pwf').reset();m((DEPT3.includes(w)?tch(w):NAMES[w])+' 비밀번호를 바꿨어요. 쓰던 기기에서는 새 비밀번호로 다시 로그인해야 해요.')}catch{m('저장하지 못했어요. 다시 눌러 주세요.')}finally{el('pw-go').disabled=false}};
-el('skin').onchange=async()=>{const s=el('skin'),v=s.value,lab=Object.keys(SKIN).find(k=>SKIN[k]===v),m=el('skin-m'),was=SKIN[(S.get(SKIN_KEY)?.list||[])[0]]||'0';s.disabled=true;skin(v);m.textContent='모든 부서에 저장하고 있어요.';
-  try{for(const d of mine){const r=await api('write',[{op:'set',path:SKIN_KEY,data:{list:[lab]}}],d);if(!r||!r.ok)throw 0}S.set(SKIN_KEY,{list:[lab]});m.textContent='모든 부서 화면에 '+lab+' 스킨을 적용했어요.'}
+el('skin').onchange=async()=>{const s=el('skin'),v=s.value,lab=Object.keys(SKIN).find(k=>SKIN[k]===v),m=el('skin-m'),was=SKIN[(S.get(SKIN_KEY)?.list||[])[0]]||'0';s.disabled=true;skin(v);const all=role==='admin',to=all?mine:[dept],where=all?'모든 부서':NAMES[dept];m.textContent=where+'에 저장하고 있어요.';
+  try{for(const d of to){const r=await api('write',[{op:'set',path:SKIN_KEY,data:{list:[lab]}}],d);if(!r||!r.ok)throw 0}S.set(SKIN_KEY,{list:[lab]});m.textContent=where+' 화면에 '+lab+' 스킨을 적용했어요.'}
   catch{skin(was);m.textContent='저장하지 못했어요. 다시 골라 주세요.'}finally{s.disabled=false}};
 el('out').onclick=()=>{keep('');subs=[];S.clear();document.body.innerHTML='<main class="in"><h1>로그아웃했어요</h1><p>다시 쓰려면 링크를 새로 열어 주세요.</p></main>'};
 }
